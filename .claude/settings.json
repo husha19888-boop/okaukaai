@@ -1,1 +1,9 @@
 
+{
+  "permissions": {
+    "allow": [
+      "mcp__Windsor_ai_for_Social_Media__execute_action",
+      "mcp__Windsor_ai_for_Social_Media__upload_files"
+    ]
+  }
+}
