@@ -85,3 +85,14 @@ async def my_orders(cb: CallbackQuery):
 @router.message(Command("help"))
 async def help_cmd(msg: Message):
     await msg.answer("/start — bosh menyu\nSavol bo'lsa, shu yerga yozing.")
+
+
+@router.message(Command("id"))
+async def whoami(msg: Message):
+    """Diagnostika: foydalanuvchi ID'si va admin holati."""
+    from config import ADMIN_IDS
+    uid = msg.from_user.id
+    await msg.answer(
+        f"🆔 Sizning ID: <code>{uid}</code>\n"
+        f"Admin: {'✅ ha' if uid in ADMIN_IDS else '❌ yoq'}\n"
+        f"Yuklangan adminlar soni: {len(ADMIN_IDS)}")
