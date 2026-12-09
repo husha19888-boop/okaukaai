@@ -1,0 +1,1 @@
+Claude ssenariyni yozadi, faktlarni tekshiradi va har bir kadrni chizadigan kodni tayyorlaydi.
