@@ -12,7 +12,7 @@ from aiogram.client.session.aiohttp import AiohttpSession
 
 import db
 from config import BOT_TOKEN
-from handlers import admin, growth, order, start
+from handlers import admin, channel, growth, order, start
 
 
 def make_session():
@@ -46,6 +46,7 @@ async def main():
     await db.init_growth()
     bot = Bot(BOT_TOKEN, session=make_session(), default=DefaultBotProperties(parse_mode=ParseMode.HTML))
     dp = Dispatcher()
+    dp.include_router(channel.router)
     dp.include_router(admin.router)   # admin first so its filters win
     dp.include_router(growth.router)
     dp.include_router(order.router)
