@@ -59,7 +59,7 @@ async def pick_style(cb: CallbackQuery, state: FSMContext):
 
 
 @router.message(Order.material)
-async def get_material(msg: Message, state: FSMContext):
+async def get_material(msg: Message, state: FSMContext, bot: Bot):
     data = await state.get_data()
     need = SERVICES[data["service"]][2]
     if need == "video":
@@ -74,6 +74,16 @@ async def get_material(msg: Message, state: FSMContext):
             return await msg.answer("Matn 1000 belgidan oshmasin.", reply_markup=cancel_kb())
         await state.update_data(material_type="text", material=msg.text)
     price = SERVICES[data["service"]][1]
+    if not CARD_NUMBER:
+        # No card configured yet: register the order and let the admin send payment details.
+        d = await state.get_data()
+        oid = await db.create(msg.from_user.id, msg.from_user.username, d["service"], d.get("style"),
+                              price, d["material_type"], d["material"], None)
+        await state.clear()
+        await msg.answer(f"✅ Buyurtma <b>#{oid}</b> qabul qilindi ({fmt(price)} so'm). "
+                         "To'lov ma'lumotini admin tez orada shu yerga yuboradi.", reply_markup=main_menu())
+        await notify_admins(bot, msg, oid, d, price, None)
+        return
     await state.set_state(Order.receipt)
     await msg.answer(
         f"💳 <b>To'lov</b>: {fmt(price)} so'm\n\nKarta: <code>{CARD_NUMBER}</code>\nEgasi: {CARD_OWNER}\n\n"
@@ -90,10 +100,16 @@ async def get_receipt(msg: Message, state: FSMContext, bot: Bot):
     await state.clear()
     await msg.answer(f"✅ Buyurtma <b>#{oid}</b> qabul qilindi. To'lov tekshirilgach, ishni boshlaymiz.",
                      reply_markup=main_menu())
+    await notify_admins(bot, msg, oid, d, price, receipt, bool(msg.photo))
+
+
+async def notify_admins(bot, msg, oid, d, price, receipt, is_photo=True):
     caption = (f"🆕 Buyurtma #{oid}\n{SERVICES[d['service']][0]}\nUslub: {d.get('style') or '-'}\n"
-               f"Narx: {fmt(price)} so'm\nMijoz: @{msg.from_user.username or msg.from_user.id}")
+               f"Narx: {fmt(price)} so'm\nMijoz: @{msg.from_user.username or '-'} (id {msg.from_user.id})")
     for admin in ADMIN_IDS:
-        if msg.photo:
+        if receipt is None:
+            await bot.send_message(admin, caption, reply_markup=admin_order_kb(oid))
+        elif is_photo:
             await bot.send_photo(admin, receipt, caption=caption, reply_markup=admin_order_kb(oid))
         else:
             await bot.send_document(admin, receipt, caption=caption, reply_markup=admin_order_kb(oid))

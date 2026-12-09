@@ -1,3 +1,4 @@
+import logging
 from aiogram import Router, F
 from aiogram.filters import CommandStart, Command
 from aiogram.fsm.context import FSMContext
@@ -21,6 +22,7 @@ STATUS = {"paid_wait": "⏳ to'lov tekshirilmoqda", "in_work": "🛠 tayyorlanmo
 @router.message(CommandStart())
 async def start(msg: Message, state: FSMContext):
     await state.clear()
+    logging.info("START user_id=%s username=%s", msg.from_user.id, msg.from_user.username)
     await msg.answer(WELCOME.format(name=msg.from_user.full_name), reply_markup=main_menu())
 
 
