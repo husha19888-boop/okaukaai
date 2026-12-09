@@ -1,0 +1,79 @@
+---
+name: video-montaj
+description: Oka-uka AI kanali uchun professional video montaj qoidalari va o'tgan xatolar ro'yxati — fon musiqasi darajasi, diktor ovozi (Muxlisa Asomiddin), sahna o'tishlari, subtitrlar, Shorts/Reels tizerlar, render va joylash. Har qanday video (Short, Reels, hujjatli film) yasash yoki montaj qilishdan OLDIN o'qing.
+---
+
+# Video montaj — Oka-uka AI (o'tgan xatolardan saboqlar)
+
+Har bir video yasashdan oldin shu faylni o'qing va oxiridagi **TEKSHIRUV RO'YXATI**ni bajaring.
+Asboblar: `/home/user/okaukaai/tools/` (GitHub: husha19888-boop/okaukaai) — skill yo'qolsa ham u yerda bor
+(`tools/skills/video-montaj/SKILL.md` nusxasi).
+
+## 1. Diktor ovozi
+- FAQAT Muxlisa TTS, Asomiddin (speaker 1): `bash tools/muxlisa_tts.sh matn.txt chiqish.wav` (master.sh ichida).
+  Narx ~0,64 so'm/belgi. Kalit proksida (`x-api-key: proxy-injected`).
+- Rad etilgan (QAYTA TAKLIF QILMA): ElevenLabs, Higgsfield Mark, Sardor (zaxiradan tashqari), Chatterbox, Seed-VC,
+  F5-TTS, Muxlisa+ovoz konversiya klon — hammasi aksentli/robotga o'xshaydi.
+- Raqam, yil, qisqartma, xorijiy nomlarni diktor matnida o'zbekcha talaffuzda yozing
+  ("bir ming to'qqiz yuz sakson sakkizinchi yil", "Sert", "Vonnakray", "Uay Kombinator").
+- 60+ sahnali filmda TTS sekin (~15 s/sahna): 2 parallel oqim ishlating (bittasi teskari tartibda, `.lock` fayl bilan).
+
+## 2. Subtitrlar
+- XATO bo'lgan: subtitrda TTS talaffuzi chiqib qolgan ("Sert", "Vonnakray"). Endi `build.py` dagi `SUB_FIX`
+  lug'ati to'g'ri yozuvga almashtiradi (CERT, WannaCry...). Yangi talaffuz so'zi qo'shsangiz — `SUB_FIX` ga ham qo'shing
+  (yoki `scenes.py` da `SUB_FIX = {...}`).
+- Subtitr: pastda, qora yarim shaffof fon, ≤2 qator, ≤95 belgi bo'lak.
+
+## 3. Fon musiqasi (ENG KO'P XATO SHU YERDA BO'LDI)
+- Faqat o'zimiz yaratgan musiqa: `cbvenv/bin/python tools/music_doc.py out.wav SONIYA BPM SEED [short]`.
+- XATO 1: musiqa faqat past basslardan (40–165 Hz) iborat edi → TELEFONDA ESHITILMADI. Musiqada 220–1000 Hz
+  (pad, arpedjio) va yuqori "tiq" bo'lishi shart.
+- XATO 2: musiqa juda past (volume 0.22 + ratio 6 ducking). To'g'ri darajalar (ebur128 bilan O'LCHANG):
+  - Hujjatli film: diktor ≈ -16,5 LUFS, musiqa (ducking bilan) ≈ -28 LUFS → **~12 LU past**. `volume=0.27`, `sidechaincompress=threshold=0.05:ratio=4:attack=30:release=500`.
+  - Shorts/Reels: musiqa **~8 LU past**, `music_doc.py ... 96 SEED short` (ritm 1-soniyadan, intro yo'q), `volume=0.42`, `ratio=3`.
+  - Musiqa 5 LU dan yaqin bo'lsa — diktorni bosib ketadi (sinab ko'rilgan: 0.55 juda baland).
+- XATO 3: Shorts tizerni filmdan kessangiz, film musiqasining sekin introsi (3 s fade, ritm 23-soniyada) tizerga tushadi.
+  Tizer uchun ovozni QAYTA miksla: `voice.wav` bo'lagi + short musiqa + boshida zarba (impact) + o'tishlarda whoosh.
+- Yakuniy: `loudnorm=I=-14:TP=-1.5`.
+- O'lchash: `ffmpeg -nostats -i f.wav -af ebur128 -f null - 2>&1 | grep "I:.*LUFS" | tail -1`.
+
+## 4. Kadr o'tishlari va harakat
+- Shablon: `tools/kiber-tarix-shablon/render.py` — har sahna:
+  - bob/sarlavha: glitch (gorizontal bo'laklar + RGB siljish) + 0,18 s oq chaqnash + whoosh;
+  - boshqalar navbat bilan: o'ngdan siljib kirish / chapga chiqish, yoki zoom (0,93→1, chiqishda 1→1,06);
+  - fon uzluksiz (global vaqt), sekin kamera yaqinlashuvi 3,5%, yengil grain, vinyetka, skan chizig'i.
+- Har sahnada kamida bitta harakatlanuvchi element (matn paydo bo'lishi, chiziq chizilishi, tarmoq tugunlari).
+- Sahna 4–15 s; 2 s dan qisqa sahna qilmang.
+
+## 5. Shrift va grafika xatolari
+- Inter shriftida "▸" belgisi YO'Q (to'rtburchak chiqdi) → "•" yoki "—" ishlating. Emoji ham chiqmaydi.
+- Uzun matn karta chetidan chiqib ketgan → har doim `fit()` / `wrap()` bilan o'lchang.
+- ffmpeg drawtext'da apostrof (') filtrni buzadi → typografik ’ ishlating (TO’LIQ).
+- Render oldidan har vizual turdan 1 kadr (stills) chiqarib, KO'Z BILAN tekshiring.
+
+## 6. Render va hajm
+- 1920x1080, 24 fps; sahnalar 4 parallel jarayonda; yakuniy: `-crf 24 -maxrate 650k -bufsize 1300k -tune stillimage`
+  → 15 daqiqa ≈ 90 MB. GitHub cheklovi 100 MB, Windsor upload 100 MB — 95 MB dan oshirmang.
+- Musiqani almashtirish uchun videoni qayta render qilmang: `-map 0:v -c:v copy` bilan faqat audio almashtiring.
+- `rm` da o'zgaruvchi ishlatmang (`rm -f $D/*` bloklanadi) → `"${D:?}"/*` yoki aniq yo'l.
+
+## 7. Joylash (Windsor)
+- YouTube: Windsor jamoasiga **kuniga 1 ta upload**, limit 00:00 Pacific = **13:00 Toshkent**da yangilanadi.
+  Hujjatli film kunlari (juft sanalar, 13:17) YouTube limiti filmga ketadi → o'sha kuni Short faqat Instagram'ga,
+  YouTube uchun faylni foydalanuvchiga SendUserFile bilan yuboring.
+- Windsor ma'lumot tarixi: faqat oxirgi 30 kun (trial).
+- Video URL: `https://raw.githubusercontent.com/husha19888-boop/okaukaai/main/videos/NN-nom.mp4`.
+- Yozuvchi amallar oldidan PushNotification ("ruxsat so'ralsa Разрешить").
+
+## 8. Faktlar
+- Har fakt 2+ ochiq/rasmiy manbadan; aniq bo'lmagan raqamni "taxminan" yoki oraliq bilan bering
+  (masalan, Morris zarar bahosi: 100 ming–10 mln $). Manbalarni tavsifga yozing.
+
+## TEKSHIRUV RO'YXATI (joylashdan oldin)
+1. [ ] Stills kontakt varag'ini ko'rdim — matn chiqib ketmagan, belgilar to'g'ri.
+2. [ ] Diktor ≈ -16 LUFS; musiqa film uchun ~12 LU, Shorts uchun ~8 LU past (O'LCHADIM).
+3. [ ] Shorts/Reels: musiqa va ritm 1-soniyadan; birinchi kadrda katta ilmoq matni.
+4. [ ] Subtitrda talaffuz-yozuv emas, to'g'ri imlo.
+5. [ ] Hajm < 95 MB; davomiylik to'g'ri; oxirida 2 s fade.
+6. [ ] YouTube limiti (bugun ishlatilganmi?) tekshirildi.
+7. [ ] Yangi xato topilsa — SHU FAYLGA qo'shing va GitHub nusxasini yangilang.
