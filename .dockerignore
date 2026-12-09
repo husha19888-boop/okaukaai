@@ -1,12 +1,16 @@
-# Hamma narsani chiqarib tashlaymiz, faqat bot/ qoladi (yengil build konteksti)
-*
-!bot
+# Og'ir papkalarni chiqaramiz (build kontekstini yengil qilish uchun).
+# Dockerfile, railway.json va bot/ KONTEKSTDA QOLADI.
+.git/
+videos/
+promo/
+darslar/
+docs/
+tools/
 
 # bot ichidagi keraksizlar
-bot/__pycache__
-bot/**/__pycache__
-bot/*.log
+**/__pycache__/
 bot/orders.db
+bot/*.log
 bot/.env
-bot/tasks
+bot/tasks/
 bot/replied.txt
