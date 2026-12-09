@@ -10,7 +10,7 @@ Asboblar: `/home/user/okaukaai/tools/` (GitHub: husha19888-boop/okaukaai) — sk
 (`tools/skills/video-montaj/SKILL.md` nusxasi).
 
 ## 1. Diktor ovozi
-- ASOSIY OVOZ: Vibi API (ElevenLabs eleven_v4, o'zbekcha, ovoz Farruh 9TwIsobDB8LwfbmaVTlt — kanalning doimiy ovozi; zaxira: Davronbek agoC45V78njTIxYzwmSb): `bash tools/tts.sh matn.txt chiqish.wav` (master.sh ichida). Kredit tugasa avtomatik Muxlisa Asomiddin zaxirasiga o'tadi (tools/tts_fallback.log). Balans: `curl -s https://api.vibi.pro/v1/auth/me -H "xi-api-key: proxy-injected"`. Ovozni almashtirish: VIBI_VOICE=voice_id.
+- ASOSIY OVOZ: Vibi API (ElevenLabs eleven_v4, o'zbekcha, ovoz Davronbek agoC45V78njTIxYzwmSb — foydalanuvchi tanlagan DOIMIY ovoz (2026-12-09), VIBI_VOICE ni o'zgartirmang): `bash tools/tts.sh matn.txt chiqish.wav` (master.sh ichida). Kredit tugasa avtomatik Muxlisa Asomiddin zaxirasiga o'tadi (tools/tts_fallback.log). Balans: `curl -s https://api.vibi.pro/v1/auth/me -H "xi-api-key: proxy-injected"`. Ovozni almashtirish: VIBI_VOICE=voice_id.
   Narx ~0,64 so'm/belgi. Kalit proksida (`x-api-key: proxy-injected`).
 - Rad etilgan (QAYTA TAKLIF QILMA): ElevenLabs, Higgsfield Mark, Sardor (zaxiradan tashqari), Chatterbox, Seed-VC,
   F5-TTS, Muxlisa+ovoz konversiya klon — hammasi aksentli/robotga o'xshaydi.
