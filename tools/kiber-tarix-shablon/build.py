@@ -9,6 +9,15 @@ from scenes import S
 PRE, POST, CH_EXTRA = 0.35, 0.55, 0.6
 def dur(f): return float(subprocess.check_output(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", f]))
 
+# subtitrda TTS talaffuzi o'rniga to'g'ri yozuv (scenes.SUB_FIX bilan to'ldirish mumkin)
+import scenes as _sc
+SUB_FIX = {"Sert": "CERT", "Vonnakray": "WannaCry", "Kod Red": "Code Red", "Slemmer": "Slammer",
+           "Uay Kombinator": "Y Combinator", "Pyordyu": "Purdue", "«vorm»": "«worm»"}
+SUB_FIX.update(getattr(_sc, "SUB_FIX", {}))
+def disp(s):
+    for a, b2 in SUB_FIX.items(): s = s.replace(a, b2)
+    return s
+
 def split_subs(text):
     out = []
     for s in re.split(r"(?<=[.!?])\s+", text.strip()):
@@ -28,7 +37,7 @@ for i, s in enumerate(S):
     subs, parts = [], split_subs(s["t"])
     tot = sum(len(p) for p in parts); c = PRE
     for p in parts:
-        L = vd * len(p) / tot; subs.append([round(c, 2), round(c + L, 2), p]); c += L
+        L = vd * len(p) / tot; subs.append([round(c, 2), round(c + L, 2), disp(p)]); c += L
     plan.append(dict(i=i, start=round(t, 3), dur=round(d, 3), vdur=vd, chapter=chapter, subs=subs, v=s["v"]))
     t += d
 total = t

@@ -7,7 +7,9 @@ import json, math, os, random, subprocess, sys
 from PIL import Image, ImageDraw, ImageFont, ImageFilter, ImageChops
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import scenes
 from scenes import S
+HUD = getattr(scenes, "HUD", "KIBER-TARIX")
 
 W, H, FPS = 1920, 1080, 24
 FD = "/usr/share/fonts/opentype/inter/"
@@ -269,7 +271,7 @@ V = dict(big=v_big, title=v_title, chapter=v_chapter, term=v_term, net=v_net, qu
 SUBF = F(46, "SemiBold")
 def hud(img, gt, total, chapter, subs, t):
     d = ImageDraw.Draw(img, "RGBA")
-    d.text((60, 52), "KIBER-TARIX  ·  MORRIS QURTI  ·  1988", font=F(26, "SemiBold"), fill=(150, 160, 175, 170), anchor="lm")
+    d.text((60, 52), HUD, font=F(26, "SemiBold"), fill=(150, 160, 175, 170), anchor="lm")
     if chapter: d.text((W - 60, 52), chapter.upper(), font=F(26, "SemiBold"), fill=(41, 211, 194, 170), anchor="rm")
     d.text((W - 60, H - 40), "Oka-uka AI", font=F(26, "Bold"), fill=(240, 244, 248, 110), anchor="rm")
     d.rectangle([0, H - 6, W * min(1, gt / total), H], fill=(255, 64, 64, 200))
@@ -294,13 +296,29 @@ def render_scene(sc, total, outdir):
         t = f / FPS; gt = sc["start"] + t
         img = background(gt).convert("RGBA")
         fg = fn(t, dur, s["p"])
+        # --- o'tishlar: bob/sarlavha = glitch + chaqnash; qolganlari navbat bilan siljish yoki zoom ---
+        k_in, k_out = ease(t / 0.45), ease((dur - t) / 0.40)
+        style = "glitch" if s["v"] in ("chapter", "title") else ("slide" if sc["i"] % 2 else "zoom")
         z = 1.0 + 0.035 * (t / max(dur, 0.1))  # sekin kamera yaqinlashuvi
-        if z > 1.001:
+        if style == "zoom": z *= lerp(0.93, 1.0, k_in) * lerp(1.06, 1.0, k_out)
+        if abs(z - 1.0) > 0.001:
             zw, zh = int(W * z), int(H * z)
             fg = fg.resize((zw, zh), Image.BILINEAR).crop(((zw - W) // 2, (zh - H) // 2, (zw - W) // 2 + W, (zh - H) // 2 + H))
-        fa = min(1.0, t / 0.35, (dur - t) / 0.35)  # sahnalar orasida yumshoq o'tish
+        if style == "slide":  # kirishda o'ngdan keladi, chiqishda chapga ketadi
+            off = int(110 * (1 - k_in) - 110 * (1 - k_out))
+            if off: fg = fg.crop((-off, 0, W - off, H))
+        if style == "glitch" and t < 0.32:
+            rnd = random.Random(int(t * 1000) + sc["i"]); g = layer()
+            for b in range(10):
+                y0, y1 = b * H // 10, (b + 1) * H // 10; off = rnd.randint(-60, 60) if rnd.random() < 0.6 else 0
+                g.alpha_composite(fg.crop((off, y0, off + W, y1)), (0, y0))
+            r = g.getchannel("R").transform(g.size, Image.AFFINE, (1, 0, -12, 0, 1, 0))
+            fg = Image.merge("RGBA", (r, g.getchannel("G"), g.getchannel("B"), g.getchannel("A")))
+        fa = min(1.0, t / 0.35, (dur - t) / 0.35)
         if fa < 1: fg.putalpha(fg.getchannel("A").point(lambda v: int(v * max(0, fa))))
         img.alpha_composite(fg)
+        if style == "glitch" and t < 0.18:  # oq chaqnash
+            img.alpha_composite(Image.new("RGBA", (W, H), (255, 255, 255, int(110 * (1 - t / 0.18)))))
         hud(img, gt, total, sc.get("chapter"), sc["subs"], t)
         ff.stdin.write(img.convert("RGB").tobytes())
     ff.stdin.close(); ff.wait()
