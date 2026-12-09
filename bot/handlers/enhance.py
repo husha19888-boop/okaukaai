@@ -9,8 +9,9 @@ import tempfile
 import logging
 
 from aiogram import Router, F, Bot
+from aiogram.filters import Command
 from aiogram.fsm.context import FSMContext
-from aiogram.types import Message, CallbackQuery, FSInputFile
+from aiogram.types import Message, CallbackQuery, FSInputFile, ChatMemberUpdated
 
 import db
 import enhance_img
@@ -130,16 +131,19 @@ async def enh_do(msg: Message, state: FSMContext, bot: Bot):
         used = await db.enh_count_today(uid)
         acap = (f"🖼 Rasm tiniqlashtirildi\nMijoz: @{msg.from_user.username or '-'} "
                 f"(id {uid})\nBugun shu mijozdan: {used}")
-        for admin in ADMIN_IDS:
+        # Ombor kanali sozlangan bo'lsa — o'sha yerga; bo'lmasa adminga (DM)
+        store = await db.get_setting("enh_channel_id")
+        targets = [int(store)] if store else list(ADMIN_IDS)
+        for tgt in targets:
             try:
                 if is_doc:
-                    await bot.send_document(admin, file_id, caption="🔸 ASL (mijoz yuborgan)")
+                    await bot.send_document(tgt, file_id, caption="🔸 ASL (mijoz yuborgan)")
                 else:
-                    await bot.send_photo(admin, file_id, caption="🔸 ASL (mijoz yuborgan)")
-                await bot.send_document(admin, FSInputFile(out_path, filename="tiniq.jpg"),
+                    await bot.send_photo(tgt, file_id, caption="🔸 ASL (mijoz yuborgan)")
+                await bot.send_document(tgt, FSInputFile(out_path, filename="tiniq.jpg"),
                                         caption=acap, reply_markup=admin_enh_kb(uid))
             except Exception as e:
-                logging.warning("enh admin forward fail: %s", e)
+                logging.warning("enh forward fail: %s", e)
         _cleanup(tmp, in_path, out_path)
     except Exception:
         logging.exception("enhance xato")
@@ -195,3 +199,43 @@ async def enh_unblock(cb: CallbackQuery):
     uid = int(cb.data.split(":")[1])
     await db.unblock_user(uid)
     await cb.answer(f"Foydalanuvchi {uid} blokdan chiqarildi ✅", show_alert=True)
+
+
+# ---- Rasm ombori: alohida maxfiy kanal ----
+@router.my_chat_member()
+async def on_bot_added(ev: ChatMemberUpdated, bot: Bot):
+    """Bot biror kanalga admin qilib qo'shilsa — uni rasm ombori sifatida ulaymiz
+    (asosiy e'lon kanalidan boshqa bo'lsa)."""
+    chat = ev.chat
+    if chat.type != "channel":
+        return
+    if ev.new_chat_member.status != "administrator":
+        return
+    main_ch = await db.get_setting("channel_id")
+    if str(chat.id) == str(main_ch):
+        return  # bu asosiy e'lon kanali — ombor emas
+    await db.set_setting("enh_channel_id", str(chat.id))
+    for a in ADMIN_IDS:
+        try:
+            await bot.send_message(a, f"📁 Rasm ombori ulandi: <b>{chat.title}</b>\n"
+                                      "Endi mijozlardan kelgan barcha rasmlar shu kanalga tushadi.")
+        except Exception:
+            pass
+
+
+@router.message(Command("ombor"))
+async def ombor_cmd(msg: Message):
+    if msg.from_user.id not in ADMIN_IDS:
+        return
+    parts = (msg.text or "").split(maxsplit=1)
+    if len(parts) > 1 and parts[1].strip().lower() == "off":
+        await db.set_setting("enh_channel_id", "")
+        return await msg.answer("📁 Rasm ombori o'chirildi — rasmlar yana shu yerga (admin) keladi.")
+    store = await db.get_setting("enh_channel_id")
+    if store:
+        await msg.answer(f"📁 Joriy rasm ombori (kanal id): <code>{store}</code>\n"
+                         "O'chirish: <code>/ombor off</code>")
+    else:
+        await msg.answer("📁 Rasm ombori hali ulanmagan.\n\nAlohida <b>maxfiy kanal</b> oching, "
+                         "botni o'sha kanalga <b>admin</b> qilib qo'shing — ombor avtomatik ulanadi. "
+                         "Shu paytgacha rasmlar shu yerga (admin) keladi.")
