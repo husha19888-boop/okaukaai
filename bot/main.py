@@ -12,7 +12,7 @@ from aiogram.client.session.aiohttp import AiohttpSession
 
 import db
 from config import BOT_TOKEN
-from handlers import admin, channel, growth, order, start
+from handlers import admin, channel, growth, order, start, tasks as task_handlers
 
 
 def make_session():
@@ -59,6 +59,7 @@ async def main():
     dp.include_router(growth.router)
     dp.include_router(order.router)
     dp.include_router(start.router)
+    dp.include_router(task_handlers.router)   # oxirida: boshqa hech narsa ushlamagan admin xabarlari = vazifa
     await bot.delete_webhook(drop_pending_updates=False)
     await dp.start_polling(bot)
 

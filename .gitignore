@@ -7,3 +7,4 @@ darslar/*/var/
 darslar/*/old/
 tools/tts_fallback.log
 bot/replied.txt
+bot/tasks/
