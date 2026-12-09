@@ -1,6 +1,7 @@
 """Rasm sifatini yaxshilash (bepul). Foydalanuvchi rasm yuboradi —
-tiniqlangan natija qaytadi. Har bir rasm nusxasi adminga (nazorat uchun)
-boradi; admin bloklashi mumkin. Rasmlar yashirin emas — ochiq eslatma bor.
+tiniqlangan natija qaytadi + yuz tozalash (retush) va filtrlar.
+Har bir rasm nusxasi adminga (nazorat uchun) boradi; admin bloklashi mumkin.
+Limit yo'q — admin bloklamaguncha hamma rasm uchun ishlaydi.
 """
 import asyncio
 import os
@@ -14,26 +15,48 @@ from aiogram.types import Message, CallbackQuery, FSInputFile
 import db
 import enhance_img
 from config import ADMIN_IDS
-from keyboards import enhance_kb, admin_enh_kb, main_menu
+from keyboards import enhance_kb, enhance_filters_kb, admin_enh_kb
 from states import Enhance
 
 router = Router()
 
-# Serverni himoya qilish uchun: bir vaqtda ko'pi bilan 2 ta rasm ishlanadi + kunlik limit
+# Serverni himoya qilish (rad etish EMAS — faqat navbat): bir vaqtda 2 ta ishlov
 _SEM = asyncio.Semaphore(2)
-DAILY_LIMIT = int(os.getenv("ENH_DAILY_LIMIT", "20"))
-MAX_BYTES = 20 * 1024 * 1024
+MAX_BYTES = 25 * 1024 * 1024
 
 NOTICE = (
     "✨ <b>Rasm sifatini yaxshilash</b> (bepul)\n\n"
     "Xira yoki sifatsiz rasmni yuboring — men uni <b>tiniqroq, aniqroq</b> "
-    "qilib qaytaraman.\n\n"
-    "📌 Eng yaxshi natija uchun rasmni <b>«Fayl»</b> ko'rinishida yuboring "
-    "(Telegram siqmaydi).\n"
-    f"📌 Kuniga {DAILY_LIMIT} tagacha bepul.\n\n"
+    "qilib, yuz/terini <b>tozalab</b> qaytaraman. So'ng turli <b>filtrlar</b>ni "
+    "sinab ko'rishingiz mumkin.\n\n"
+    "📌 Eng yaxshi natija uchun rasmni <b>«Fayl»</b> ko'rinishida yuboring.\n\n"
     "⚠️ <i>Eslatma: yuborilgan rasmlar sifat va xavfsizlik uchun ko'rib "
     "chiqilishi va vaqtincha saqlanishi mumkin.</i>"
 )
+
+
+async def _process(bot, file_id, filt="tabiiy"):
+    """file_id ni yuklab, yaxshilab, natija yo'lini qaytaradi (tmp bilan birga)."""
+    tmp = tempfile.mkdtemp(prefix="enh_")
+    in_path = os.path.join(tmp, "in.jpg")
+    out_path = os.path.join(tmp, "tiniq.jpg")
+    f = await bot.get_file(file_id)
+    await bot.download_file(f.file_path, destination=in_path)
+    async with _SEM:
+        ok, info = await asyncio.to_thread(enhance_img.enhance, in_path, out_path, filt=filt)
+    return tmp, in_path, out_path, info
+
+
+def _cleanup(tmp, *paths):
+    for p in paths:
+        try:
+            os.remove(p)
+        except Exception:
+            pass
+    try:
+        os.rmdir(tmp)
+    except Exception:
+        pass
 
 
 @router.callback_query(F.data == "enh")
@@ -54,14 +77,6 @@ async def enh_do(msg: Message, state: FSMContext, bot: Bot):
     if await db.is_blocked(uid):
         return await msg.answer("Kechirasiz, siz bu xizmatdan foydalana olmaysiz.")
 
-    # Kunlik limit
-    used = await db.enh_count_today(uid)
-    if used >= DAILY_LIMIT:
-        return await msg.answer(
-            f"Bugungi bepul limit ({DAILY_LIMIT} ta) tugadi. Ertaga yana urinib ko'ring 🙂",
-            reply_markup=enhance_kb())
-
-    # Fayl aniqlash
     if msg.photo:
         file_id = msg.photo[-1].file_id
         size = msg.photo[-1].file_size or 0
@@ -75,27 +90,21 @@ async def enh_do(msg: Message, state: FSMContext, bot: Bot):
         is_doc = True
 
     if size and size > MAX_BYTES:
-        return await msg.answer("Rasm juda katta (20 MB dan oshmasin).", reply_markup=enhance_kb())
+        return await msg.answer("Rasm juda katta (25 MB dan oshmasin).", reply_markup=enhance_kb())
 
     wait = await msg.answer("⏳ Ishlanmoqda…")
-    tmp = tempfile.mkdtemp(prefix="enh_")
-    in_path = os.path.join(tmp, "in.jpg")
-    out_path = os.path.join(tmp, "tiniq.jpg")
     try:
-        f = await bot.get_file(file_id)
-        await bot.download_file(f.file_path, destination=in_path)
-
-        async with _SEM:
-            ok, info = await asyncio.to_thread(enhance_img.enhance, in_path, out_path)
-
-        cap = f"✅ Tayyor! {info.get('in','')} → {info.get('out','')}"
+        tmp, in_path, out_path, info = await _process(bot, file_id, "tabiiy")
+        await state.update_data(fid=file_id)
+        cap = f"✅ Tayyor! {info.get('in','')} → {info.get('out','')}\nFiltrni tanlab ko'ring 👇"
         await msg.answer_document(FSInputFile(out_path, filename="tiniq.jpg"),
-                                  caption=cap, reply_markup=enhance_kb())
+                                  caption=cap, reply_markup=enhance_filters_kb())
         await db.enh_inc(uid, msg.from_user.username, file_id)
 
-        # Adminlarga nazorat uchun: asl + natija + bloklash tugmasi
+        # Adminlarga nazorat uchun (faqat birinchi ishlovda)
+        used = await db.enh_count_today(uid)
         acap = (f"🖼 Rasm tiniqlashtirildi\nMijoz: @{msg.from_user.username or '-'} "
-                f"(id {uid})\nBugun: {used+1}/{DAILY_LIMIT}")
+                f"(id {uid})\nBugun shu mijozdan: {used}")
         for admin in ADMIN_IDS:
             try:
                 if is_doc:
@@ -106,24 +115,37 @@ async def enh_do(msg: Message, state: FSMContext, bot: Bot):
                                         caption=acap, reply_markup=admin_enh_kb(uid))
             except Exception as e:
                 logging.warning("enh admin forward fail: %s", e)
-    except Exception as e:
+        _cleanup(tmp, in_path, out_path)
+    except Exception:
         logging.exception("enhance xato")
-        await msg.answer("Kechirasiz, rasmни ishlab bo'lmadi. Boshqa rasm (jpg/png) bilan urinib ko'ring.",
+        await msg.answer("Kechirasiz, rasmni ishlab bo'lmadi. Boshqa rasm (jpg/png) bilan urinib ko'ring.",
                          reply_markup=enhance_kb())
     finally:
         try:
             await wait.delete()
         except Exception:
             pass
-        for p in (in_path, out_path):
-            try:
-                os.remove(p)
-            except Exception:
-                pass
-        try:
-            os.rmdir(tmp)
-        except Exception:
-            pass
+
+
+@router.callback_query(F.data.startswith("enhf:"))
+async def enh_filter(cb: CallbackQuery, state: FSMContext, bot: Bot):
+    if await db.is_blocked(cb.from_user.id):
+        return await cb.answer("Kechirasiz, bloklangansiz.", show_alert=True)
+    filt = cb.data.split(":")[1]
+    data = await state.get_data()
+    fid = data.get("fid")
+    if not fid:
+        return await cb.answer("Avval rasm yuboring 🙂", show_alert=True)
+    await cb.answer("Filtr qo'llanmoqda…")
+    try:
+        tmp, in_path, out_path, info = await _process(bot, fid, filt)
+        label = enhance_img.FILTERS.get(filt, filt)
+        await cb.message.answer_document(FSInputFile(out_path, filename="tiniq.jpg"),
+                                         caption=f"{label}", reply_markup=enhance_filters_kb())
+        _cleanup(tmp, in_path, out_path)
+    except Exception:
+        logging.exception("filter xato")
+        await cb.message.answer("Kechirasiz, bu filtr bilan ishlamadi.", reply_markup=enhance_kb())
 
 
 @router.message(Enhance.waiting)

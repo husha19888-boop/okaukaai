@@ -69,3 +69,13 @@ def admin_enh_kb(user_id: int):
     b.button(text="✅ Blokni yechish", callback_data=f"enhunblock:{user_id}")
     b.adjust(1)
     return b.as_markup()
+
+
+def enhance_filters_kb():
+    from enhance_img import FILTERS
+    b = InlineKeyboardBuilder()
+    for key, label in FILTERS.items():
+        b.button(text=label, callback_data=f"enhf:{key}")
+    b.button(text="⬅️ Menyuga qaytish", callback_data="home")
+    b.adjust(2)
+    return b.as_markup()
