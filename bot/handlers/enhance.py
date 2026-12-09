@@ -94,7 +94,7 @@ async def subcheck(cb: CallbackQuery, state: FSMContext, bot: Bot):
     await cb.answer("Rahmat! ✅")
 
 
-@router.message(Enhance.waiting, F.photo | F.document)
+@router.message(F.photo | F.document)
 async def enh_do(msg: Message, state: FSMContext, bot: Bot):
     uid = msg.from_user.id
     if await db.is_blocked(uid):
