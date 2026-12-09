@@ -5,3 +5,4 @@ seg/
 *.wav
 video_only.mp4
 film.mp4
+__pycache__/

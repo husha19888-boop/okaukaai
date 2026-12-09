@@ -1,0 +1,1532 @@
+[
+{
+"i": 0,
+"start": 0.0,
+"dur": 13.09,
+"vdur": 12.190317,
+"chapter": "",
+"subs": [
+[
+0.35,
+4.51,
+"Bir ming to'qqiz yuz sakson sakkizinchi yil, ikkinchi noyabr kechasi."
+],
+[
+4.51,
+10.61,
+"Amerikadagi universitetlar va harbiy laboratoriyalarda kompyuterlar birin-ketin sekinlasha boshlaydi."
+],
+[
+10.61,
+12.54,
+"Keyin esa butunlay qotib qoladi."
+]
+],
+"v": "big"
+},
+{
+"i": 1,
+"start": 13.09,
+"dur": 13.206,
+"vdur": 12.306417,
+"chapter": "",
+"subs": [
+[
+0.35,
+3.18,
+"Muhandislar kompyuterni o'chirib yoqishadi."
+],
+[
+3.18,
+6.6,
+"Bir necha daqiqa o'tib, hammasi qaytadan boshlanadi."
+],
+[
+6.6,
+12.66,
+"Kimdir yoki nimadir tarmoq bo'ylab o'z-o'zidan ko'payib, mashinadan mashinaga o'tib yuribdi."
+]
+],
+"v": "term"
+},
+{
+"i": 2,
+"start": 26.297,
+"dur": 9.166,
+"vdur": 8.266145,
+"chapter": "",
+"subs": [
+[
+0.35,
+4.15,
+"Bir kecha ichida olti mingga yaqin kompyuter zararlanadi."
+],
+[
+4.15,
+8.62,
+"Bu o'sha paytdagi butun internetning taxminan o'ndan bir qismi edi."
+]
+],
+"v": "net"
+},
+{
+"i": 3,
+"start": 35.463,
+"dur": 15.558,
+"vdur": 14.657664,
+"chapter": "",
+"subs": [
+[
+0.35,
+1.81,
+"Buni kim qildi?"
+],
+[
+1.81,
+2.87,
+"Josuslarmi?"
+],
+[
+2.87,
+4.52,
+"Dushman davlatmi?"
+],
+[
+4.52,
+5.01,
+"Yo'q."
+],
+[
+5.01,
+9.67,
+"Buni yigirma uch yoshli bir aspirant qilgan edi."
+],
+[
+9.67,
+15.01,
+"Va eng qizig'i, u hech kimga zarar yetkazmoqchi emasdi."
+]
+],
+"v": "big"
+},
+{
+"i": 4,
+"start": 51.021,
+"dur": 18.321,
+"vdur": 16.820839,
+"chapter": "",
+"subs": [
+[
+0.35,
+5.0,
+"Bugun «Kiber-tarix» seriyasida tarixdagi birinchi katta internet qurti,"
+],
+[
+5.0,
+7.09,
+"Morris qurti haqida gaplashamiz."
+],
+[
+7.09,
+11.8,
+"Hammasi rasmiy hujjatlar, sud qarori va davlat hisobotlariga asoslangan."
+],
+[
+11.8,
+17.17,
+"Videoni oxirigacha ko'ring: oxirida bugun ham sizni himoya qiladigan saboqlar bor."
+]
+],
+"v": "title"
+},
+{
+"i": 5,
+"start": 69.341,
+"dur": 4.275,
+"vdur": 2.774626,
+"chapter": "1-BOB · 1988-yildagi internet",
+"subs": [
+[
+0.35,
+3.12,
+"Avval vaqtni ortga suramiz."
+]
+],
+"v": "chapter"
+},
+{
+"i": 6,
+"start": 73.616,
+"dur": 16.062,
+"vdur": 15.162472,
+"chapter": "1-BOB · 1988-yildagi internet",
+"subs": [
+[
+0.35,
+5.52,
+"Bir ming to'qqiz yuz sakson sakkizinchi yilda internet bugungidek emas edi."
+],
+[
+5.52,
+9.59,
+"Unda ijtimoiy tarmoqlar ham, onlayn do'konlar ham yo'q edi."
+],
+[
+9.59,
+15.51,
+"Tarmoqqa asosan universitetlar, ilmiy markazlar va harbiy laboratoriyalar ulangan edi."
+]
+],
+"v": "big"
+},
+{
+"i": 7,
+"start": 89.678,
+"dur": 16.747,
+"vdur": 15.84746,
+"chapter": "1-BOB · 1988-yildagi internet",
+"subs": [
+[
+0.35,
+6.57,
+"Taxminlarga ko'ra, o'sha paytda tarmoqqa oltmish mingga yaqin kompyuter ulangan edi."
+],
+[
+6.57,
+8.5,
+"Ular bir-biriga ishonardi."
+],
+[
+8.5,
+11.68,
+"Parollar oddiy, eshiklar deyarli ochiq edi."
+],
+[
+11.68,
+16.2,
+"Chunki bu hamma bir-birini taniydigan kichik bir jamiyat edi."
+]
+],
+"v": "net"
+},
+{
+"i": 8,
+"start": 106.426,
+"dur": 15.505,
+"vdur": 14.605193,
+"chapter": "1-BOB · 1988-yildagi internet",
+"subs": [
+[
+0.35,
+3.63,
+"Xavfsizlik haqida o'ylaydiganlar juda kam edi."
+],
+[
+3.63,
+9.47,
+"Tarmoqni yaratganlar uni olimlar bir-biri bilan bilim almashishi uchun qurgan edi,"
+],
+[
+9.47,
+11.25,
+"urush maydoni uchun emas."
+],
+[
+11.25,
+14.96,
+"Aynan shu ishonch tez orada katta muammoga aylanadi."
+]
+],
+"v": "quote"
+},
+{
+"i": 9,
+"start": 121.931,
+"dur": 6.121,
+"vdur": 4.620612,
+"chapter": "2-BOB · Yosh dasturchi",
+"subs": [
+[
+0.35,
+4.97,
+"Endi hikoyamiz qahramoni bilan tanishamiz."
+]
+],
+"v": "chapter"
+},
+{
+"i": 10,
+"start": 128.052,
+"dur": 10.478,
+"vdur": 9.578073,
+"chapter": "2-BOB · Yosh dasturchi",
+"subs": [
+[
+0.35,
+2.88,
+"Uning ismi Robert Tappan Morris."
+],
+[
+2.88,
+9.93,
+"U Kornell universitetining aspiranti, kompyuter fanlari bo'yicha iqtidorli yosh olim edi."
+]
+],
+"v": "profile"
+},
+{
+"i": 11,
+"start": 138.53,
+"dur": 15.215,
+"vdur": 14.314943,
+"chapter": "2-BOB · Yosh dasturchi",
+"subs": [
+[
+0.35,
+6.59,
+"Qizig'i shundaki, uning otasi ham kompyuter xavfsizligi bo'yicha taniqli mutaxassis bo'lgan."
+],
+[
+6.59,
+14.66,
+"Otasi o'sha yillarda Amerika Milliy xavfsizlik agentligining kompyuter xavfsizligi markazida bosh olim bo'lib ishlagan."
+]
+],
+"v": "profile"
+},
+{
+"i": 12,
+"start": 153.745,
+"dur": 14.611,
+"vdur": 13.711224,
+"chapter": "2-BOB · Yosh dasturchi",
+"subs": [
+[
+0.35,
+4.75,
+"Yosh Morris tarmoqning qanchalik katta ekanini o'lchamoqchi bo'ldi."
+],
+[
+4.75,
+10.52,
+"Buning uchun u o'zi ko'payib, bir kompyuterdan boshqasiga o'tadigan kichik dastur yozdi."
+],
+[
+10.52,
+14.06,
+"Bunday dasturlar «qurt», inglizcha «vorm» deb ataladi."
+]
+],
+"v": "big"
+},
+{
+"i": 13,
+"start": 168.356,
+"dur": 14.205,
+"vdur": 13.304875,
+"chapter": "2-BOB · Yosh dasturchi",
+"subs": [
+[
+0.35,
+2.39,
+"Qurtning virusdan farqi bor."
+],
+[
+2.39,
+7.4,
+"Virus boshqa faylga yopishib oladi va odam uni o'zi ochishini kutadi."
+],
+[
+7.4,
+9.51,
+"Qurt esa hech kimni kutmaydi."
+],
+[
+9.51,
+13.65,
+"U tarmoqdagi zaif joylarni o'zi topadi va o'zi tarqaladi."
+]
+],
+"v": "compare"
+},
+{
+"i": 14,
+"start": 182.561,
+"dur": 20.763,
+"vdur": 19.862653,
+"chapter": "2-BOB · Yosh dasturchi",
+"subs": [
+[
+0.35,
+3.07,
+"Qurt g'oyasi Morrisdan oldin ham bor edi."
+],
+[
+3.07,
+13.64,
+"Bir ming to'qqiz yuz sakson ikkinchi yilda Kaliforniyadagi Kseroks tadqiqot markazi olimlari Jon Shok va Jon Xapp foydali qurt dasturlari bilan tajriba qilgan."
+],
+[
+13.64,
+17.49,
+"Ularning qurtlari tunda bo'sh turgan kompyuterlarni topib,"
+],
+[
+17.49,
+20.21,
+"ularga hisob-kitob ishlarini taqsimlagan."
+]
+],
+"v": "doc"
+},
+{
+"i": 15,
+"start": 203.324,
+"dur": 15.343,
+"vdur": 14.442653,
+"chapter": "2-BOB · Yosh dasturchi",
+"subs": [
+[
+0.35,
+4.57,
+"Qizig'i, o'sha tajribalarning o'zida ham bir saboq bor edi:"
+],
+[
+4.57,
+10.15,
+"o'zi ko'payadigan dastur nazoratdan chiqsa, uni to'xtatish juda qiyin bo'ladi."
+],
+[
+10.15,
+14.79,
+"Olti yildan keyin bu saboq butun internet miqyosida takrorlanadi."
+]
+],
+"v": "quote"
+},
+{
+"i": 16,
+"start": 218.666,
+"dur": 4.182,
+"vdur": 2.681746,
+"chapter": "3-BOB · 2-noyabr kechasi",
+"subs": [
+[
+0.35,
+3.03,
+"Va mana, o'sha kun keladi."
+]
+],
+"v": "chapter"
+},
+{
+"i": 17,
+"start": 222.848,
+"dur": 15.099,
+"vdur": 14.198844,
+"chapter": "3-BOB · 2-noyabr kechasi",
+"subs": [
+[
+0.35,
+2.12,
+"Ikkinchi noyabr, kechqurun."
+],
+[
+2.12,
+4.1,
+"Morris qurtni ishga tushiradi."
+],
+[
+4.1,
+7.06,
+"Izini yashirish uchun u buni Kornelldan emas,"
+],
+[
+7.06,
+11.2,
+"Massachusets texnologiya institutidagi kompyuter orqali qiladi."
+],
+[
+11.2,
+14.55,
+"Bu keyinchalik tergov va sud jarayonida aniqlanadi."
+]
+],
+"v": "timeline"
+},
+{
+"i": 18,
+"start": 237.947,
+"dur": 13.16,
+"vdur": 12.259977,
+"chapter": "3-BOB · 2-noyabr kechasi",
+"subs": [
+[
+0.35,
+5.05,
+"Qurt tarmoqqa chiqadi va kutilganidan ancha tez tarqala boshlaydi."
+],
+[
+5.05,
+12.61,
+"U o'sha davr tizimlaridagi bir nechta ma'lum zaifliklardan va oson topiladigan parollardan foydalanar edi."
+]
+],
+"v": "net"
+},
+{
+"i": 19,
+"start": 251.107,
+"dur": 15.238,
+"vdur": 14.338163,
+"chapter": "3-BOB · 2-noyabr kechasi",
+"subs": [
+[
+0.35,
+2.98,
+"Ammo dasturda bitta jiddiy xato bor edi."
+],
+[
+2.98,
+8.77,
+"Qurt yangi kompyuterga kirishdan oldin, u yerda o'zidan nusxa bor-yo'qligini so'rar edi."
+],
+[
+8.77,
+14.69,
+"Agar «bor» degan javob olsa ham, har yetti holatdan birida baribir yangi nusxa o'rnatardi."
+]
+],
+"v": "big"
+},
+{
+"i": 20,
+"start": 266.345,
+"dur": 16.179,
+"vdur": 15.278571,
+"chapter": "3-BOB · 2-noyabr kechasi",
+"subs": [
+[
+0.35,
+4.32,
+"Morris buni ataylab qilgan edi: kimdir qurtni aldab,"
+],
+[
+4.32,
+11.27,
+"«men allaqachon zararlanganman» deb javob bersa ham, qurt to'xtab qolmasin, degan maqsadda."
+],
+[
+11.27,
+15.63,
+"Lekin tarmoq tezligida bu kichik qaror falokatga aylandi."
+]
+],
+"v": "quote"
+},
+{
+"i": 21,
+"start": 282.523,
+"dur": 11.778,
+"vdur": 10.87839,
+"chapter": "3-BOB · 2-noyabr kechasi",
+"subs": [
+[
+0.35,
+4.3,
+"Bitta kompyuterda o'nlab, keyin yuzlab nusxalar paydo bo'ldi."
+],
+[
+4.3,
+7.08,
+"Har bir nusxa protsessor vaqtini yeb bordi."
+],
+[
+7.08,
+11.23,
+"Kompyuterlar avval sekinlashdi, keyin esa umuman ishlamay qoldi."
+]
+],
+"v": "term"
+},
+{
+"i": 22,
+"start": 294.302,
+"dur": 16.399,
+"vdur": 15.499161,
+"chapter": "3-BOB · 2-noyabr kechasi",
+"subs": [
+[
+0.35,
+4.56,
+"Tun yarmidan keyin vaziyat nazoratdan chiqqani ayon bo'ldi."
+],
+[
+4.56,
+10.99,
+"Kaliforniya universiteti Berkli, Massachusets texnologiya instituti, Pyordyu universiteti,"
+],
+[
+10.99,
+15.85,
+"NASA tadqiqot markazlari va harbiy tarmoqlar — hammasi zarar ko'rdi."
+]
+],
+"v": "list"
+},
+{
+"i": 23,
+"start": 310.701,
+"dur": 5.494,
+"vdur": 3.993673,
+"chapter": "4-BOB · Muallif qo'rqib ketdi",
+"subs": [
+[
+0.35,
+4.34,
+"Endi hikoyadagi eng kutilmagan burilishga o'tamiz."
+]
+],
+"v": "chapter"
+},
+{
+"i": 24,
+"start": 316.195,
+"dur": 25.906,
+"vdur": 25.005873,
+"chapter": "4-BOB · Muallif qo'rqib ketdi",
+"subs": [
+[
+0.35,
+4.09,
+"Morris nima bo'layotganini tushundi va qo'rqib ketdi."
+],
+[
+4.09,
+6.71,
+"U Garvarddagi do'sti bilan bog'lanib,"
+],
+[
+6.71,
+12.64,
+"qurtni qanday to'xtatish mumkinligi haqida tarmoqqa anonim xabar yuborishni so'radi."
+],
+[
+12.64,
+14.97,
+"Ammo bu yerda taqdir hazil qildi."
+],
+[
+14.97,
+18.65,
+"Tarmoq qurt tufayli shunchalik tiqilib qolgan ediki,"
+],
+[
+18.65,
+23.02,
+"ogohlantiruvchi xabar kerakli odamlarga juda kech yetib bordi."
+],
+[
+23.02,
+25.36,
+"Davo kasallik ichida qolib ketdi."
+]
+],
+"v": "big"
+},
+{
+"i": 25,
+"start": 342.101,
+"dur": 13.903,
+"vdur": 13.003016,
+"chapter": "4-BOB · Muallif qo'rqib ketdi",
+"subs": [
+[
+0.35,
+4.76,
+"Shunday qilib, muhandislar o'zlari kurashishga majbur bo'ldi."
+],
+[
+4.76,
+10.25,
+"Berkli va Massachusets texnologiya institutidagi jamoalar tun bo'yi uxlamay,"
+],
+[
+10.25,
+13.35,
+"qurtning kodini qismlarga ajratib o'rgandi."
+]
+],
+"v": "timeline"
+},
+{
+"i": 26,
+"start": 356.004,
+"dur": 21.703,
+"vdur": 20.803061,
+"chapter": "4-BOB · Muallif qo'rqib ketdi",
+"subs": [
+[
+0.35,
+13.14,
+"Pyordyu universitetida esa yosh professor Yujin Spafford qurtni tahlil qildi va mutaxassislar bir-biri bilan tezkor ma'lumot almashishi uchun maxsus elektron pochta ro'yxatini ochdi."
+],
+[
+13.14,
+21.15,
+"Keyinroq uning qurt haqidagi batafsil tahlili kiberxavfsizlik bo'yicha eng mashhur ilmiy ishlardan biriga aylandi."
+]
+],
+"v": "doc"
+},
+{
+"i": 27,
+"start": 377.707,
+"dur": 14.623,
+"vdur": 13.722834,
+"chapter": "4-BOB · Muallif qo'rqib ketdi",
+"subs": [
+[
+0.35,
+4.71,
+"Ular qurtni xuddi mikroskop ostidagi mavjudotdek tekshirdilar."
+],
+[
+4.71,
+14.07,
+"Keyinchalik Massachusets texnologiya instituti mutaxassislari bu tun haqidagi hisobotini «Mikroskop va qisqich bilan» deb nomlashgan."
+]
+],
+"v": "doc"
+},
+{
+"i": 28,
+"start": 392.329,
+"dur": 12.881,
+"vdur": 11.981338,
+"chapter": "4-BOB · Muallif qo'rqib ketdi",
+"subs": [
+[
+0.35,
+6.4,
+"Bir-ikki kun ichida zaifliklar uchun tuzatishlar tarqatildi va kompyuterlar asta-sekin tozalandi."
+],
+[
+6.4,
+12.33,
+"Lekin ko'plab tashkilotlar bir necha kun davomida tarmoqdan uzilib qolishga majbur bo'lgan edi."
+]
+],
+"v": "big"
+},
+{
+"i": 29,
+"start": 405.211,
+"dur": 22.479,
+"vdur": 21.57907,
+"chapter": "4-BOB · Muallif qo'rqib ketdi",
+"subs": [
+[
+0.35,
+2.95,
+"Muallifning ismi qanday ma'lum bo'ldi?"
+],
+[
+2.95,
+10.01,
+"Morrisning do'stlaridan biri vaziyatni tushuntirish uchun «Nyu-York Tayms» gazetasiga qo'ng'iroq qildi."
+],
+[
+10.01,
+15.7,
+"Suhbat chog'ida u bexosdan muallifni bosh harflari bilan, «R-T-M» deb atab yubordi."
+],
+[
+15.7,
+21.93,
+"Jurnalistlar uchun bu yetarli edi: tez orada butun dunyo Robert Tappan Morris ismini bildi."
+]
+],
+"v": "big"
+},
+{
+"i": 30,
+"start": 427.69,
+"dur": 16.608,
+"vdur": 15.708141,
+"chapter": "4-BOB · Muallif qo'rqib ketdi",
+"subs": [
+[
+0.35,
+4.42,
+"Bu internet haqidagi birinchi katta yangiliklardan biri bo'ldi."
+],
+[
+4.42,
+10.82,
+"Ko'pchilik oddiy odamlar «kompyuter virusi» degan so'zni birinchi marta aynan shu kunlarda eshitdi."
+],
+[
+10.82,
+16.06,
+"Bitta dasturchining tajribasi bir kechada gazetalarning bosh sahifalariga chiqdi."
+]
+],
+"v": "quote"
+},
+{
+"i": 31,
+"start": 444.298,
+"dur": 4.518,
+"vdur": 3.018435,
+"chapter": "5-BOB · Hujjatlar nima deydi",
+"subs": [
+[
+0.35,
+3.37,
+"Endi rasmiy hujjatlarni ochamiz."
+]
+],
+"v": "chapter"
+},
+{
+"i": 32,
+"start": 448.816,
+"dur": 12.73,
+"vdur": 11.830408,
+"chapter": "5-BOB · Hujjatlar nima deydi",
+"subs": [
+[
+0.35,
+6.23,
+"Voqeadan keyin Amerika Kongressi davlat hisob palatasidan tekshiruv o'tkazishni so'radi."
+],
+[
+6.23,
+12.18,
+"Bir ming to'qqiz yuz sakson to'qqizinchi yilning iyun oyida rasmiy hisobot e'lon qilindi."
+]
+],
+"v": "doc"
+},
+{
+"i": 33,
+"start": 461.547,
+"dur": 13.172,
+"vdur": 12.271587,
+"chapter": "5-BOB · Hujjatlar nima deydi",
+"subs": [
+[
+0.35,
+6.04,
+"Hisobotda aytilishicha, qurt ma'lumotlarni o'chirmagan va doimiy zarar yetkazmagan."
+],
+[
+6.04,
+12.62,
+"Ammo minglab kompyuterlarning ish vaqti va mutaxassislarning ko'p soatlik mehnati behuda ketgan."
+]
+],
+"v": "quote"
+},
+{
+"i": 34,
+"start": 474.718,
+"dur": 17.967,
+"vdur": 17.066508,
+"chapter": "5-BOB · Hujjatlar nima deydi",
+"subs": [
+[
+0.35,
+2.83,
+"Eng muhim xulosa esa boshqa edi."
+],
+[
+2.83,
+4.07,
+"Hisobotga ko'ra,"
+],
+[
+4.07,
+14.31,
+"dasturdagi bir nechta o'zgarish bilan qurt ancha katta zarar yetkazishi va maxfiy ma'lumotlarni ham xavf ostiga qo'yishi mumkin edi."
+],
+[
+14.31,
+17.42,
+"Ya'ni bu safar dunyo arzon qutulgan edi."
+]
+],
+"v": "quote"
+},
+{
+"i": 35,
+"start": 492.685,
+"dur": 19.834,
+"vdur": 18.933855,
+"chapter": "5-BOB · Hujjatlar nima deydi",
+"subs": [
+[
+0.35,
+4.51,
+"Zarar miqdori haqidagi baholar esa juda turlicha bo'ldi."
+],
+[
+4.51,
+8.96,
+"Turli manbalarda yuz ming dollardan o'n million dollargacha,"
+],
+[
+8.96,
+12.53,
+"ba'zilarida undan ham ko'p raqamlar keltiriladi."
+],
+[
+12.53,
+19.28,
+"Aniq hisoblashning iloji bo'lmagan, chunki har bir tashkilot yo'qotishni o'zicha baholagan."
+]
+],
+"v": "big"
+},
+{
+"i": 36,
+"start": 512.519,
+"dur": 4.344,
+"vdur": 2.844286,
+"chapter": "6-BOB · Sud",
+"subs": [
+[
+0.35,
+3.19,
+"Tergov uzoq davom etmadi."
+]
+],
+"v": "chapter"
+},
+{
+"i": 37,
+"start": 516.863,
+"dur": 14.367,
+"vdur": 13.467415,
+"chapter": "6-BOB · Sud",
+"subs": [
+[
+0.35,
+2.84,
+"Tez orada tergov Morrisga olib keldi."
+],
+[
+2.84,
+13.82,
+"U Amerikada bir ming to'qqiz yuz sakson oltinchi yilda qabul qilingan Kompyuter firibgarligi va suiiste'mollik to'g'risidagi qonun bo'yicha javobgarlikka tortildi."
+]
+],
+"v": "doc"
+},
+{
+"i": 38,
+"start": 531.231,
+"dur": 10.385,
+"vdur": 9.485193,
+"chapter": "6-BOB · Sud",
+"subs": [
+[
+0.35,
+6.16,
+"Bir ming to'qqiz yuz to'qsoninchi yilning yanvarida hakamlar hay'ati uni aybdor deb topdi."
+],
+[
+6.16,
+9.84,
+"Bu ushbu qonun bo'yicha birinchi og'ir jinoyat hukmi edi."
+]
+],
+"v": "timeline"
+},
+{
+"i": 39,
+"start": 541.616,
+"dur": 15.828,
+"vdur": 14.928413,
+"chapter": "6-BOB · Sud",
+"subs": [
+[
+0.35,
+1.85,
+"Hukm qanday bo'ldi?"
+],
+[
+1.85,
+8.49,
+"Uch yil shartli jazo, to'rt yuz soat jamoat ishlari va o'n ming ellik dollar jarima."
+],
+[
+8.49,
+13.38,
+"Bunga uning nazorati uchun ketadigan xarajatlar ham qo'shildi."
+],
+[
+13.38,
+15.28,
+"Morris qamoqqa tushmadi."
+]
+],
+"v": "list"
+},
+{
+"i": 40,
+"start": 557.444,
+"dur": 21.575,
+"vdur": 20.675351,
+"chapter": "6-BOB · Sud",
+"subs": [
+[
+0.35,
+2.14,
+"Morris apellyatsiya berdi."
+],
+[
+2.14,
+6.55,
+"Uning himoyachilari u zarar yetkazishni niyat qilmaganini aytdi."
+],
+[
+6.55,
+13.17,
+"Ammo bir ming to'qqiz yuz to'qson birinchi yilda apellyatsiya sudi hukmni o'zgarishsiz qoldirdi."
+],
+[
+13.17,
+18.2,
+"Sud xulosasi aniq edi: ruxsatsiz kirishning o'zi qasddan qilingan bo'lsa,"
+],
+[
+18.2,
+21.03,
+"uning oqibatlari uchun ham javob berasiz."
+]
+],
+"v": "doc"
+},
+{
+"i": 41,
+"start": 579.019,
+"dur": 5.61,
+"vdur": 4.109773,
+"chapter": "7-BOB · Oqibatlar",
+"subs": [
+[
+0.35,
+4.46,
+"Bu voqea internetni butunlay o'zgartirdi."
+]
+],
+"v": "chapter"
+},
+{
+"i": 42,
+"start": 584.629,
+"dur": 16.885,
+"vdur": 15.984921,
+"chapter": "7-BOB · Oqibatlar",
+"subs": [
+[
+0.35,
+3.8,
+"Morris qurti internet tarixida burilish nuqtasi bo'ldi."
+],
+[
+3.8,
+5.74,
+"Voqeadan bir necha hafta o'tib,"
+],
+[
+5.74,
+14.52,
+"Amerika mudofaa ilg'or tadqiqotlar agentligi Karnegi-Mellon universitetida birinchi kompyuter favqulodda vaziyatlarga javob berish jamoasi —"
+],
+[
+14.52,
+16.33,
+"Sert markazini tashkil qildi."
+]
+],
+"v": "big"
+},
+{
+"i": 43,
+"start": 601.514,
+"dur": 17.2,
+"vdur": 16.300249,
+"chapter": "7-BOB · Oqibatlar",
+"subs": [
+[
+0.35,
+3.61,
+"Bu markaz kiberhujumlar haqida xabar beradigan,"
+],
+[
+3.61,
+10.34,
+"zaifliklarni muvofiqlashtiradigan va tashkilotlarga yordam beradigan birinchi rasmiy tuzilma edi."
+],
+[
+10.34,
+16.65,
+"Bugun dunyoning deyarli har bir davlatida, jumladan O'zbekistonda ham shunday jamoalar bor."
+]
+],
+"v": "quote"
+},
+{
+"i": 44,
+"start": 618.714,
+"dur": 15.366,
+"vdur": 14.465873,
+"chapter": "7-BOB · Oqibatlar",
+"subs": [
+[
+0.35,
+6.11,
+"Odamlar birinchi marta tushundiki, tarmoqdagi ishonch o'z-o'zidan xavfsizlik bermaydi."
+],
+[
+6.11,
+6.71,
+"Parollar,"
+],
+[
+6.71,
+14.82,
+"yangilanishlar va himoya tizimlari haqidagi zamonaviy tushunchalarning ko'pi aynan shu voqeadan keyin shakllana boshladi."
+]
+],
+"v": "big"
+},
+{
+"i": 45,
+"start": 634.08,
+"dur": 17.628,
+"vdur": 16.727959,
+"chapter": "7-BOB · Oqibatlar",
+"subs": [
+[
+0.35,
+1.74,
+"Morrisning o'zi-chi?"
+],
+[
+1.74,
+4.67,
+"Uning hayoti kutilmagan tarzda davom etdi."
+],
+[
+4.67,
+9.41,
+"U keyinchalik Massachusets texnologiya institutida professor bo'ldi."
+],
+[
+9.41,
+13.94,
+"Do'stlari bilan birga internet-kompaniyalar ochdi, ulardan biri —"
+],
+[
+13.94,
+17.08,
+"mashhur «Uay Kombinator» startap tezlatgichi."
+]
+],
+"v": "profile"
+},
+{
+"i": 46,
+"start": 651.708,
+"dur": 12.394,
+"vdur": 11.493719,
+"chapter": "7-BOB · Oqibatlar",
+"subs": [
+[
+0.35,
+7.65,
+"Ya'ni bir paytlar internetni to'xtatib qo'ygan odam keyinchalik minglab startaplarning tug'ilishiga yordam berdi."
+],
+[
+7.65,
+11.84,
+"Bu hikoya bizga xato va mas'uliyat haqida ko'p narsani o'rgatadi."
+]
+],
+"v": "quote"
+},
+{
+"i": 47,
+"start": 664.102,
+"dur": 5.552,
+"vdur": 4.051723,
+"chapter": "8-BOB · Morrisdan keyingi qurtlar",
+"subs": [
+[
+0.35,
+4.4,
+"Morris qurti oxirgisi emas, birinchisi edi."
+]
+],
+"v": "chapter"
+},
+{
+"i": 48,
+"start": 669.654,
+"dur": 16.98,
+"vdur": 16.07966,
+"chapter": "8-BOB · Morrisdan keyingi qurtlar",
+"subs": [
+[
+0.35,
+5.09,
+"Ikki ming birinchi yilning iyulida «Kod Red» nomli qurt paydo bo'ldi."
+],
+[
+5.09,
+7.15,
+"Tadqiqotchilar hisobiga ko'ra,"
+],
+[
+7.15,
+13.68,
+"u o'n to'rt soatdan kam vaqt ichida uch yuz ellik to'qqiz mingdan ortiq kompyuterni zararlagan."
+],
+[
+13.68,
+16.43,
+"Bu Morris qurtidan oltmish barobar ko'p."
+]
+],
+"v": "timeline"
+},
+{
+"i": 49,
+"start": 686.633,
+"dur": 15.157,
+"vdur": 14.256893,
+"chapter": "8-BOB · Morrisdan keyingi qurtlar",
+"subs": [
+[
+0.35,
+6.18,
+"Ikki ming uchinchi yilda esa «Slemmer» qurti tarixdagi eng tez tarqalgan qurt bo'ldi."
+],
+[
+6.18,
+8.44,
+"Tadqiqotchilar ma'lumotiga ko'ra,"
+],
+[
+8.44,
+14.61,
+"u taxminan o'n daqiqa ichida zaif kompyuterlarning to'qson foizdan ko'prog'ini zararlagan."
+]
+],
+"v": "timeline"
+},
+{
+"i": 50,
+"start": 701.79,
+"dur": 14.878,
+"vdur": 13.978254,
+"chapter": "8-BOB · Morrisdan keyingi qurtlar",
+"subs": [
+[
+0.35,
+7.27,
+"Ikki ming o'n yettinchi yilda esa Vonnakray hujumi yuz ellikdan ortiq davlatdagi kompyuterlarni qulfladi."
+],
+[
+7.27,
+10.77,
+"Kasalxonalar, zavodlar va temir yo'llar zarar ko'rdi."
+],
+[
+10.77,
+14.33,
+"Bu hikoyani keyingi filmimizda batafsil aytib beramiz."
+]
+],
+"v": "timeline"
+},
+{
+"i": 51,
+"start": 716.668,
+"dur": 13.518,
+"vdur": 12.618027,
+"chapter": "8-BOB · Morrisdan keyingi qurtlar",
+"subs": [
+[
+0.35,
+5.56,
+"Har bir yangi qurt Morris qurti qo'ygan o'sha eski savolni qaytaradi:"
+],
+[
+5.56,
+8.21,
+"bizning tarmoq qanchalik ishonchli?"
+],
+[
+8.21,
+12.97,
+"Va har safar javob bir xil: zanjir eng zaif bo'g'inidek kuchli."
+]
+],
+"v": "quote"
+},
+{
+"i": 52,
+"start": 730.187,
+"dur": 14.317,
+"vdur": 12.817256,
+"chapter": "9-BOB · Bugungi saboqlar",
+"subs": [
+[
+0.35,
+2.47,
+"Endi eng muhim qismga o'tamiz."
+],
+[
+2.47,
+7.86,
+"Morris qurti o'ttiz besh yildan ko'proq vaqt oldin sodir bo'lgan bo'lsa ham,"
+],
+[
+7.86,
+10.26,
+"uning saboqlari bugun ham dolzarb."
+],
+[
+10.26,
+13.17,
+"Keling, ularni birma-bir ko'rib chiqamiz."
+]
+],
+"v": "chapter"
+},
+{
+"i": 53,
+"start": 744.504,
+"dur": 19.604,
+"vdur": 18.703515,
+"chapter": "9-BOB · Bugungi saboqlar",
+"subs": [
+[
+0.35,
+3.54,
+"Birinchi saboq: oddiy parol — ochiq eshik."
+],
+[
+3.54,
+8.41,
+"Qurt oson topiladigan parollar orqali ham kompyuterlarga kirgan."
+],
+[
+8.41,
+13.35,
+"Bugun ham buzg'unchilarning eng sevimli yo'li — kuchsiz parollar."
+],
+[
+13.35,
+19.05,
+"Shuning uchun uzun, murakkab va har bir sayt uchun alohida parol ishlating."
+]
+],
+"v": "lesson"
+},
+{
+"i": 54,
+"start": 764.107,
+"dur": 14.425,
+"vdur": 13.525465,
+"chapter": "9-BOB · Bugungi saboqlar",
+"subs": [
+[
+0.35,
+3.48,
+"Ikkinchi saboq: yangilanishlarni kechiktirmang."
+],
+[
+3.48,
+8.94,
+"Qurt foydalangan zaifliklarning ba'zilari mutaxassislarga oldindan ma'lum bo'lgan."
+],
+[
+8.94,
+13.88,
+"Telefon yoki kompyuteringiz yangilanishni so'rasa, uni keyinga qoldirmang."
+]
+],
+"v": "lesson"
+},
+{
+"i": 55,
+"start": 778.533,
+"dur": 11.697,
+"vdur": 10.79712,
+"chapter": "9-BOB · Bugungi saboqlar",
+"subs": [
+[
+0.35,
+3.76,
+"Uchinchi saboq: ikki bosqichli himoyani yoqing."
+],
+[
+3.76,
+9.19,
+"Parolingiz o'g'irlansa ham, ikkinchi qadam — telefoningizga keladigan kod —"
+],
+[
+9.19,
+11.15,
+"hisobingizni saqlab qoladi."
+]
+],
+"v": "lesson"
+},
+{
+"i": 56,
+"start": 790.23,
+"dur": 15.273,
+"vdur": 14.372993,
+"chapter": "9-BOB · Bugungi saboqlar",
+"subs": [
+[
+0.35,
+4.39,
+"To'rtinchi saboq: kichik xato katta oqibatga olib kelishi mumkin."
+],
+[
+4.39,
+6.45,
+"Morris tarmoqni buzmoqchi emasdi."
+],
+[
+6.45,
+10.55,
+"Ammo bitta noto'g'ri hisob-kitob minglab kompyuterlarni to'xtatdi."
+],
+[
+10.55,
+14.72,
+"Texnologiyada mas'uliyat niyat bilan emas, oqibat bilan o'lchanadi."
+]
+],
+"v": "lesson"
+},
+{
+"i": 57,
+"start": 805.503,
+"dur": 17.142,
+"vdur": 16.2422,
+"chapter": "9-BOB · Bugungi saboqlar",
+"subs": [
+[
+0.35,
+6.42,
+"Va beshinchi saboq: birovning kompyuteriga ruxsatsiz kirish, hatto qiziqish uchun bo'lsa ham,"
+],
+[
+6.42,
+7.72,
+"jinoyat hisoblanadi."
+],
+[
+7.72,
+12.29,
+"Bu qoida o'ttiz besh yil oldin ham amal qilgan, bugun ham amal qiladi."
+],
+[
+12.29,
+16.59,
+"O'zbekistonda ham bunday harakatlar uchun qonuniy javobgarlik bor."
+]
+],
+"v": "lesson"
+},
+{
+"i": 58,
+"start": 822.645,
+"dur": 16.179,
+"vdur": 15.278571,
+"chapter": "9-BOB · Bugungi saboqlar",
+"subs": [
+[
+0.35,
+6.28,
+"Xulosa qilib aytganda, Morris qurti internetning bolalik davridagi eng katta saboq bo'ldi."
+],
+[
+6.28,
+15.63,
+"U bizga tarmoqdagi har bir kompyuter bir-biriga bog'liq ekanini va bitta zaif bo'g'in butun tizimni to'xtatib qo'yishi mumkinligini ko'rsatdi."
+]
+],
+"v": "net"
+},
+{
+"i": 59,
+"start": 838.824,
+"dur": 12.788,
+"vdur": 11.888458,
+"chapter": "9-BOB · Bugungi saboqlar",
+"subs": [
+[
+0.35,
+3.54,
+"Bugun internetga milliardlab qurilmalar ulangan."
+],
+[
+3.54,
+6.53,
+"Xavf ham, mas'uliyat ham ming barobar oshgan."
+],
+[
+6.53,
+12.24,
+"Shuning uchun o'zingizni va yaqinlaringizni himoya qilish — har birimizning vazifamiz."
+]
+],
+"v": "big"
+},
+{
+"i": 60,
+"start": 851.612,
+"dur": 24.081,
+"vdur": 23.181247,
+"chapter": "9-BOB · Bugungi saboqlar",
+"subs": [
+[
+0.35,
+6.45,
+"Agar bu hikoya sizga yoqqan bo'lsa, kanalga obuna bo'ling va qo'ng'iroqchani bosing."
+],
+[
+6.45,
+11.03,
+"«Kiber-tarix» seriyasida keyingi safar yana bir haqiqiy voqea —"
+],
+[
+11.03,
+17.35,
+"dunyo bo'ylab minglab kompyuterlarni garovga olgan Vonnakray hujumi haqida gaplashamiz."
+],
+[
+17.35,
+22.08,
+"Izohlarda yozing: siz qaysi kiberhujum haqida bilishni xohlaysiz?"
+],
+[
+22.08,
+23.53,
+"Ko'rishguncha, xayr!"
+]
+],
+"v": "end"
+}
+]
