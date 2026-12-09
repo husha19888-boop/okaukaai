@@ -49,7 +49,7 @@ async def partners(cb: CallbackQuery):
 @router.callback_query(F.data == "about")
 async def about(cb: CallbackQuery):
     await cb.message.edit_text(
-        "ℹ️ <b>Oka-uka AI</b>\nYouTube: Oka_uka_ai\nInstagram: @oka_uka_ai\n\n"
+        "ℹ️ <b>Oka-uka AI</b>\nYouTube: Oka_uka_ai\nInstagram: @oka_uka_ai_video\n\n"
         "Buyurtma → to'lov cheki → biz tasdiqlaymiz → natija shu botga keladi.",
         reply_markup=main_menu())
     await cb.answer()
