@@ -74,7 +74,9 @@ async def get_material(msg: Message, state: FSMContext, bot: Bot):
             return await msg.answer("Matn 1000 belgidan oshmasin.", reply_markup=cancel_kb())
         await state.update_data(material_type="text", material=msg.text)
     price = SERVICES[data["service"]][1]
-    if not CARD_NUMBER:
+    card = await db.get_setting("card_number", CARD_NUMBER)
+    owner = await db.get_setting("card_owner", CARD_OWNER)
+    if not card:
         # No card configured yet: register the order and let the admin send payment details.
         d = await state.get_data()
         oid = await db.create(msg.from_user.id, msg.from_user.username, d["service"], d.get("style"),
@@ -86,7 +88,7 @@ async def get_material(msg: Message, state: FSMContext, bot: Bot):
         return
     await state.set_state(Order.receipt)
     await msg.answer(
-        f"💳 <b>To'lov</b>: {fmt(price)} so'm\n\nKarta: <code>{CARD_NUMBER}</code>\nEgasi: {CARD_OWNER}\n\n"
+        f"💳 <b>To'lov</b>: {fmt(price)} so'm\n\nKarta: <code>{card}</code>\nEgasi: {owner}\n\n"
         "To'lagach, <b>chek skrinshotini</b> shu yerga yuboring.", reply_markup=cancel_kb())
 
 

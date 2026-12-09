@@ -53,3 +53,16 @@ async def queue(msg: Message):
         return await msg.answer("Navbat bo'sh.")
     await msg.answer("\n".join(
         f"#{r['id']} {SERVICES[r['service']][0]} | {r['status']} | {r['price']} so'm" for r in rows))
+
+
+@router.message(Command("karta"))
+async def set_card(msg: Message):
+    parts = (msg.text or "").split()[1:]
+    digits = "".join(p for p in parts if p.isdigit())
+    name = " ".join(p for p in parts if not p.isdigit())
+    if len(digits) != 16 or not name:
+        return await msg.answer("Yozish tartibi:\n<code>/karta 8600 1234 5678 9012 Ism Familiya</code>")
+    card = " ".join(digits[i:i + 4] for i in range(0, 16, 4))
+    await db.set_setting("card_number", card)
+    await db.set_setting("card_owner", name)
+    await msg.answer(f"✅ To'lov kartasi saqlandi:\n<code>{card}</code>\n{name}\n\nMijozlar endi shu kartani ko'radi.")

@@ -15,12 +15,13 @@ CREATE TABLE IF NOT EXISTS orders (
     status TEXT NOT NULL DEFAULT 'new',   -- new, paid_wait, in_work, done, rejected
     created_at TEXT DEFAULT CURRENT_TIMESTAMP
 );
+CREATE TABLE IF NOT EXISTS settings (key TEXT PRIMARY KEY, value TEXT);
 """
 
 
 async def init():
     async with aiosqlite.connect(DB_PATH) as db:
-        await db.execute(SCHEMA)
+        await db.executescript(SCHEMA)
         await db.commit()
 
 
@@ -62,3 +63,16 @@ async def queue():
         cur = await db.execute(
             "SELECT * FROM orders WHERE status IN ('paid_wait','in_work') ORDER BY id")
         return await cur.fetchall()
+
+
+async def set_setting(key, value):
+    async with aiosqlite.connect(DB_PATH) as db:
+        await db.execute("INSERT OR REPLACE INTO settings(key,value) VALUES(?,?)", (key, value))
+        await db.commit()
+
+
+async def get_setting(key, default=""):
+    async with aiosqlite.connect(DB_PATH) as db:
+        cur = await db.execute("SELECT value FROM settings WHERE key=?", (key,))
+        row = await cur.fetchone()
+        return row[0] if row else default
