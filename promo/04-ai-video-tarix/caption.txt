@@ -1,0 +1,10 @@
+🎬 AI qanday qilib video yaratishni o'rgandi? (qisqa tarix)
+
+2014 — GAN kashf etildi: ikki tarmoq bir-biriga qarshi. 2022 — matndan rasm ommalashdi (DALL·E 2, Midjourney, Stable Diffusion). 2024 — navbat videoga keldi (Sora va Veo). 10 yildan kamroq vaqtda oddiy g'oyadan tayyor videogacha yetib keldik.
+
+Sizning biznesingiz yoki mahsulotingiz uchun ham shunday video tayyorlaymiz.
+👉 Buyurtma: @okauka_ai_bot (havola profilda)
+
+#AIvideo #sunьiyintellekt #videomarketing #Uzbekistan #OkaUkaAI
+
+Manbalar: GAN — Goodfellow va boshqalar, arXiv:1406.2661 (NeurIPS 2014); matndan rasm 2022 — Wikipedia, deeplearning.ai; Sora — OpenAI, 2024-yil 15-fevral (TechCrunch, Axios); Veo — Google I/O, 2024-yil 14-may (TechCrunch, VentureBeat).
