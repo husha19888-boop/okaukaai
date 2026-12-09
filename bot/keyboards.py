@@ -1,0 +1,54 @@
+from aiogram.utils.keyboard import InlineKeyboardBuilder
+from catalog import SERVICES, STYLES, PARTNERS
+
+
+def main_menu():
+    b = InlineKeyboardBuilder()
+    b.button(text="🛒 Xizmatlar", callback_data="services")
+    b.button(text="🔗 AI dasturlar (hamkor)", callback_data="partners")
+    b.button(text="📦 Buyurtmalarim", callback_data="my")
+    b.button(text="ℹ️ Biz haqimizda", callback_data="about")
+    b.adjust(1)
+    return b.as_markup()
+
+
+def services_menu():
+    b = InlineKeyboardBuilder()
+    for key, (title, price, *_rest) in SERVICES.items():
+        b.button(text=f"{title} — {price:,} so'm".replace(",", " "), callback_data=f"svc:{key}")
+    b.button(text="⬅️ Orqaga", callback_data="home")
+    b.adjust(1)
+    return b.as_markup()
+
+
+def styles_menu():
+    b = InlineKeyboardBuilder()
+    for i, s in enumerate(STYLES):
+        b.button(text=s, callback_data=f"sty:{i}")
+    b.button(text="❌ Bekor qilish", callback_data="cancel")
+    b.adjust(2)
+    return b.as_markup()
+
+
+def partners_menu():
+    b = InlineKeyboardBuilder()
+    for title, url in PARTNERS:
+        b.button(text=title, url=url)
+    b.button(text="⬅️ Orqaga", callback_data="home")
+    b.adjust(1)
+    return b.as_markup()
+
+
+def cancel_kb():
+    b = InlineKeyboardBuilder()
+    b.button(text="❌ Bekor qilish", callback_data="cancel")
+    return b.as_markup()
+
+
+def admin_order_kb(order_id: int):
+    b = InlineKeyboardBuilder()
+    b.button(text="✅ To'lov tasdiqlandi", callback_data=f"adm:ok:{order_id}")
+    b.button(text="❌ Rad etish", callback_data=f"adm:no:{order_id}")
+    b.button(text="📤 Natijani yuborish", callback_data=f"adm:dl:{order_id}")
+    b.adjust(2, 1)
+    return b.as_markup()

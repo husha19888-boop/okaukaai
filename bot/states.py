@@ -1,0 +1,11 @@
+from aiogram.fsm.state import State, StatesGroup
+
+
+class Order(StatesGroup):
+    style = State()
+    material = State()
+    receipt = State()
+
+
+class Deliver(StatesGroup):
+    result = State()
