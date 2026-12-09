@@ -14,6 +14,7 @@ from aiogram.types import Message, CallbackQuery, FSInputFile
 
 import db
 import enhance_img
+import subs
 from config import ADMIN_IDS
 from keyboards import enhance_kb, enhance_filters_kb, admin_enh_kb
 from states import Enhance
@@ -59,16 +60,37 @@ def _cleanup(tmp, *paths):
         pass
 
 
-@router.callback_query(F.data == "enh")
-async def enh_start(cb: CallbackQuery, state: FSMContext):
-    if await db.is_blocked(cb.from_user.id):
-        return await cb.answer("Kechirasiz, siz bu xizmatdan foydalana olmaysiz.", show_alert=True)
+async def _show_enh_menu(cb, state):
     await state.set_state(Enhance.waiting)
     try:
         await cb.message.edit_text(NOTICE, reply_markup=enhance_kb())
     except Exception:
         await cb.message.answer(NOTICE, reply_markup=enhance_kb())
+
+
+@router.callback_query(F.data == "enh")
+async def enh_start(cb: CallbackQuery, state: FSMContext, bot: Bot):
+    if await db.is_blocked(cb.from_user.id):
+        return await cb.answer("Kechirasiz, siz bu xizmatdan foydalana olmaysiz.", show_alert=True)
+    if not await subs.is_subscribed(bot, cb.from_user.id):
+        text, kb = await subs.sub_prompt("enh")
+        try:
+            await cb.message.edit_text(text, reply_markup=kb)
+        except Exception:
+            await cb.message.answer(text, reply_markup=kb)
+        return await cb.answer()
+    await _show_enh_menu(cb, state)
     await cb.answer()
+
+
+@router.callback_query(F.data.startswith("subcheck:"))
+async def subcheck(cb: CallbackQuery, state: FSMContext, bot: Bot):
+    action = cb.data.split(":")[1]
+    if not await subs.is_subscribed(bot, cb.from_user.id):
+        return await cb.answer("Hali obuna bo'lmagansiz. Kanalga obuna bo'lib, qayta bosing 🙂", show_alert=True)
+    if action == "enh":
+        await _show_enh_menu(cb, state)
+    await cb.answer("Rahmat! ✅")
 
 
 @router.message(Enhance.waiting, F.photo | F.document)
@@ -76,6 +98,9 @@ async def enh_do(msg: Message, state: FSMContext, bot: Bot):
     uid = msg.from_user.id
     if await db.is_blocked(uid):
         return await msg.answer("Kechirasiz, siz bu xizmatdan foydalana olmaysiz.")
+    if not await subs.is_subscribed(bot, uid):
+        text, kb = await subs.sub_prompt("enh")
+        return await msg.answer(text, reply_markup=kb)
 
     if msg.photo:
         file_id = msg.photo[-1].file_id
