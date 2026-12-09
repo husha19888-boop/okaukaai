@@ -79,6 +79,9 @@ Asboblar: `/home/user/okaukaai/tools/` (GitHub: husha19888-boop/okaukaai) — sk
 7. [ ] Yangi xato topilsa — SHU FAYLGA qo'shing va GitHub nusxasini yangilang.
 
 ## 7. Talaffuz (Muxlisa TTS)
+- AVTOMATIK: tools/muxlisa_tts.sh endi tools/talaffuz.tsv lug'atini qo'llaydi (Claude→Klod, YouTube→Yutub, Reels→Rils ...),
+  qo'shimchalarni ham (Claude'da→Klodda) va shunday so'z bilan boshlangan gapga yumshoq kirish qo'shadi. Matnni oddiy yozing.
+  Yangi inglizcha so'z chiqsa — talaffuz.tsv ga qo'shing (TAB bilan ajratilgan).
 - Inglizcha nomlarni TTS matnida o'zbekcha yozing, subtitrda esa asl yozuv qolsin (s*.txt = subtitr, t*.txt = TTS):
   Claude → Klod, Claude'da → Klodda, Claude'ga → Klodga, Claude Code → Klod Kod.
   ("Claude" asl holida "Slaudi" bo'lib o'qilgan — 2026-12-09 xato.)

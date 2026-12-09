@@ -6,12 +6,24 @@
 set -euo pipefail
 IN="$1"; OUT="$2"; SP="${3:-1}"
 W=$(mktemp -d)
-python3 - "$IN" "$W" "$SP" <<'PY'
+python3 - "$IN" "$W" "$SP" "$(dirname "$0")/talaffuz.tsv" <<'PY'
 import json, re, sys, pathlib
 src, w, sp = sys.argv[1], pathlib.Path(sys.argv[2]), int(sys.argv[3])
 t = pathlib.Path(src).read_text(encoding="utf-8")
 t = t.replace("ʻ", "'").replace("’", "'").replace("‘", "'").replace("`", "'")
+# talaffuz lug'ati (tools/talaffuz.tsv): inglizcha nomlar o'zbekcha o'qilsin
+lug = []
+for ln in (pathlib.Path(__file__ if False else sys.argv[4]).read_text(encoding="utf-8").splitlines()):
+    if ln.strip() and not ln.startswith("#") and "\t" in ln:
+        a, b = ln.split("\t", 1); lug.append((a.strip(), b.strip()))
+lug.sort(key=lambda x: -len(x[0]))
+for a, b in lug:
+    # Claude'da -> Klodda ; Claude -> Klod (so'z chegarasida, katta-kichik harf farqsiz)
+    t = re.sub(r"\b" + re.escape(a) + r"'(?=[a-zA-Z])", b, t, flags=re.I)
+    t = re.sub(r"\b" + re.escape(a) + r"\b", b, t, flags=re.I)
+mapped = {b.split()[0] for _, b in lug}
 sents = [s.strip() for s in re.split(r"(?<=[.!?…])\s+|\n+", t) if s.strip()]
+sents = [("... " + x) if any(x.split()[0].lower().startswith(m.lower()) for m in mapped) else x for x in sents]
 chunks, cur = [], ""
 for s in sents:
     if cur and len(cur) + len(s) + 1 > 400:
@@ -38,6 +50,6 @@ for r in "$W"/req*.json; do
   ffmpeg -v error -y -f lavfi -i anullsrc=r=44100:cl=mono -t 0.35 "${o%.wav}_gap.wav"
   echo "file '${o%.wav}_44.wav'" >> "$W/list.txt"; echo "file '${o%.wav}_gap.wav'" >> "$W/list.txt"
 done
-ffmpeg -v error -y -f concat -safe 0 -i "$W/list.txt" -c pcm_s16le "$W/raw.wav"
+ffmpeg -v error -y -f concat -safe 0 -i "$W/list.txt" -af "silenceremove=start_periods=1:start_threshold=-50dB:start_silence=0.12" -c:a pcm_s16le "$W/raw.wav"
 bash "$(dirname "$0")/master.sh" "$W/raw.wav" "$OUT"
 rm -rf "$W"; echo "tayyor: $OUT"
