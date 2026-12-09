@@ -9,7 +9,7 @@ GAP=0.35
 durs=[sf.info(f's{i}.wav').duration for i in range(1,6)]
 starts=[0];[starts.append(starts[-1]+d+GAP) for d in durs[:-1]]
 TOTAL=starts[-1]+durs[-1]+1.2
-subs=[open(f's{i}.txt').read().strip() for i in range(1,6)]
+subs=[open(f"s{i}.txt").read().strip() for i in range(1,6)]
 # background gradient base
 yy,xx=np.mgrid[0:H,0:W]/np.array([H,W])[:,None,None] if False else (np.mgrid[0:H,0:W][0]/H, np.mgrid[0:H,0:W][1]/W)
 c1=np.array([12,12,30.]);c2=np.array([60,30,120.]);c3=np.array([200,90,60.])

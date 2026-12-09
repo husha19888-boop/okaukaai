@@ -77,3 +77,9 @@ Asboblar: `/home/user/okaukaai/tools/` (GitHub: husha19888-boop/okaukaai) — sk
 5. [ ] Hajm < 95 MB; davomiylik to'g'ri; oxirida 2 s fade.
 6. [ ] YouTube limiti (bugun ishlatilganmi?) tekshirildi.
 7. [ ] Yangi xato topilsa — SHU FAYLGA qo'shing va GitHub nusxasini yangilang.
+
+## 7. Talaffuz (Muxlisa TTS)
+- Inglizcha nomlarni TTS matnida o'zbekcha yozing, subtitrda esa asl yozuv qolsin (s*.txt = subtitr, t*.txt = TTS):
+  Claude → Klod, Claude'da → Klodda, Claude'ga → Klodga, Claude Code → Klod Kod.
+  ("Claude" asl holida "Slaudi" bo'lib o'qilgan — 2026-12-09 xato.)
+- Tayyor ovozni faster-whisper (voice/cbvenv) bilan qaytarib eshitib tekshiring.
