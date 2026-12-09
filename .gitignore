@@ -9,3 +9,6 @@ tools/tts_fallback.log
 bot/replied.txt
 bot/tasks/
 bot/kanal_posted.txt
+promo/02-novvoyxona/*.png
+promo/02-novvoyxona/*.wav
+promo/02-novvoyxona/*.mp4
