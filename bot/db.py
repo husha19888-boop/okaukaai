@@ -241,3 +241,30 @@ async def enh_inc(user_id, username=None, file_id=None):
         await db.execute("INSERT INTO enh_log(user_id,username,file_id) VALUES(?,?,?)",
                          (user_id, username, file_id))
         await db.commit()
+
+
+async def enh_today_total():
+    """How many images were enhanced today across all users."""
+    async with aiosqlite.connect(DB_PATH) as db:
+        cur = await db.execute("SELECT COALESCE(SUM(cnt),0) FROM enh_usage WHERE day=date('now')")
+        return (await cur.fetchone())[0]
+
+
+async def enh_total():
+    """All-time enhanced images."""
+    async with aiosqlite.connect(DB_PATH) as db:
+        cur = await db.execute("SELECT COUNT(*) FROM enh_log")
+        return (await cur.fetchone())[0]
+
+
+async def blocked_count():
+    async with aiosqlite.connect(DB_PATH) as db:
+        cur = await db.execute("SELECT COUNT(*) FROM blocked")
+        return (await cur.fetchone())[0]
+
+
+async def backup_db(dest_path):
+    """SQLite-safe online backup to dest_path (works while the bot is live)."""
+    async with aiosqlite.connect(DB_PATH) as src:
+        async with aiosqlite.connect(dest_path) as dst:
+            await src.backup(dst)

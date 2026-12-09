@@ -1,3 +1,5 @@
+import time
+
 from aiogram import Router, F, Bot
 from aiogram.filters import Command
 from aiogram.fsm.context import FSMContext
@@ -66,6 +68,27 @@ async def stat(msg: Message):
     s = await db.stats()
     await msg.answer(f"👤 Foydalanuvchilar: {s['users']} (taklif orqali: {s['ref_users']})\n"
                      f"🎁 Bepul sinovlar: {s['trials']}\n📦 Buyurtmalar: {s['orders']}")
+
+
+@router.message(Command("holat"))
+async def holat(msg: Message):
+    """Botning jonli holati: ishlash muddati, rasm tiniqlashtirgich, bloklanganlar."""
+    started = await db.get_setting("started_at", "")
+    up = ""
+    if started.isdigit():
+        secs = int(time.time()) - int(started)
+        h, rem = divmod(secs, 3600)
+        m, _ = divmod(rem, 60)
+        up = f"{h} soat {m} daqiqa"
+    enh_today = await db.enh_today_total()
+    enh_all = await db.enh_total()
+    blocked = await db.blocked_count()
+    await msg.answer(
+        "🟢 <b>Bot ishlab turibdi</b>\n"
+        f"⏱ Ishlash muddati: {up or 'noma’lum'}\n"
+        f"✨ Bugun tiniqlangan rasmlar: {enh_today}\n"
+        f"✨ Jami tiniqlangan: {enh_all}\n"
+        f"🚫 Bloklanganlar: {blocked}")
 
 
 @router.message(Command("karta"))
