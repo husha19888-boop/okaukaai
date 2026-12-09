@@ -87,3 +87,13 @@ Asboblar: `/home/user/okaukaai/tools/` (GitHub: husha19888-boop/okaukaai) — sk
   ("Claude" asl holida "Slaudi" bo'lib o'qilgan — 2026-12-09 xato.)
 - GAPNI INGLIZCHA NOM BILAN BOSHLAMANG: Muxlisa gap boshidagi birinchi undoshni kesadi ("Klod..." -> "lod"). Oldiga so'z qo'ying: "Sun'iy intellekt Klod bilan...", "Shundan so'ng Klod...". Tekshiruv: gap boshida 50 ms ichida peak > 0.5 bo'lsa — kesilgan.
 - Tayyor ovozni faster-whisper (voice/cbvenv) bilan qaytarib eshitib tekshiring.
+
+## 8. Botga odam olib kelish — HAR BIR video uchun majburiy (2026-12-09, foydalanuvchi tasdiqlagan)
+- **Oxirgi kadr (2–3 s)**: "🎁 Bepul ovoz sinovi — Telegram: @okauka_ai_bot" (katta, o'qiladigan; emoji glif emas — matn yoki o'zimiz chizgan belgi).
+- **Instagram caption** oxirida: "🎁 Bepul o'zbekcha diktor ovozi sinovi: Telegram'da @okauka_ai_bot (havola profilda)" + "Izohga OVOZ deb yozing — havolani javobda yuboramiz 👇".
+- **YouTube tavsifi** 1–2-qatorida: "🎁 Bepul o'zbekcha diktor ovozi sinovi va AI video xizmatlari: https://t.me/okauka_ai_bot?start=yt".
+- Havola manba belgilari: YouTube `?start=yt`, Instagram `?start=ig`, Telegram guruhlari `?start=tg` (bot.log'da `src=` — qaysi kanal odam olib kelayotganini ko'rish uchun).
+- **Asosiy @oka_uka_ai sahifasida har 3-video** — xizmat namoyishi (bepul ovoz sinovi / "AI reklama qanday yasaladi" / NAMUNA reklama), oxirida bot chaqiruvi.
+- Joylagandan keyin Instagram'da birinchi izohni o'zimiz yozamiz (create_comment) — bot chaqiruvi bilan.
+- Izohlarda "OVOZ", "VIDEO", "narx", "qanday", "bot" so'zlari bo'lsa — reply_to_comment: "Telegram'da @okauka_ai_bot → «Bepul ovoz sinovi» 🎁 (havola profilda)". Bir odamga bir marta.
+- Bot imkoniyatlari: bepul ovoz sinovi (1 marta, ≤200 belgi), do'st taklif qilish — ikkalasiga 20% kupon, /stat (admin).
