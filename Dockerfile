@@ -13,10 +13,9 @@ RUN pip install --no-cache-dir -r requirements.txt
 
 COPY bot/ .
 
-# Ma'lumotlar bazasi uchun jild (volume ulanmasa ham ishlaydi)
+# Ma'lumotlar bazasi uchun jild (Railway volume'ni o'zi ulaydi; VOLUME ko'rsatma shart emas)
 RUN mkdir -p /data
 ENV DB_PATH=/data/orders.db
-VOLUME ["/data"]
 
 # BOT_TOKEN, ADMIN_IDS — host muhit o'zgaruvchilaridan
 CMD ["python", "main.py"]
