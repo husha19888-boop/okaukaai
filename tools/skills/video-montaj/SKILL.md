@@ -97,3 +97,5 @@ Asboblar: `/home/user/okaukaai/tools/` (GitHub: husha19888-boop/okaukaai) — sk
 - Joylagandan keyin Instagram'da birinchi izohni o'zimiz yozamiz (create_comment) — bot chaqiruvi bilan.
 - Izohlarda "OVOZ", "VIDEO", "narx", "qanday", "bot" so'zlari bo'lsa — reply_to_comment: "Telegram'da @okauka_ai_bot → «Bepul ovoz sinovi» 🎁 (havola profilda)". Bir odamga bir marta.
 - Bot imkoniyatlari: bepul ovoz sinovi (1 marta, ≤200 belgi), do'st taklif qilish — ikkalasiga 20% kupon, /stat (admin).
+- **Telegram kanal @okauka_ai_kanal** (bot admin): har bir yangi video Instagram/YouTube'ga chiqqach, kanalga ham joylanadi:
+  `cd bot && /tmp/claude-0/s/206373103397/scratchpad/botvenv/bin/python kanal_post.py "<b>ilmoq</b>\n\n2–3 jumla" ../videos/NN-nom.mp4` (≤50 MB; HTML; ostida avtomatik "🎁 Bepul ovoz sinovi" tugmasi). Uzun film (>50 MB) uchun: tizer reel + YouTube havolasi (`--tugma "🎬 To'liq film|https://youtu.be/ID"`). Kanalga kuniga 1–3 post, takrorlamang (bot/kanal_posted.txt ga fayl nomini yozing).

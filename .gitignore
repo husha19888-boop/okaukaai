@@ -8,3 +8,4 @@ darslar/*/old/
 tools/tts_fallback.log
 bot/replied.txt
 bot/tasks/
+bot/kanal_posted.txt
