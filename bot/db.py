@@ -178,3 +178,66 @@ async def stats():
                      "trials": "SELECT COUNT(*) FROM trials", "orders": "SELECT COUNT(*) FROM orders"}.items():
             out[k] = (await (await db.execute(q)).fetchone())[0]
         return out
+
+
+# ---- Rasm tiniqlashtirgich: bloklash ro'yxati + kunlik limit + jurnal ----
+ENHANCE_SCHEMA = """
+CREATE TABLE IF NOT EXISTS blocked (
+    user_id INTEGER PRIMARY KEY,
+    created_at TEXT DEFAULT CURRENT_TIMESTAMP
+);
+CREATE TABLE IF NOT EXISTS enh_usage (
+    user_id INTEGER NOT NULL,
+    day TEXT NOT NULL,
+    cnt INTEGER NOT NULL DEFAULT 0,
+    PRIMARY KEY(user_id, day)
+);
+CREATE TABLE IF NOT EXISTS enh_log (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    user_id INTEGER,
+    username TEXT,
+    file_id TEXT,
+    created_at TEXT DEFAULT CURRENT_TIMESTAMP
+);
+"""
+
+
+async def init_enhance():
+    async with aiosqlite.connect(DB_PATH) as db:
+        await db.executescript(ENHANCE_SCHEMA)
+        await db.commit()
+
+
+async def is_blocked(user_id):
+    async with aiosqlite.connect(DB_PATH) as db:
+        cur = await db.execute("SELECT 1 FROM blocked WHERE user_id=?", (user_id,))
+        return await cur.fetchone() is not None
+
+
+async def block_user(user_id):
+    async with aiosqlite.connect(DB_PATH) as db:
+        await db.execute("INSERT OR IGNORE INTO blocked(user_id) VALUES(?)", (user_id,))
+        await db.commit()
+
+
+async def unblock_user(user_id):
+    async with aiosqlite.connect(DB_PATH) as db:
+        await db.execute("DELETE FROM blocked WHERE user_id=?", (user_id,))
+        await db.commit()
+
+
+async def enh_count_today(user_id):
+    async with aiosqlite.connect(DB_PATH) as db:
+        cur = await db.execute("SELECT cnt FROM enh_usage WHERE user_id=? AND day=date('now')", (user_id,))
+        row = await cur.fetchone()
+        return row[0] if row else 0
+
+
+async def enh_inc(user_id, username=None, file_id=None):
+    async with aiosqlite.connect(DB_PATH) as db:
+        await db.execute(
+            "INSERT INTO enh_usage(user_id,day,cnt) VALUES(?,date('now'),1) "
+            "ON CONFLICT(user_id,day) DO UPDATE SET cnt=cnt+1", (user_id,))
+        await db.execute("INSERT INTO enh_log(user_id,username,file_id) VALUES(?,?,?)",
+                         (user_id, username, file_id))
+        await db.commit()

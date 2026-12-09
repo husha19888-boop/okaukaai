@@ -5,6 +5,7 @@ from catalog import SERVICES, STYLES, PARTNERS
 def main_menu():
     b = InlineKeyboardBuilder()
     b.button(text="🎁 Bepul ovoz sinovi", callback_data="trial")
+    b.button(text="✨ Rasm sifatini yaxshilash (bepul)", callback_data="enh")
     b.button(text="🛒 Xizmatlar", callback_data="services")
     b.button(text="👥 Do'stni taklif qilish (20% chegirma)", callback_data="ref")
     b.button(text="🔗 AI dasturlar (hamkor)", callback_data="partners")
@@ -53,4 +54,18 @@ def admin_order_kb(order_id: int):
     b.button(text="❌ Rad etish", callback_data=f"adm:no:{order_id}")
     b.button(text="📤 Natijani yuborish", callback_data=f"adm:dl:{order_id}")
     b.adjust(2, 1)
+    return b.as_markup()
+
+
+def enhance_kb():
+    b = InlineKeyboardBuilder()
+    b.button(text="⬅️ Menyuga qaytish", callback_data="home")
+    return b.as_markup()
+
+
+def admin_enh_kb(user_id: int):
+    b = InlineKeyboardBuilder()
+    b.button(text="🚫 Bu foydalanuvchini bloklash", callback_data=f"enhblock:{user_id}")
+    b.button(text="✅ Blokni yechish", callback_data=f"enhunblock:{user_id}")
+    b.adjust(1)
     return b.as_markup()

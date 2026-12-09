@@ -12,7 +12,7 @@ from aiogram.client.session.aiohttp import AiohttpSession
 
 import db
 from config import BOT_TOKEN
-from handlers import admin, channel, growth, order, start, tasks as task_handlers
+from handlers import admin, channel, growth, order, start, enhance, tasks as task_handlers
 
 
 def make_session():
@@ -44,6 +44,7 @@ async def main():
         raise SystemExit("BOT_TOKEN .env faylida yo'q")
     await db.init()
     await db.init_growth()
+    await db.init_enhance()
     bot = Bot(BOT_TOKEN, session=make_session(), default=DefaultBotProperties(parse_mode=ParseMode.HTML))
     dp = Dispatcher()
 
@@ -58,6 +59,7 @@ async def main():
     dp.include_router(admin.router)   # admin first so its filters win
     dp.include_router(growth.router)
     dp.include_router(order.router)
+    dp.include_router(enhance.router)
     dp.include_router(start.router)
     dp.include_router(task_handlers.router)   # oxirida: boshqa hech narsa ushlamagan admin xabarlari = vazifa
     await bot.delete_webhook(drop_pending_updates=False)

@@ -13,3 +13,7 @@ class Deliver(StatesGroup):
 
 class Trial(StatesGroup):
     text = State()
+
+
+class Enhance(StatesGroup):
+    waiting = State()
