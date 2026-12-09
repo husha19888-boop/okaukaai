@@ -9,3 +9,7 @@ class Order(StatesGroup):
 
 class Deliver(StatesGroup):
     result = State()
+
+
+class Trial(StatesGroup):
+    text = State()

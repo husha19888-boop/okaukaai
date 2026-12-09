@@ -23,6 +23,12 @@ async def admin_action(cb: CallbackQuery, state: FSMContext, bot: Bot):
     if act == "ok":
         await db.set_status(oid, "in_work")
         await bot.send_message(order["user_id"], f"✅ #{oid}: to'lov tasdiqlandi. Tayyorlanmoqda…")
+        ref = await db.reward_referrer(order["user_id"])
+        if ref:
+            try:
+                await bot.send_message(ref, "🎟 Do'stingiz buyurtma berdi — sizga keyingi buyurtmaga 20% chegirma kuponi qo'shildi!")
+            except Exception:
+                pass
         await cb.answer("Tasdiqlandi")
     elif act == "no":
         await db.set_status(oid, "rejected")
@@ -53,6 +59,13 @@ async def queue(msg: Message):
         return await msg.answer("Navbat bo'sh.")
     await msg.answer("\n".join(
         f"#{r['id']} {SERVICES[r['service']][0]} | {r['status']} | {r['price']} so'm" for r in rows))
+
+
+@router.message(Command("stat"))
+async def stat(msg: Message):
+    s = await db.stats()
+    await msg.answer(f"👤 Foydalanuvchilar: {s['users']} (taklif orqali: {s['ref_users']})\n"
+                     f"🎁 Bepul sinovlar: {s['trials']}\n📦 Buyurtmalar: {s['orders']}")
 
 
 @router.message(Command("karta"))

@@ -12,7 +12,7 @@ from aiogram.client.session.aiohttp import AiohttpSession
 
 import db
 from config import BOT_TOKEN
-from handlers import admin, order, start
+from handlers import admin, growth, order, start
 
 
 def make_session():
@@ -43,9 +43,11 @@ async def main():
     if not BOT_TOKEN:
         raise SystemExit("BOT_TOKEN .env faylida yo'q")
     await db.init()
+    await db.init_growth()
     bot = Bot(BOT_TOKEN, session=make_session(), default=DefaultBotProperties(parse_mode=ParseMode.HTML))
     dp = Dispatcher()
     dp.include_router(admin.router)   # admin first so its filters win
+    dp.include_router(growth.router)
     dp.include_router(order.router)
     dp.include_router(start.router)
     await bot.delete_webhook(drop_pending_updates=True)

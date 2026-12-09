@@ -76,3 +76,105 @@ async def get_setting(key, default=""):
         cur = await db.execute("SELECT value FROM settings WHERE key=?", (key,))
         row = await cur.fetchone()
         return row[0] if row else default
+
+
+# ---- o'sish: foydalanuvchilar, referal kuponlar, bepul sinov ----
+GROWTH_SCHEMA = """
+CREATE TABLE IF NOT EXISTS users (
+    user_id INTEGER PRIMARY KEY,
+    username TEXT,
+    ref_by INTEGER,
+    coupons INTEGER NOT NULL DEFAULT 0,
+    ref_rewarded INTEGER NOT NULL DEFAULT 0,
+    created_at TEXT DEFAULT CURRENT_TIMESTAMP
+);
+CREATE TABLE IF NOT EXISTS trials (
+    user_id INTEGER PRIMARY KEY,
+    chars INTEGER,
+    created_at TEXT DEFAULT CURRENT_TIMESTAMP
+);
+"""
+
+
+async def init_growth():
+    async with aiosqlite.connect(DB_PATH) as db:
+        await db.executescript(GROWTH_SCHEMA)
+        await db.commit()
+
+
+async def register_user(user_id, username, ref_by=None):
+    """Returns True if the user is new. A new user who came by a valid link gets 1 coupon."""
+    async with aiosqlite.connect(DB_PATH) as db:
+        cur = await db.execute("SELECT 1 FROM users WHERE user_id=?", (user_id,))
+        if await cur.fetchone():
+            await db.execute("UPDATE users SET username=? WHERE user_id=?", (username, user_id))
+            await db.commit()
+            return False
+        if ref_by is not None:
+            cur = await db.execute("SELECT 1 FROM users WHERE user_id=?", (ref_by,))
+            if ref_by == user_id or not await cur.fetchone():
+                ref_by = None
+        await db.execute("INSERT INTO users(user_id,username,ref_by,coupons) VALUES(?,?,?,?)",
+                         (user_id, username, ref_by, 1 if ref_by else 0))
+        await db.commit()
+        return True
+
+
+async def user(user_id):
+    async with aiosqlite.connect(DB_PATH) as db:
+        db.row_factory = aiosqlite.Row
+        cur = await db.execute("SELECT * FROM users WHERE user_id=?", (user_id,))
+        return await cur.fetchone()
+
+
+async def use_coupon(user_id):
+    async with aiosqlite.connect(DB_PATH) as db:
+        cur = await db.execute("UPDATE users SET coupons=coupons-1 WHERE user_id=? AND coupons>0", (user_id,))
+        await db.commit()
+        return cur.rowcount > 0
+
+
+async def reward_referrer(user_id):
+    """On a buyer's first confirmed order: give their referrer 1 coupon. Returns referrer id or None."""
+    async with aiosqlite.connect(DB_PATH) as db:
+        cur = await db.execute("SELECT ref_by, ref_rewarded FROM users WHERE user_id=?", (user_id,))
+        row = await cur.fetchone()
+        if not row or not row[0] or row[1]:
+            return None
+        await db.execute("UPDATE users SET ref_rewarded=1 WHERE user_id=?", (user_id,))
+        await db.execute("UPDATE users SET coupons=coupons+1 WHERE user_id=?", (row[0],))
+        await db.commit()
+        return row[0]
+
+
+async def ref_count(user_id):
+    async with aiosqlite.connect(DB_PATH) as db:
+        cur = await db.execute("SELECT COUNT(*) FROM users WHERE ref_by=?", (user_id,))
+        return (await cur.fetchone())[0]
+
+
+async def trial_used(user_id):
+    async with aiosqlite.connect(DB_PATH) as db:
+        cur = await db.execute("SELECT 1 FROM trials WHERE user_id=?", (user_id,))
+        return await cur.fetchone() is not None
+
+
+async def trials_today():
+    async with aiosqlite.connect(DB_PATH) as db:
+        cur = await db.execute("SELECT COUNT(*) FROM trials WHERE date(created_at)=date('now')")
+        return (await cur.fetchone())[0]
+
+
+async def add_trial(user_id, chars):
+    async with aiosqlite.connect(DB_PATH) as db:
+        await db.execute("INSERT OR IGNORE INTO trials(user_id,chars) VALUES(?,?)", (user_id, chars))
+        await db.commit()
+
+
+async def stats():
+    async with aiosqlite.connect(DB_PATH) as db:
+        out = {}
+        for k, q in {"users": "SELECT COUNT(*) FROM users", "ref_users": "SELECT COUNT(*) FROM users WHERE ref_by IS NOT NULL",
+                     "trials": "SELECT COUNT(*) FROM trials", "orders": "SELECT COUNT(*) FROM orders"}.items():
+            out[k] = (await (await db.execute(q)).fetchone())[0]
+        return out

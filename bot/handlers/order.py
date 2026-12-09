@@ -3,6 +3,7 @@ from aiogram.fsm.context import FSMContext
 from aiogram.types import Message, CallbackQuery
 
 import db
+from ui import show
 from catalog import SERVICES, STYLES
 from config import ADMIN_IDS, CARD_NUMBER, CARD_OWNER
 from keyboards import services_menu, styles_menu, cancel_kb, main_menu, admin_order_kb
@@ -15,17 +16,26 @@ def fmt(n: int) -> str:
     return f"{n:,}".replace(",", " ")
 
 
+async def final_price(user_id, service):
+    """Base price, minus 20% (rounded to 1000 so'm) when the user holds a referral coupon."""
+    base = SERVICES[service][1]
+    u = await db.user(user_id)
+    if u and u["coupons"] > 0:
+        return int(round(base * 0.8 / 1000) * 1000), True
+    return base, False
+
+
 @router.callback_query(F.data == "services")
 async def services(cb: CallbackQuery, state: FSMContext):
     await state.clear()
-    await cb.message.edit_text("🛒 <b>Xizmatni tanlang:</b>", reply_markup=services_menu())
+    await show(cb, "🛒 <b>Xizmatni tanlang:</b>", reply_markup=services_menu())
     await cb.answer()
 
 
 @router.callback_query(F.data == "cancel")
 async def cancel(cb: CallbackQuery, state: FSMContext):
     await state.clear()
-    await cb.message.edit_text("Bekor qilindi.", reply_markup=main_menu())
+    await show(cb, "Bekor qilindi.", reply_markup=main_menu())
     await cb.answer()
 
 
@@ -38,12 +48,12 @@ async def pick_service(cb: CallbackQuery, state: FSMContext):
     await state.update_data(service=key)
     if key == "style":
         await state.set_state(Order.style)
-        await cb.message.edit_text(f"<b>{title}</b>\n{desc}\n\nNarxi: {fmt(price)} so'm\n\nUslubni tanlang:",
+        await show(cb, f"<b>{title}</b>\n{desc}\n\nNarxi: {fmt(price)} so'm\n\nUslubni tanlang:",
                                    reply_markup=styles_menu())
     else:
         await state.set_state(Order.material)
         ask = "videoni yuboring" if need == "video" else "matn / tavsifni yozing"
-        await cb.message.edit_text(f"<b>{title}</b>\n{desc}\n\nNarxi: {fmt(price)} so'm\n\n👉 {ask}.",
+        await show(cb, f"<b>{title}</b>\n{desc}\n\nNarxi: {fmt(price)} so'm\n\n👉 {ask}.",
                                    reply_markup=cancel_kb())
     await cb.answer()
 
@@ -53,7 +63,7 @@ async def pick_style(cb: CallbackQuery, state: FSMContext):
     style = STYLES[int(cb.data.split(":")[1])]
     await state.update_data(style=style)
     await state.set_state(Order.material)
-    await cb.message.edit_text(f"Uslub: <b>{style}</b>\n\n👉 Endi videongizni yuboring (5–10 soniya, 50 MB gacha).",
+    await show(cb, f"Uslub: <b>{style}</b>\n\n👉 Endi videongizni yuboring (5–10 soniya, 50 MB gacha).",
                                reply_markup=cancel_kb())
     await cb.answer()
 
@@ -73,7 +83,8 @@ async def get_material(msg: Message, state: FSMContext, bot: Bot):
         if data["service"] == "voice" and len(msg.text) > 1000:
             return await msg.answer("Matn 1000 belgidan oshmasin.", reply_markup=cancel_kb())
         await state.update_data(material_type="text", material=msg.text)
-    price = SERVICES[data["service"]][1]
+    price, disc = await final_price(msg.from_user.id, data["service"])
+    await state.update_data(price=price, disc=disc)
     card = await db.get_setting("card_number", CARD_NUMBER)
     owner = await db.get_setting("card_owner", CARD_OWNER)
     if not card:
@@ -81,6 +92,8 @@ async def get_material(msg: Message, state: FSMContext, bot: Bot):
         d = await state.get_data()
         oid = await db.create(msg.from_user.id, msg.from_user.username, d["service"], d.get("style"),
                               price, d["material_type"], d["material"], None)
+        if disc:
+            await db.use_coupon(msg.from_user.id)
         await state.clear()
         await msg.answer(f"✅ Buyurtma <b>#{oid}</b> qabul qilindi ({fmt(price)} so'm). "
                          "To'lov ma'lumotini admin tez orada shu yerga yuboradi.", reply_markup=main_menu())
@@ -88,7 +101,7 @@ async def get_material(msg: Message, state: FSMContext, bot: Bot):
         return
     await state.set_state(Order.receipt)
     await msg.answer(
-        f"💳 <b>To'lov</b>: {fmt(price)} so'm\n\nKarta: <code>{card}</code>\nEgasi: {owner}\n\n"
+        f"💳 <b>To'lov</b>: {fmt(price)} so'm" + (" (🎟 20% chegirma kuponi qo'llandi)" if disc else "") + f"\n\nKarta: <code>{card}</code>\nEgasi: {owner}\n\n"
         "To'lagach, <b>chek skrinshotini</b> shu yerga yuboring.", reply_markup=cancel_kb())
 
 
@@ -96,9 +109,11 @@ async def get_material(msg: Message, state: FSMContext, bot: Bot):
 async def get_receipt(msg: Message, state: FSMContext, bot: Bot):
     receipt = msg.photo[-1].file_id if msg.photo else msg.document.file_id
     d = await state.get_data()
-    price = SERVICES[d["service"]][1]
+    price = d.get("price") or SERVICES[d["service"]][1]
     oid = await db.create(msg.from_user.id, msg.from_user.username, d["service"], d.get("style"),
                           price, d["material_type"], d["material"], receipt)
+    if d.get("disc"):
+        await db.use_coupon(msg.from_user.id)
     await state.clear()
     await msg.answer(f"✅ Buyurtma <b>#{oid}</b> qabul qilindi. To'lov tekshirilgach, ishni boshlaymiz.",
                      reply_markup=main_menu())

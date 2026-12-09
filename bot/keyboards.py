@@ -4,7 +4,9 @@ from catalog import SERVICES, STYLES, PARTNERS
 
 def main_menu():
     b = InlineKeyboardBuilder()
+    b.button(text="🎁 Bepul ovoz sinovi", callback_data="trial")
     b.button(text="🛒 Xizmatlar", callback_data="services")
+    b.button(text="👥 Do'stni taklif qilish (20% chegirma)", callback_data="ref")
     b.button(text="🔗 AI dasturlar (hamkor)", callback_data="partners")
     b.button(text="📦 Buyurtmalarim", callback_data="my")
     b.button(text="ℹ️ Biz haqimizda", callback_data="about")
