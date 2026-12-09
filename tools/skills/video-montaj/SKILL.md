@@ -82,4 +82,5 @@ Asboblar: `/home/user/okaukaai/tools/` (GitHub: husha19888-boop/okaukaai) — sk
 - Inglizcha nomlarni TTS matnida o'zbekcha yozing, subtitrda esa asl yozuv qolsin (s*.txt = subtitr, t*.txt = TTS):
   Claude → Klod, Claude'da → Klodda, Claude'ga → Klodga, Claude Code → Klod Kod.
   ("Claude" asl holida "Slaudi" bo'lib o'qilgan — 2026-12-09 xato.)
+- GAPNI INGLIZCHA NOM BILAN BOSHLAMANG: Muxlisa gap boshidagi birinchi undoshni kesadi ("Klod..." -> "lod"). Oldiga so'z qo'ying: "Sun'iy intellekt Klod bilan...", "Shundan so'ng Klod...". Tekshiruv: gap boshida 50 ms ichida peak > 0.5 bo'lsa — kesilgan.
 - Tayyor ovozni faster-whisper (voice/cbvenv) bilan qaytarib eshitib tekshiring.

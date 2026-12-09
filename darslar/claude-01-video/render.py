@@ -39,7 +39,7 @@ def scene(i,t,lt,im):
     k=ease(lt/0.5)
     if i==0:
         s=1+0.03*math.sin(t*6)
-        ctext(d,"CLAUDE'DA",470,F(FB,int(150*s*(0.6+0.4*k))),(255,255,255))
+        ctext(d,"CLAUDE BILAN",470,F(FB,int(118*s*(0.6+0.4*k))),(255,255,255))
         ctext(d,"VIDEO",660,F(FB,int(230*(0.6+0.4*ease((lt-0.3)/0.5)))),ORANGE)
         ctext(d,"YASASH MUMKINMI?",930,F(FB,86),(255,255,255,int(255*ease((lt-0.8)/0.5))))
         kk=ease((lt-2.2)/0.4); sz=int(200*kk)
