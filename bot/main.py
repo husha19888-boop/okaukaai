@@ -46,12 +46,20 @@ async def main():
     await db.init_growth()
     bot = Bot(BOT_TOKEN, session=make_session(), default=DefaultBotProperties(parse_mode=ParseMode.HTML))
     dp = Dispatcher()
+
+    @dp.update.outer_middleware()
+    async def log_updates(handler, event, data):
+        ev = event.event
+        chat = getattr(ev, "chat", None)
+        logging.info("UPD type=%s chat=%s %s %s", event.event_type, getattr(chat, "id", None),
+                     getattr(chat, "type", None), getattr(chat, "title", None))
+        return await handler(event, data)
     dp.include_router(channel.router)
     dp.include_router(admin.router)   # admin first so its filters win
     dp.include_router(growth.router)
     dp.include_router(order.router)
     dp.include_router(start.router)
-    await bot.delete_webhook(drop_pending_updates=True)
+    await bot.delete_webhook(drop_pending_updates=False)
     await dp.start_polling(bot)
 
 

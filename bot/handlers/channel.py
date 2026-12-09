@@ -49,3 +49,15 @@ async def forwarded_from_channel(msg: Message, bot: Bot):
         return await msg.answer("Bot bu kanalda hali admin emas.")
     await save_channel(bot, chat)
     await msg.answer(f"✅ Kanal saqlandi: {chat.title}")
+
+
+@router.message(F.chat.type.in_({"group", "supergroup"}), F.from_user.id.in_(ADMIN_IDS))
+async def admin_group_message(msg: Message, bot: Bot):
+    """Foydalanuvchi kanal o'rniga guruh ochgan bo'lsa ham — bot admin bo'lsa, shu guruhni saqlaymiz."""
+    if await db.get_setting("channel_id") == str(msg.chat.id):
+        return
+    m = await bot.get_chat_member(msg.chat.id, bot.id)
+    if m.status == "administrator":
+        await save_channel(bot, msg.chat)
+    else:
+        logging.info("GROUP bot not admin chat=%s", msg.chat.id)
