@@ -45,11 +45,7 @@ subprocess.run(["ffmpeg", "-v", "error", "-y", *inputs, "-filter_complex", ";".j
 
 # ---- o'zimiz yaratgan fon musiqasi (qorong'i ambient) + o'tish effektlari ----
 T = f"{total + 1:.2f}"
-pad = ("0.10*sin(2*PI*55*t)*(0.6+0.4*sin(2*PI*t/11))+0.06*sin(2*PI*82.41*t)*(0.5+0.5*sin(2*PI*t/7))"
-       "+0.05*sin(2*PI*110*t)*(0.5+0.5*sin(2*PI*t/13))+0.03*sin(2*PI*164.81*t)*(0.5+0.5*sin(2*PI*t/17))"
-       "+0.05*sin(2*PI*41.2*t)*exp(-3*mod(t,1.6))")
-subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "lavfi", "-i", f"aevalsrc='{pad}':s=44100:d={T}",
-                "-af", "lowpass=f=1800,aecho=0.6:0.5:180|400:0.25|0.15,volume=1.0", "-ac", "1", "music_raw.wav"], check=True)
+subprocess.run(["/home/user/voice/cbvenv/bin/python", "/home/user/okaukaai/tools/music_doc.py", "music_raw.wav", T, "84", str(len(S))], check=True)
 # chapter/title boshida "whoosh"
 wh = [sc for sc in plan if sc["v"] in ("chapter", "title", "big")]
 inputs, filt = ["-i", "music_raw.wav"], []
@@ -62,8 +58,8 @@ filt.append("[0:a]" + "".join(f"[w{k}]" for k in range(len(wh))) + f"amix=inputs
 subprocess.run(["ffmpeg", "-v", "error", "-y", *inputs, "-filter_complex", ";".join(filt), "-map", "[m]", "music.wav"], check=True)
 # ovoz ustida musiqani pasaytirish (ducking) + yakuniy loudness
 subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", "voice.wav", "-i", "music.wav", "-filter_complex",
-                "[1:a]volume=0.22[mu];[mu][0:a]sidechaincompress=threshold=0.03:ratio=6:attack=20:release=400[duck];"
-                "[0:a][duck]amix=inputs=2:normalize=0,afade=t=out:st=%.2f:d=2,loudnorm=I=-14:TP=-1.5:LRA=9[o]" % (total - 2),
+                "[0:a]aformat=channel_layouts=stereo,asplit[v1][v2];[1:a]volume=0.27[mu];[mu][v1]sidechaincompress=threshold=0.05:ratio=4:attack=30:release=500:makeup=1[duck];"
+                "[v2][duck]amix=inputs=2:normalize=0,afade=t=out:st=%.2f:d=2,loudnorm=I=-14:TP=-1.5:LRA=9[o]" % (total - 2),
                 "-map", "[o]", "-ar", "48000", "-ac", "2", "mix.wav"], check=True)
 print("audio tayyor", flush=True)
 
