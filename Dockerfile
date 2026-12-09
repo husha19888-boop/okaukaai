@@ -1,0 +1,22 @@
+FROM python:3.13-slim
+
+WORKDIR /app
+
+# Tizim kutubxonalari (aiohttp/ssl uchun yetarli)
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    ca-certificates \
+ && rm -rf /var/lib/apt/lists/*
+
+# Faqat bot papkasini quramiz (ildizdan)
+COPY bot/requirements.txt .
+RUN pip install --no-cache-dir -r requirements.txt
+
+COPY bot/ .
+
+# Ma'lumotlar bazasi uchun jild (volume ulanmasa ham ishlaydi)
+RUN mkdir -p /data
+ENV DB_PATH=/data/orders.db
+VOLUME ["/data"]
+
+# BOT_TOKEN, ADMIN_IDS — host muhit o'zgaruvchilaridan
+CMD ["python", "main.py"]

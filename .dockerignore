@@ -1,0 +1,12 @@
+# Hamma narsani chiqarib tashlaymiz, faqat bot/ qoladi (yengil build konteksti)
+*
+!bot
+
+# bot ichidagi keraksizlar
+bot/__pycache__
+bot/**/__pycache__
+bot/*.log
+bot/orders.db
+bot/.env
+bot/tasks
+bot/replied.txt
