@@ -5,3 +5,4 @@ darslar/*/video.mp4
 darslar/*/f*.png
 darslar/*/var/
 darslar/*/old/
+tools/tts_fallback.log

@@ -10,7 +10,7 @@ Asboblar: `/home/user/okaukaai/tools/` (GitHub: husha19888-boop/okaukaai) — sk
 (`tools/skills/video-montaj/SKILL.md` nusxasi).
 
 ## 1. Diktor ovozi
-- FAQAT Muxlisa TTS, Asomiddin (speaker 1): `bash tools/muxlisa_tts.sh matn.txt chiqish.wav` (master.sh ichida).
+- ASOSIY OVOZ: Vibi API (ElevenLabs eleven_v4, o'zbekcha, ovoz Brian): `bash tools/tts.sh matn.txt chiqish.wav` (master.sh ichida). Kredit tugasa avtomatik Muxlisa Asomiddin zaxirasiga o'tadi (tools/tts_fallback.log). Balans: `curl -s https://api.vibi.pro/v1/auth/me -H "xi-api-key: proxy-injected"`. Ovozni almashtirish: VIBI_VOICE=voice_id.
   Narx ~0,64 so'm/belgi. Kalit proksida (`x-api-key: proxy-injected`).
 - Rad etilgan (QAYTA TAKLIF QILMA): ElevenLabs, Higgsfield Mark, Sardor (zaxiradan tashqari), Chatterbox, Seed-VC,
   F5-TTS, Muxlisa+ovoz konversiya klon — hammasi aksentli/robotga o'xshaydi.
