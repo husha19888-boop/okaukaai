@@ -3,3 +3,5 @@ promo/*/video.mp4
 darslar/*/*.wav
 darslar/*/video.mp4
 darslar/*/f*.png
+darslar/*/var/
+darslar/*/old/
