@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+bot.log
+orders.db
+.env
+tasks/files/
+tasks/queue.jsonl
+kanal_posted.txt
+replied.txt
+assets/*.wav
