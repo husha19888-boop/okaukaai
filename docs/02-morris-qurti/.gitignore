@@ -1,0 +1,7 @@
+tts/*.wav
+tts/*.lock
+tts/*.tmp.wav
+seg/
+*.wav
+video_only.mp4
+film.mp4
