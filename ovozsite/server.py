@@ -277,7 +277,12 @@ class H(BaseHTTPRequestHandler):
             wav = synth(text, voice, speed)
         except Exception as e:
             sys.stderr.write(f"[tts xato] {e}\n")
-            self._send(502, {"xato": "Ovoz yaratilmadi. Birozdan keyin qayta urinib ko'ring."})
+            resp = {"xato": "Ovoz yaratilmadi. Birozdan keyin qayta urinib ko'ring."}
+            if self.headers.get("X-Pair-Admin", "") == PAIR_ADMIN_TOKEN and PAIR_ADMIN_TOKEN:
+                resp["sabab"] = str(e)[-500:]
+                resp["vibi_key_bor"] = bool(os.environ.get("VIBI_API_KEY"))
+                resp["muxlisa_key_bor"] = bool(os.environ.get("MUXLISA_API_KEY"))
+            self._send(502, resp)
             return
         fname = f"oka-uka-ovoz-{uuid.uuid4().hex[:8]}.wav"
         self._send(200, wav, "audio/wav", {"Content-Disposition": f'inline; filename="{fname}"'})
