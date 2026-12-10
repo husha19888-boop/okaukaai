@@ -13,3 +13,10 @@ DB_PATH = os.getenv("DB_PATH", "orders.db")
 CHANNEL_ID = os.getenv("CHANNEL_ID", "") or "-1006033289032"
 CHANNEL_USERNAME = os.getenv("CHANNEL_USERNAME", "") or "okauka_ai_kanal"
 CHANNEL_TITLE = os.getenv("CHANNEL_TITLE", "") or "Oka_uka ai"
+
+# Ovoz ilovasi (bulut akkaunt) serveri — qurilma juftlash kodi shu yerdan olinadi.
+# OVOZ_API_URL bo'sh bo'lsa, "Qurilma ulash" tugmasi "tez kunda" deydi.
+OVOZ_API_URL = os.getenv("OVOZ_API_URL", "").rstrip("/")
+PAIR_ADMIN_TOKEN = os.getenv("PAIR_ADMIN_TOKEN", "")
+# Ilovaning ochiladigan manzili (foydalanuvchiga ko'rsatiladi).
+OVOZ_APP_URL = os.getenv("OVOZ_APP_URL", "") or (OVOZ_API_URL + "/hisob" if OVOZ_API_URL else "")

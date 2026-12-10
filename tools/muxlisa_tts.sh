@@ -40,7 +40,7 @@ for r in "$W"/req*.json; do
   o="${r%.json}.wav"
   for try in 1 2 3 4; do
     code=$(curl -s -m 180 -X POST https://service.muxlisa.uz/api/v2/tts \
-      -H "Content-Type: application/json" -H "x-api-key: proxy-injected" \
+      -H "Content-Type: application/json" -H "x-api-key: ${MUXLISA_API_KEY:-proxy-injected}" \
       --data-binary @"$r" -o "$o" -w "%{http_code}")
     [ "$code" = 200 ] && break
     echo "HTTP $code (urinish $try): $(head -c 200 "$o")" >&2; sleep $((try*5))

@@ -5,6 +5,7 @@ from catalog import SERVICES, STYLES, PARTNERS
 def main_menu():
     b = InlineKeyboardBuilder()
     b.button(text="🎙 YANGI: Ovoz ilovasi — ro'yxatga yoziling", callback_data="voiceapp")
+    b.button(text="📱 Qurilma ulash (telefon + kompyuter)", callback_data="pair_device")
     b.button(text="🎁 Bepul ovoz sinovi", callback_data="trial")
     b.button(text="✨ Rasm sifatini yaxshilash (bepul)", callback_data="enh")
     b.button(text="🛒 Xizmatlar", callback_data="services")

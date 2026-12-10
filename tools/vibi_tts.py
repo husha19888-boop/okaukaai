@@ -1,12 +1,15 @@
 #!/usr/bin/env python3
 """Vibi (ElevenLabs eleven_v4, o'zbekcha) TTS.
 Foydalanish: vibi_tts.py matn.txt chiqish_raw.wav
-Kalit: muhit network secret (api.vibi.pro, xi-api-key) - proxy o'zi qo'yadi.
+Kalit: shu muhitda network secret (api.vibi.pro, xi-api-key) — proxy o'zi qo'yadi.
+Tashqi hostda (masalan Railway) VIBI_API_KEY muhit o'zgaruvchisidan olinadi.
 Ovoz: VIBI_VOICE (standart: Davronbek agoC45V78njTIxYzwmSb — foydalanuvchi tanlagan doimiy o'zbekcha erkak ovozi). 1 belgi = 1 kredit.
 Chiqish kodi 3 = kredit yetmaydi (tts.sh Muxlisa'ga o'tadi)."""
 import json, os, pathlib, re, subprocess, sys, tempfile, time, urllib.request, urllib.error
 BASE = "https://api.vibi.pro"
-H = {"xi-api-key": "proxy-injected", "Content-Type": "application/json", "User-Agent": "curl/8.5.0"}
+# Shu sandboxda proksi kalitni qo'yadi; tashqi hostda VIBI_API_KEY beriladi.
+H = {"xi-api-key": os.environ.get("VIBI_API_KEY", "proxy-injected"),
+     "Content-Type": "application/json", "User-Agent": "curl/8.5.0"}
 VOICE = os.environ.get("VIBI_VOICE", "agoC45V78njTIxYzwmSb")
 MODEL = os.environ.get("VIBI_MODEL", "eleven_v4")
 

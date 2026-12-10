@@ -21,8 +21,9 @@ HERE = pathlib.Path(__file__).resolve().parent
 TOOLS = HERE.parent / "tools"
 INDEX = HERE / "index.html"
 MAX_CHARS = int(os.environ.get("MAX_CHARS", "600"))
-# Bulut akkaunt (juftlash kodi + qurilma + E2E sinxron). DB ovozsite/account.db.
-ACC = account.Accounts(str(HERE / "account.db"))
+# Bulut akkaunt (juftlash kodi + qurilma + E2E sinxron).
+# DB yo'li ACCOUNT_DB env'dan (Railway'da doimiy /data volume), aks holda ovozsite/account.db.
+ACC = account.Accounts(os.environ.get("ACCOUNT_DB", str(HERE / "account.db")))
 # Bot/admin kod yaratish uchun ichki token (maxfiy, muhitdan). Bo'sh bo'lsa ichki API o'chiq.
 PAIR_ADMIN_TOKEN = os.environ.get("PAIR_ADMIN_TOKEN", "")
 MAX_PUBKEY = 1000          # E2E ochiq kalit (base64) eng ko'p belgi
