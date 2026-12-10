@@ -81,27 +81,27 @@ async def _reply(target, text, kb):
 
 async def _send_code(target, tid, username):
     """target: Message yoki CallbackQuery — ikkalasida ham ishlaydi.
-    Avval to'lov tekshiriladi: faqat obunachi (yoki admin) kod oladi."""
-    # 1) To'lov nazorati — admin chetlab o'tadi
-    if tid not in ADMIN_IDS:
-        try:
-            st = await check_access(tid)
-        except RuntimeError as e:
-            if str(e) == "not_configured":
-                text = ("📱 <b>Qurilma ulash</b>\n\nIlova hali tayyorlanmoqda — tez kunda "
-                        "shu yerdan kod olib, telefon va kompyuteringizni ulaysiz. Kuzatib boring! 🎁")
-                await _reply(target, text, main_menu()); return
-            logging.warning("status xato: %s", e)
-            st = None  # server vaqtincha javob bermadi — kod bosqichida yana urinadi
-        if st is not None and not st.get("has_access"):
-            text = (
-                "💎 <b>Obuna kerak</b>\n\n"
-                "Qurilmani ulab, ovoz ilovasidan foydalanish uchun avval obuna sotib oling.\n\n"
-                f"Narx: <b>{OBUNA_NARX:,} so'm / oy</b> (30 kun).".replace(",", " ") + "\n"
-                "To'lovdan so'ng kod olasiz — telefon va kompyuteringizni bitta hisobga ulaysiz."
-            )
-            await _reply(target, text, _buy_kb()); return
-    # 2) Obunachi yoki admin — kod beramiz
+    Avval to'lov tekshiriladi: faqat obunachi kod oladi.
+    (Admin ham: test uchun /obuna_ber bilan o'ziga obuna beradi.)"""
+    # 1) To'lov nazorati — hamma uchun
+    try:
+        st = await check_access(tid)
+    except RuntimeError as e:
+        if str(e) == "not_configured":
+            text = ("📱 <b>Qurilma ulash</b>\n\nIlova hali tayyorlanmoqda — tez kunda "
+                    "shu yerdan kod olib, telefon va kompyuteringizni ulaysiz. Kuzatib boring! 🎁")
+            await _reply(target, text, main_menu()); return
+        logging.warning("status xato: %s", e)
+        st = None  # server vaqtincha javob bermadi — kod bosqichida yana urinadi
+    if st is not None and not st.get("has_access"):
+        text = (
+            "💎 <b>Obuna kerak</b>\n\n"
+            "Qurilmani ulab, ovoz ilovasidan foydalanish uchun avval obuna sotib oling.\n\n"
+            f"Narx: <b>{OBUNA_NARX:,} so'm / oy</b> (30 kun).".replace(",", " ") + "\n"
+            "To'lovdan so'ng kod olasiz — telefon va kompyuteringizni bitta hisobga ulaysiz."
+        )
+        await _reply(target, text, _buy_kb()); return
+    # 2) Obunachi — kod beramiz
     try:
         res = await request_pair_code(tid, username)
     except RuntimeError as e:
