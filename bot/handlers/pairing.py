@@ -11,13 +11,19 @@ import ssl
 import aiohttp
 from aiogram import Router, F
 from aiogram.filters import Command
-from aiogram.types import Message, CallbackQuery
+from aiogram.types import Message, CallbackQuery, InlineKeyboardMarkup, InlineKeyboardButton
 
 from ui import show
 from keyboards import main_menu
-from config import OVOZ_API_URL, PAIR_ADMIN_TOKEN, OVOZ_APP_URL, ADMIN_IDS
+from config import OVOZ_API_URL, PAIR_ADMIN_TOKEN, OVOZ_APP_URL, ADMIN_IDS, OBUNA_NARX
 
 router = Router()
+
+
+def _buy_kb():
+    return InlineKeyboardMarkup(inline_keyboard=[[
+        InlineKeyboardButton(text=f"💎 Obuna sotib olish ({OBUNA_NARX:,} so'm / oy)".replace(",", " "),
+                             callback_data="obuna_buy")]])
 
 
 def _ssl_ctx():
@@ -25,8 +31,7 @@ def _ssl_ctx():
     return ssl.create_default_context(cafile=ca) if ca else None
 
 
-async def request_pair_code(tid: int, username: str = None) -> dict:
-    """Ovoz serveridan juftlash kodi so'raydi. {code, ttl, max_qurilma} yoki xato (RuntimeError)."""
+def _not_configured_check():
     if not OVOZ_API_URL or not PAIR_ADMIN_TOKEN:
         yetishmaydi = []
         if not OVOZ_API_URL:
@@ -35,16 +40,29 @@ async def request_pair_code(tid: int, username: str = None) -> dict:
             yetishmaydi.append("PAIR_ADMIN_TOKEN")
         logging.warning("Qurilma ulash sozlanmagan — yetishmaydi: %s", ", ".join(yetishmaydi))
         raise RuntimeError("not_configured")
-    url = OVOZ_API_URL + "/api/internal/new-code"
+
+
+async def _post_internal(path: str, payload: dict) -> dict:
+    _not_configured_check()
+    url = OVOZ_API_URL + path
     ctx = _ssl_ctx()
     conn = aiohttp.TCPConnector(ssl=ctx) if ctx else None
     timeout = aiohttp.ClientTimeout(total=15)
     async with aiohttp.ClientSession(timeout=timeout, connector=conn, trust_env=True) as s:
-        async with s.post(url, json={"tid": tid, "username": username},
-                          headers={"X-Pair-Admin": PAIR_ADMIN_TOKEN}) as r:
+        async with s.post(url, json=payload, headers={"X-Pair-Admin": PAIR_ADMIN_TOKEN}) as r:
             if r.status != 200:
                 raise RuntimeError(f"http_{r.status}")
             return await r.json()
+
+
+async def request_pair_code(tid: int, username: str = None) -> dict:
+    """Ovoz serveridan juftlash kodi so'raydi. {code, ttl, max_qurilma} yoki xato (RuntimeError)."""
+    return await _post_internal("/api/internal/new-code", {"tid": tid, "username": username})
+
+
+async def check_access(tid: int) -> dict:
+    """tid obunasi holati: {has_access, days_left, paid_until}. Xato bo'lsa RuntimeError."""
+    return await _post_internal("/api/internal/status", {"tid": tid})
 
 
 def _mins(ttl):
@@ -54,8 +72,36 @@ def _mins(ttl):
         return 10
 
 
+async def _reply(target, text, kb):
+    if isinstance(target, CallbackQuery):
+        await show(target, text, reply_markup=kb); await target.answer()
+    else:
+        await target.answer(text, reply_markup=kb)
+
+
 async def _send_code(target, tid, username):
-    """target: Message yoki CallbackQuery — ikkalasida ham ishlaydi."""
+    """target: Message yoki CallbackQuery — ikkalasida ham ishlaydi.
+    Avval to'lov tekshiriladi: faqat obunachi (yoki admin) kod oladi."""
+    # 1) To'lov nazorati — admin chetlab o'tadi
+    if tid not in ADMIN_IDS:
+        try:
+            st = await check_access(tid)
+        except RuntimeError as e:
+            if str(e) == "not_configured":
+                text = ("📱 <b>Qurilma ulash</b>\n\nIlova hali tayyorlanmoqda — tez kunda "
+                        "shu yerdan kod olib, telefon va kompyuteringizni ulaysiz. Kuzatib boring! 🎁")
+                await _reply(target, text, main_menu()); return
+            logging.warning("status xato: %s", e)
+            st = None  # server vaqtincha javob bermadi — kod bosqichida yana urinadi
+        if st is not None and not st.get("has_access"):
+            text = (
+                "💎 <b>Obuna kerak</b>\n\n"
+                "Qurilmani ulab, ovoz ilovasidan foydalanish uchun avval obuna sotib oling.\n\n"
+                f"Narx: <b>{OBUNA_NARX:,} so'm / oy</b> (30 kun).".replace(",", " ") + "\n"
+                "To'lovdan so'ng kod olasiz — telefon va kompyuteringizni bitta hisobga ulaysiz."
+            )
+            await _reply(target, text, _buy_kb()); return
+    # 2) Obunachi yoki admin — kod beramiz
     try:
         res = await request_pair_code(tid, username)
     except RuntimeError as e:

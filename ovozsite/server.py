@@ -170,6 +170,19 @@ class H(BaseHTTPRequestHandler):
         self._send(200, {"code": code, "ttl": account.CODE_TTL, "max_qurilma": account.CODE_MAX_REDEEM,
                          "paid_until": paid_until, "days_left": ACC.days_left(tid)})
 
+    def _status(self):
+        """Ichki: tid obunasi holatini qaytaradi (X-Pair-Admin bilan).
+        Bot 'Qurilma ulash'dan oldin shu bilan to'lovni tekshiradi."""
+        if not PAIR_ADMIN_TOKEN or self.headers.get("X-Pair-Admin", "") != PAIR_ADMIN_TOKEN:
+            self._send(403, {"xato": "ruxsat yo'q"}); return
+        try:
+            d = self._json_body(10_000)
+            tid = int(d["tid"])
+        except Exception as e:
+            self._send(400, {"xato": f"Noto'g'ri so'rov: {e}"}); return
+        self._send(200, {"has_access": ACC.has_access(tid), "days_left": ACC.days_left(tid),
+                         "paid_until": ACC.access_until(tid)})
+
     def _pair(self):
         """Qurilma kodni kiritib ulanadi -> token qaytariladi (bir marta)."""
         try:
@@ -281,6 +294,8 @@ class H(BaseHTTPRequestHandler):
             return self._new_code()
         if path == "/api/internal/grant":
             return self._grant()
+        if path == "/api/internal/status":
+            return self._status()
         if path != "/api/tts":
             self._send(404, {"xato": "topilmadi"})
             return
