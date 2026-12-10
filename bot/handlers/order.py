@@ -16,6 +16,12 @@ def fmt(n: int) -> str:
     return f"{n:,}".replace(",", " ")
 
 
+def initials(name: str) -> str:
+    """Karta egasini bosh harflar bilan ko'rsatish: 'Ism Familiya' -> 'I.F'."""
+    parts = [p for p in name.replace(".", " ").split() if p]
+    return ".".join(p[0].upper() for p in parts) if parts else name
+
+
 async def final_price(user_id, service):
     """Base price, minus 20% (rounded to 1000 so'm) when the user holds a referral coupon."""
     base = SERVICES[service][1]
@@ -101,7 +107,7 @@ async def get_material(msg: Message, state: FSMContext, bot: Bot):
         return
     await state.set_state(Order.receipt)
     await msg.answer(
-        f"💳 <b>To'lov</b>: {fmt(price)} so'm" + (" (🎟 20% chegirma kuponi qo'llandi)" if disc else "") + f"\n\nKarta: <code>{card}</code>\nEgasi: {owner}\n\n"
+        f"💳 <b>To'lov</b>: {fmt(price)} so'm" + (" (🎟 20% chegirma kuponi qo'llandi)" if disc else "") + f"\n\nKarta: <code>{card}</code>\nEgasi: {initials(owner)}\n\n"
         "To'lagach, <b>chek skrinshotini</b> shu yerga yuboring.", reply_markup=cancel_kb())
 
 
