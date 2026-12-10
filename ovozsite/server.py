@@ -290,7 +290,12 @@ class H(BaseHTTPRequestHandler):
             resp = {"xato": "Ovoz yaratilmadi. Birozdan keyin qayta urinib ko'ring."}
             if self.headers.get("X-Pair-Admin", "") == PAIR_ADMIN_TOKEN and PAIR_ADMIN_TOKEN:
                 resp["sabab"] = str(e)[-500:]
-                resp["vibi_key_bor"] = bool(os.environ.get("VIBI_API_KEY"))
+                vk = os.environ.get("VIBI_API_KEY", "")
+                resp["vibi_key_bor"] = bool(vk)
+                resp["vibi_key_uzunlik"] = len(vk)
+                resp["vibi_key_boshi"] = vk[:7]
+                resp["vibi_key_oxiri"] = vk[-4:] if len(vk) > 10 else ""
+                resp["vibi_key_bosh_oxir_probel"] = (vk != vk.strip())
                 resp["muxlisa_key_bor"] = bool(os.environ.get("MUXLISA_API_KEY"))
                 resp["diag"] = diag
             self._send(502, resp)
