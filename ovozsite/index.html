@@ -250,10 +250,14 @@
     if(!text){ setMsg('Iltimos, matn yozing.','err'); return; }
     go.disabled=true; setMsg('<span class="spinner"></span> Ovoz tayyorlanmoqda...','');
     player.classList.remove('show');
-    fetch('/api/tts',{method:'POST',headers:{'Content-Type':'application/json'},
+    var hdrs={'Content-Type':'application/json'};
+    var _tok=localStorage.getItem('okauka_token');
+    if(_tok){ hdrs['Authorization']='Bearer '+_tok; }
+    fetch('/api/tts',{method:'POST',headers:hdrs,
       body:JSON.stringify({text:text, voice:voice, speed:speed})})
       .then(function(r){
-        if(!r.ok){ return r.json().then(function(j){ throw new Error(j.xato||('Xato '+r.status)); }); }
+        if(!r.ok){ return r.json().catch(function(){return {};}).then(function(j){
+          var e=new Error(j.xato||('Xato '+r.status)); e.status=r.status; e.sabab=j.sabab; throw e; }); }
         return r.blob();
       })
       .then(function(blob){
@@ -263,7 +267,11 @@
         setMsg('Tayyor! ✅','ok');
         audio.play().catch(function(){});
       })
-      .catch(function(e){ setMsg(e.message||'Ovoz yaratilmadi.','err'); })
+      .catch(function(e){
+        if(e.status===401 || e.status===402){
+          setMsg((e.message||'Obuna kerak.')+' <a href="hisob.html" style="color:#fff;text-decoration:underline">Hisob sahifasi →</a>','err');
+        } else { setMsg(e.message||'Ovoz yaratilmadi.','err'); }
+      })
       .finally(function(){ go.disabled=false; });
   }
 
