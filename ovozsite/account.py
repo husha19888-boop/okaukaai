@@ -99,6 +99,10 @@ class Accounts:
     def _init(self):
         with self._conn() as c:
             c.executescript(SCHEMA)
+            # Migratsiya: 'paid_until' ustuni (to'lov amal qiladigan muddat oxiri, unix).
+            cols = [r[1] for r in c.execute("PRAGMA table_info(accounts)").fetchall()]
+            if "paid_until" not in cols:
+                c.execute("ALTER TABLE accounts ADD COLUMN paid_until INTEGER NOT NULL DEFAULT 0")
 
     # ---- hisob ----
     def ensure_account(self, tid: int, username: str = None):
@@ -115,6 +119,34 @@ class Accounts:
     def get_account(self, tid: int):
         with self._conn() as c:
             return c.execute("SELECT * FROM accounts WHERE tid=?", (tid,)).fetchone()
+
+    # ---- to'lov (oylik obuna: 30 kun) ----
+    def grant_access(self, tid: int, days: int = 30, username: str = None) -> int:
+        """To'lov tasdiqlangach chaqiriladi: hisobga `days` kun (standart 30) kirish beradi.
+        Muddat tugamagan bo'lsa, qolgan kunlar ustiga qo'shiladi. Yangi paid_until (unix) qaytadi."""
+        self.ensure_account(tid, username)
+        now = _now()
+        with self._conn() as c:
+            row = c.execute("SELECT paid_until FROM accounts WHERE tid=?", (tid,)).fetchone()
+            boshlanish = max(now, row["paid_until"] if row and row["paid_until"] else 0)
+            yangi = boshlanish + int(days) * 86400
+            c.execute("UPDATE accounts SET plan='pro', paid_until=? WHERE tid=?", (yangi, tid))
+        return yangi
+
+    def access_until(self, tid: int) -> int:
+        """Obuna amal qiladigan muddat oxiri (unix), yoki 0 (to'lamagan)."""
+        with self._conn() as c:
+            row = c.execute("SELECT paid_until FROM accounts WHERE tid=?", (tid,)).fetchone()
+            return int(row["paid_until"]) if row and row["paid_until"] else 0
+
+    def has_access(self, tid: int) -> bool:
+        """Hisob obunasi hozir amal qiladimi (30 kunlik muddat ichidami)?"""
+        return self.access_until(tid) > _now()
+
+    def days_left(self, tid: int) -> int:
+        """Obuna tugashiga necha kun qolgani (0 agar tugagan/to'lamagan)."""
+        qolgan = self.access_until(tid) - _now()
+        return max(0, qolgan // 86400)
 
     # ---- juftlash kodi ----
     def new_code(self, tid: int, username: str = None) -> str:
