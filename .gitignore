@@ -23,3 +23,5 @@ promo/04-ai-video-tarix/render.log
 promo/04-ai-video-tarix/starts.txt
 promo/04-ai-video-tarix/render2.log
 ovozsite/account.db
+__pycache__/
+*.pyc
