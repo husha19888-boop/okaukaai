@@ -293,9 +293,9 @@ class H(BaseHTTPRequestHandler):
                 vk = os.environ.get("VIBI_API_KEY", "")
                 resp["vibi_key_bor"] = bool(vk)
                 resp["vibi_key_uzunlik"] = len(vk)
-                resp["vibi_key_boshi"] = vk[:7]
-                resp["vibi_key_oxiri"] = vk[-4:] if len(vk) > 10 else ""
-                resp["vibi_key_bosh_oxir_probel"] = (vk != vk.strip())
+                resp["vibi_key_sk_bilan"] = vk.startswith("sk_")
+                resp["vibi_key_probel_bor"] = (vk != vk.strip()) or (" " in vk)
+                resp["vibi_key_tirnoq_bor"] = ('"' in vk) or ("'" in vk)
                 resp["muxlisa_key_bor"] = bool(os.environ.get("MUXLISA_API_KEY"))
                 resp["diag"] = diag
             self._send(502, resp)
