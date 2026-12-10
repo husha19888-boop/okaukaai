@@ -69,6 +69,16 @@ Asboblar: `/home/user/okaukaai/tools/` (GitHub: husha19888-boop/okaukaai) — sk
 - Har fakt 2+ ochiq/rasmiy manbadan; aniq bo'lmagan raqamni "taxminan" yoki oraliq bilan bering
   (masalan, Morris zarar bahosi: 100 ming–10 mln $). Manbalarni tavsifga yozing.
 
+## 9. Ilmoq uslubi (2026-12-10, Instagram skip-rate tahlilidan)
+- ISHLAYDI (past skip): dahshatli/kutilmagan SAVOL yoki tahdid birinchi 1 soniyada.
+  Misollar: "Akangizning ovozi qo'ng'iroq qilib pul so'rasa-chi?" (skip 0.389),
+  "Kompyuter siz uchun ishlasa-chi?" (skip 0.456).
+- ISHLAMAYDI (yuqori skip ~0.83): "dars #1", "dars #2" kabi ketma-ket/darslik uslubidagi
+  kirish — tomoshabin ilmoqqa qiziqmaydi. "Claude darsi #2" → skip 0.813.
+- XULOSA: har Shortni savol/tahdid/va'da bilan boshlang, "dars"/"qism" so'zini
+  birinchi kadrda ishlatmang (mavzuni savolga aylantiring:
+  "dars 2: boshlash" emas, "AI'dan foydalanishni 2 daqiqada qanday boshlaysiz?").
+
 ## TEKSHIRUV RO'YXATI (joylashdan oldin)
 1. [ ] Stills kontakt varag'ini ko'rdim — matn chiqib ketmagan, belgilar to'g'ri.
 2. [ ] Diktor ≈ -16 LUFS; musiqa film uchun ~12 LU, Shorts uchun ~8 LU past (O'LCHADIM).
