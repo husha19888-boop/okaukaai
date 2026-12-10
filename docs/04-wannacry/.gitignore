@@ -1,0 +1,7 @@
+tts/
+seg/
+__pycache__/
+*.wav
+video_only.mp4
+build.log
+contact.jpg

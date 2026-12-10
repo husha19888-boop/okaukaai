@@ -1,0 +1,1087 @@
+[
+{
+"i": 0,
+"start": 0.0,
+"dur": 13.327,
+"vdur": 12.426939,
+"chapter": "",
+"subs": [
+[
+0.35,
+3.21,
+"Ikki ming o'n yettinchi yil, o'n ikkinchi may."
+],
+[
+3.21,
+8.92,
+"Bir necha soat ichida yuz ellikdan ortiq davlatda kompyuter ekranlari birdan qizarib ketadi."
+],
+[
+8.92,
+12.78,
+"Kasalxonalar, zavodlar va temir yo'llar birin-ketin to'xtaydi."
+]
+],
+"v": "big"
+},
+{
+"i": 1,
+"start": 13.327,
+"dur": 12.025,
+"vdur": 11.125125,
+"chapter": "",
+"subs": [
+[
+0.35,
+4.88,
+"Har bir ekranda bir xil xabar: sizning fayllaringiz shifrlab qo'yildi."
+],
+[
+4.88,
+9.28,
+"Qaytarib olish uchun uch yuz dollar talab qilinadi — Bitcoin orqali."
+],
+[
+9.28,
+11.48,
+"Ekranda esa vaqt sanog'i ketyapti."
+]
+],
+"v": "term"
+},
+{
+"i": 2,
+"start": 25.352,
+"dur": 12.049,
+"vdur": 11.149388,
+"chapter": "",
+"subs": [
+[
+0.35,
+4.7,
+"Bir kun ichida taxminan ikki yuz mingdan ortiq kompyuter zararlanadi."
+],
+[
+4.7,
+7.59,
+"Hujum yuz ellikka yaqin davlatga yetib boradi."
+],
+[
+7.59,
+11.5,
+"Bu tarixdagi eng keng tarqalgan to'lov dasturlaridan biri edi."
+]
+],
+"v": "net"
+},
+{
+"i": 3,
+"start": 37.401,
+"dur": 14.27,
+"vdur": 13.370317,
+"chapter": "",
+"subs": [
+[
+0.35,
+1.62,
+"Uni kim to'xtatdi?"
+],
+[
+1.62,
+2.9,
+"Yirik kompaniyami?"
+],
+[
+2.9,
+4.45,
+"Davlat kibero'rdusimi?"
+],
+[
+4.45,
+4.81,
+"Yo'q."
+],
+[
+4.81,
+10.47,
+"Uni bir xonada o'tirgan yigirma ikki yoshli yigit, atigi o'n dollarga to'xtatdi."
+],
+[
+10.47,
+13.72,
+"Boshlagan kuch esa yillar o'tib ma'lum bo'ldi."
+]
+],
+"v": "big"
+},
+{
+"i": 4,
+"start": 51.672,
+"dur": 17.498,
+"vdur": 15.997959,
+"chapter": "",
+"subs": [
+[
+0.35,
+6.56,
+"Bugun «Kiber-tarix» seriyasida ikki ming o'n yettinchi yildagi WannaCry hujumi haqida gaplashamiz."
+],
+[
+6.56,
+11.14,
+"Hammasi rasmiy hujjatlar, sud ayblovi va davlat hisobotlariga asoslangan."
+],
+[
+11.14,
+16.35,
+"Videoni oxirigacha ko'ring — oxirida bugun ham sizni himoya qiladigan saboqlar bor."
+]
+],
+"v": "title"
+},
+{
+"i": 5,
+"start": 69.17,
+"dur": 4.946,
+"vdur": 3.44585,
+"chapter": "1-BOB · O'g'irlangan qurol",
+"subs": [
+[
+0.35,
+3.8,
+"Avval hujum qayerdan boshlanganini tushunib olaylik."
+]
+],
+"v": "chapter"
+},
+{
+"i": 6,
+"start": 74.116,
+"dur": 13.377,
+"vdur": 12.477483,
+"chapter": "1-BOB · O'g'irlangan qurol",
+"subs": [
+[
+0.35,
+2.76,
+"Ikki ming o'n yettinchi yil, aprel oyi."
+],
+[
+2.76,
+8.38,
+"«Shadow Brokers» nomli guruh internetga bir to'plam maxfiy xakerlik vositalarini tashlaydi."
+],
+[
+8.38,
+12.83,
+"Ularning aytishicha, bu vositalar Amerika razvedkasiga tegishli bo'lgan."
+]
+],
+"v": "big"
+},
+{
+"i": 7,
+"start": 87.493,
+"dur": 17.954,
+"vdur": 17.05381,
+"chapter": "1-BOB · O'g'irlangan qurol",
+"subs": [
+[
+0.35,
+4.6,
+"To'plamdagi eng xavfli vositalardan biri «EternalBlue» deb atalardi."
+],
+[
+4.6,
+9.29,
+"U Windows tizimidagi fayl almashish xizmatidagi bir zaiflikdan foydalanib,"
+],
+[
+9.29,
+12.21,
+"kompyuterga masofadan kirish imkonini berardi."
+],
+[
+12.21,
+17.4,
+"Biz texnik tafsilotlarni ataylab aytmaymiz — maqsad o'rgatish emas, ogohlantirish."
+]
+],
+"v": "doc"
+},
+{
+"i": 8,
+"start": 105.447,
+"dur": 13.046,
+"vdur": 12.14619,
+"chapter": "1-BOB · O'g'irlangan qurol",
+"subs": [
+[
+0.35,
+3.86,
+"Eng achinarlisi shuki, bu zaiflik oldindan ma'lum edi."
+],
+[
+3.86,
+8.21,
+"Microsoft kompaniyasi uni ikki ming o'n yettinchi yilning martida,"
+],
+[
+8.21,
+12.5,
+"ya'ni hujumdan bir oy oldin tuzatgan va yangilanish chiqargan edi."
+]
+],
+"v": "big"
+},
+{
+"i": 9,
+"start": 118.493,
+"dur": 12.741,
+"vdur": 11.840952,
+"chapter": "1-BOB · O'g'irlangan qurol",
+"subs": [
+[
+0.35,
+2.58,
+"Ya'ni davo allaqachon tayyor edi."
+],
+[
+2.58,
+8.88,
+"Ammo millionlab kompyuterlar, ayniqsa eski Windows tizimlari, bu yangilanishni o'rnatmagandi."
+],
+[
+8.88,
+12.19,
+"Aynan shu e'tiborsizlik ochiq eshik bo'lib qoldi."
+]
+],
+"v": "quote"
+},
+{
+"i": 10,
+"start": 131.234,
+"dur": 3.754,
+"vdur": 2.254104,
+"chapter": "2-BOB · 12-may, juma",
+"subs": [
+[
+0.35,
+2.6,
+"Va o'sha juma kuni keladi."
+]
+],
+"v": "chapter"
+},
+{
+"i": 11,
+"start": 134.988,
+"dur": 15.714,
+"vdur": 14.813787,
+"chapter": "2-BOB · 12-may, juma",
+"subs": [
+[
+0.35,
+2.36,
+"O'n ikkinchi may, juma tongi."
+],
+[
+2.36,
+5.96,
+"Dastlabki signallar Ispaniya va Britaniyadan keladi."
+],
+[
+5.96,
+9.9,
+"WannaCry oddiy virusdan farq qilardi: u o'zi tarqalardi."
+],
+[
+9.9,
+15.16,
+"Bitta zararlangan kompyuter yetarli edi — qolganiga qurt o'zi o'tib ketardi."
+]
+],
+"v": "timeline"
+},
+{
+"i": 12,
+"start": 150.702,
+"dur": 11.135,
+"vdur": 10.234943,
+"chapter": "2-BOB · 12-may, juma",
+"subs": [
+[
+0.35,
+3.59,
+"Bir necha soat ichida hujum butun dunyoga yoyiladi."
+],
+[
+3.59,
+10.58,
+"Zararlangan bitta kompyuter o'sha tarmoqdagi barcha himoyalanmagan kompyuterlarni ketma-ket qulflay boshlaydi."
+]
+],
+"v": "net"
+},
+{
+"i": 13,
+"start": 161.837,
+"dur": 14.966,
+"vdur": 14.065873,
+"chapter": "2-BOB · 12-may, juma",
+"subs": [
+[
+0.35,
+4.56,
+"Qurbonlar ro'yxati hayratlanarli edi: Britaniya kasalxonalari,"
+],
+[
+4.56,
+9.05,
+"Ispaniyaning yirik aloqa kompaniyasi, Germaniya temir yo'l tizimi,"
+],
+[
+9.05,
+14.42,
+"Fransiyadagi Renault avtomobil zavodlari, Rossiyadagi banklar va davlat idoralari."
+]
+],
+"v": "list"
+},
+{
+"i": 14,
+"start": 176.803,
+"dur": 11.834,
+"vdur": 10.933696,
+"chapter": "2-BOB · 12-may, juma",
+"subs": [
+[
+0.35,
+3.46,
+"To'lov talabi hammaga bir xil edi: uch yuz dollar."
+],
+[
+3.46,
+6.19,
+"Uch kun ichida to'lanmasa — olti yuz dollar."
+],
+[
+6.19,
+11.28,
+"Bir hafta ichida to'lanmasa, fayllaringiz butunlay o'chiriladi, deb qo'rqitilardi."
+]
+],
+"v": "term"
+},
+{
+"i": 15,
+"start": 188.636,
+"dur": 5.734,
+"vdur": 4.234467,
+"chapter": "3-BOB · Kasalxonalar to'xtadi",
+"subs": [
+[
+0.35,
+4.58,
+"Hujumning eng og'ir zarbasi Britaniya kasalxonalariga tushdi."
+]
+],
+"v": "chapter"
+},
+{
+"i": 16,
+"start": 194.371,
+"dur": 13.316,
+"vdur": 12.415896,
+"chapter": "3-BOB · Kasalxonalar to'xtadi",
+"subs": [
+[
+0.35,
+7.12,
+"Britaniya milliy sog'liqni saqlash tizimida ikki yuz o'ttiz oltita mahalliy tarmoqdan sakson birtasi zarar ko'rdi."
+],
+[
+7.12,
+12.77,
+"Bundan tashqari, taxminan besh yuz to'qson beshta oilaviy shifokor amaliyoti ham ishdan chiqdi."
+]
+],
+"v": "big"
+},
+{
+"i": 17,
+"start": 207.687,
+"dur": 11.627,
+"vdur": 10.727007,
+"chapter": "3-BOB · Kasalxonalar to'xtadi",
+"subs": [
+[
+0.35,
+5.51,
+"Rasmiy tekshiruvga ko'ra, taxminan o'n to'qqiz mingga yaqin bemor qabuli bekor qilindi."
+],
+[
+5.51,
+11.08,
+"Ba'zi operatsiyalar kechiktirildi, tez yordam mashinalari boshqa kasalxonalarga yo'naltirildi."
+]
+],
+"v": "big"
+},
+{
+"i": 18,
+"start": 219.314,
+"dur": 15.075,
+"vdur": 14.175306,
+"chapter": "3-BOB · Kasalxonalar to'xtadi",
+"subs": [
+[
+0.35,
+5.31,
+"Britaniya Milliy audit boshqarmasining hisobotida ikkita muhim xulosa bor edi."
+],
+[
+5.31,
+9.31,
+"Birinchisi: hujumda hech qanday bemor ma'lumoti o'g'irlanmagan."
+],
+[
+9.31,
+14.53,
+"Ikkinchisi: bu hujumning oldini oddiy xavfsizlik choralari bilan olish mumkin edi."
+]
+],
+"v": "doc"
+},
+{
+"i": 19,
+"start": 234.389,
+"dur": 14.56,
+"vdur": 13.660408,
+"chapter": "3-BOB · Kasalxonalar to'xtadi",
+"subs": [
+[
+0.35,
+4.96,
+"Hisobotda yana aytilishicha, kasalxonalarning hech biri to'lovni to'lamagan."
+],
+[
+4.96,
+9.27,
+"Ammo xizmatlar uzilishining asl narxini, ya'ni bekor qilingan qabullar,"
+],
+[
+9.27,
+14.01,
+"qo'shimcha mehnat va tiklash xarajatlarini aniq hisoblashning iloji bo'lmagan."
+]
+],
+"v": "quote"
+},
+{
+"i": 20,
+"start": 248.95,
+"dur": 4.962,
+"vdur": 3.46195,
+"chapter": "4-BOB · 10 dollarlik to'xtatish",
+"subs": [
+[
+0.35,
+3.81,
+"Va mana, hikoyadagi eng kutilmagan burilish."
+]
+],
+"v": "chapter"
+},
+{
+"i": 21,
+"start": 253.911,
+"dur": 12.511,
+"vdur": 11.61127,
+"chapter": "4-BOB · 10 dollarlik to'xtatish",
+"subs": [
+[
+0.35,
+6.32,
+"O'sha kuni Marcus Hutchins ismli yigirma ikki yoshli britaniyalik tadqiqotchi uyida o'tirib,"
+],
+[
+6.32,
+8.39,
+"WannaCry kodini tahlil qilardi."
+],
+[
+8.39,
+11.96,
+"U internetda «MalwareTech» taxallusi bilan tanilgan edi."
+]
+],
+"v": "profile"
+},
+{
+"i": 22,
+"start": 266.423,
+"dur": 14.38,
+"vdur": 13.479592,
+"chapter": "4-BOB · 10 dollarlik to'xtatish",
+"subs": [
+[
+0.35,
+3.74,
+"Kodni o'rganar ekan, u g'alati bir narsani payqadi:"
+],
+[
+3.74,
+9.18,
+"dastur ichida uzun va ma'nosiz bir internet-manzil, ya'ni domen nomi yozilgan edi."
+],
+[
+9.18,
+13.83,
+"Qizig'i, bu manzil hali hech kim tomonidan ro'yxatdan o'tkazilmagandi."
+]
+],
+"v": "big"
+},
+{
+"i": 23,
+"start": 280.802,
+"dur": 10.742,
+"vdur": 9.842426,
+"chapter": "4-BOB · 10 dollarlik to'xtatish",
+"subs": [
+[
+0.35,
+4.32,
+"Xatchins o'sha domenni atigi o'n dollarga ro'yxatdan o'tkazadi."
+],
+[
+4.32,
+10.19,
+"Uning maqsadi oddiy edi: zararlangan kompyuterlar qayerga ulanayotganini kuzatmoqchi bo'lgan."
+]
+],
+"v": "timeline"
+},
+{
+"i": 24,
+"start": 291.545,
+"dur": 13.86,
+"vdur": 12.959955,
+"chapter": "4-BOB · 10 dollarlik to'xtatish",
+"subs": [
+[
+0.35,
+2.09,
+"Ammo ajoyib narsa yuz berdi."
+],
+[
+2.09,
+6.18,
+"Domen ishga tushishi bilan qurtning tarqalishi keskin sekinlashdi."
+],
+[
+6.18,
+10.58,
+"Ma'lum bo'lishicha, dastur o'sha manzil javob bermasa tarqalaveradigan,"
+],
+[
+10.58,
+13.31,
+"javob bersa to'xtaydigan qilib yozilgan edi."
+]
+],
+"v": "big"
+},
+{
+"i": 25,
+"start": 305.405,
+"dur": 15.287,
+"vdur": 14.387052,
+"chapter": "4-BOB · 10 dollarlik to'xtatish",
+"subs": [
+[
+0.35,
+3.02,
+"Xatchinsning o'zi keyinchalik aytganidek,"
+],
+[
+3.02,
+6.79,
+"u bu domen «to'xtatish tugmasi» ekanini oldindan bilmagan."
+],
+[
+6.79,
+12.39,
+"U shunchaki hujumni kuzatmoqchi bo'lgan va tasodifan minglab kompyuterlarni qutqargan."
+],
+[
+12.39,
+14.74,
+"Lekin xavf hali to'liq o'tmagan edi."
+]
+],
+"v": "quote"
+},
+{
+"i": 26,
+"start": 320.692,
+"dur": 5.762,
+"vdur": 4.262222,
+"chapter": "5-BOB · Hujjatlar nima deydi",
+"subs": [
+[
+0.35,
+4.61,
+"Endi eng muhim savolga o'tamiz: buni kim boshlagan edi?"
+]
+],
+"v": "chapter"
+},
+{
+"i": 27,
+"start": 326.454,
+"dur": 13.316,
+"vdur": 12.416349,
+"chapter": "5-BOB · Hujjatlar nima deydi",
+"subs": [
+[
+0.35,
+3.4,
+"Javob bir yildan ko'proq vaqtdan keyin keldi."
+],
+[
+3.4,
+9.44,
+"Ikki ming o'n sakkizinchi yilda Amerika Adliya vazirligi rasmiy jinoiy ariza e'lon qildi."
+],
+[
+9.44,
+12.77,
+"Unda hujumda bitta shaxs, Park Jin Hyok, ayblandi."
+]
+],
+"v": "doc"
+},
+{
+"i": 28,
+"start": 339.77,
+"dur": 13.601,
+"vdur": 12.700635,
+"chapter": "5-BOB · Hujjatlar nima deydi",
+"subs": [
+[
+0.35,
+1.27,
+"Hujjatga ko'ra,"
+],
+[
+1.27,
+7.37,
+"Park Jin Hyok Shimoliy Koreya davlati qo'llab-quvvatlagan «Lazarus» nomli xakerlar guruhida ishlagan."
+],
+[
+7.37,
+13.05,
+"Texnik tahlilga asoslangan ayblovda WannaCryning uchala versiyasi ham shu guruhga bog'landi."
+]
+],
+"v": "quote"
+},
+{
+"i": 29,
+"start": 353.371,
+"dur": 14.406,
+"vdur": 13.50576,
+"chapter": "5-BOB · Hujjatlar nima deydi",
+"subs": [
+[
+0.35,
+3.73,
+"Ayblovda bu guruh boshqa yirik hujumlarga ham bog'landi:"
+],
+[
+3.73,
+7.34,
+"ikki ming o'n to'rtinchi yilda Sony kinokompaniyasiga hujum,"
+],
+[
+7.34,
+12.53,
+"ikki ming o'n oltinchi yilda Bangladesh bankidan sakson bir million dollar o'g'irlash,"
+],
+[
+12.53,
+13.86,
+"va nihoyat, WannaCry."
+]
+],
+"v": "list"
+},
+{
+"i": 30,
+"start": 367.777,
+"dur": 16.061,
+"vdur": 15.161134,
+"chapter": "5-BOB · Hujjatlar nima deydi",
+"subs": [
+[
+0.35,
+3.47,
+"Bu yerda bir muhim narsani ta'kidlash kerak."
+],
+[
+3.47,
+7.65,
+"Bu — ayblov, ya'ni rasmiy da'vo, lekin hali sud hukmi emas."
+],
+[
+7.65,
+12.25,
+"Ayblanuvchi Shimoliy Koreyada deb hisoblanadi va sudga chiqmagan."
+],
+[
+12.25,
+15.51,
+"Shimoliy Koreya esa aybini butunlay rad etgan."
+]
+],
+"v": "big"
+},
+{
+"i": 31,
+"start": 383.838,
+"dur": 4.635,
+"vdur": 3.134717,
+"chapter": "6-BOB · Zararning ko'lami",
+"subs": [
+[
+0.35,
+3.48,
+"Xo'sh, bu hujum dunyoga qancha turdi?"
+]
+],
+"v": "chapter"
+},
+{
+"i": 32,
+"start": 388.473,
+"dur": 14.113,
+"vdur": 13.212653,
+"chapter": "6-BOB · Zararning ko'lami",
+"subs": [
+[
+0.35,
+2.97,
+"Zarar miqdori haqida baholar juda turlicha."
+],
+[
+2.97,
+8.27,
+"Turli manbalarda yuz million dollardan to'rt milliard dollargacha raqamlar keltiriladi."
+],
+[
+8.27,
+13.56,
+"Aniq hisob yo'q, chunki yo'qotishlar o'nlab davlatlarda, turli sohalarda tarqalgan edi."
+]
+],
+"v": "big"
+},
+{
+"i": 33,
+"start": 402.585,
+"dur": 17.67,
+"vdur": 16.770431,
+"chapter": "6-BOB · Zararning ko'lami",
+"subs": [
+[
+0.35,
+4.42,
+"Hujumning asosiy to'lqini atigi uch-to'rt kun davom etdi."
+],
+[
+4.42,
+10.91,
+"Ammo u butun dunyoga bitta achchiq haqiqatni ko'rsatdi: zamonaviy hayot — kasalxona, zavod,"
+],
+[
+10.91,
+13.62,
+"bank — hammasi kompyuterlarga bog'liq."
+],
+[
+13.62,
+17.12,
+"Va ularning himoyasi ko'pincha e'tiborsiz qolgan."
+]
+],
+"v": "quote"
+},
+{
+"i": 34,
+"start": 420.256,
+"dur": 9.025,
+"vdur": 7.52517,
+"chapter": "7-BOB · Bugungi saboqlar",
+"subs": [
+[
+0.35,
+2.46,
+"Endi eng muhim qismga o'tamiz."
+],
+[
+2.46,
+4.71,
+"WannaCry bizga nimani o'rgatdi?"
+],
+[
+4.71,
+7.88,
+"Keling, saboqlarni birma-bir ko'rib chiqamiz."
+]
+],
+"v": "chapter"
+},
+{
+"i": 35,
+"start": 429.281,
+"dur": 16.996,
+"vdur": 16.095692,
+"chapter": "7-BOB · Bugungi saboqlar",
+"subs": [
+[
+0.35,
+4.0,
+"Birinchi saboq: yangilanishni hech qachon kechiktirmang."
+],
+[
+4.0,
+8.3,
+"WannaCry foydalangan teshik hujumdan bir oy oldin tuzatilgan edi."
+],
+[
+8.3,
+13.06,
+"Agar kompyuterlar o'z vaqtida yangilangan bo'lsa, hujum kuchsiz chiqardi."
+],
+[
+13.06,
+16.45,
+"Yangilanish bezovta qiluvchi narsa emas — bu himoya."
+]
+],
+"v": "lesson"
+},
+{
+"i": 36,
+"start": 446.277,
+"dur": 13.978,
+"vdur": 13.078299,
+"chapter": "7-BOB · Bugungi saboqlar",
+"subs": [
+[
+0.35,
+4.3,
+"Ikkinchi saboq: muhim fayllaringizning zaxira nusxasini saqlang."
+],
+[
+4.3,
+7.07,
+"Fayllaringizning boshqa joyda nusxasi bo'lsa,"
+],
+[
+7.07,
+10.34,
+"hech qanday to'lov dasturi sizni garovga ola olmaydi."
+],
+[
+10.34,
+13.43,
+"Siz shunchaki tizimni tozalab, nusxadan tiklaysiz."
+]
+],
+"v": "lesson"
+},
+{
+"i": 37,
+"start": 460.255,
+"dur": 13.526,
+"vdur": 12.625941,
+"chapter": "7-BOB · Bugungi saboqlar",
+"subs": [
+[
+0.35,
+4.52,
+"Uchinchi saboq: to'lov dasturi sizni qulflasa, to'lovni to'lamang."
+],
+[
+4.52,
+8.75,
+"Pul bersangiz ham fayllaringiz qaytishiga hech qanday kafolat yo'q."
+],
+[
+8.75,
+12.98,
+"Qolaversa, har bir to'lov bunday jinoyatni yanada rag'batlantiradi."
+]
+],
+"v": "lesson"
+},
+{
+"i": 38,
+"start": 473.781,
+"dur": 14.458,
+"vdur": 13.558005,
+"chapter": "7-BOB · Bugungi saboqlar",
+"subs": [
+[
+0.35,
+5.72,
+"To'rtinchi saboq: eski, qo'llab-quvvatlanmaydigan tizimlardan ehtiyot bo'ling."
+],
+[
+5.72,
+11.16,
+"WannaCryning asosiy qurbonlari yangilanmaydigan eski Windows kompyuterlar edi."
+],
+[
+11.16,
+13.91,
+"Ishlayapti degani — xavfsiz degani emas."
+]
+],
+"v": "lesson"
+},
+{
+"i": 39,
+"start": 488.239,
+"dur": 14.185,
+"vdur": 13.28517,
+"chapter": "7-BOB · Bugungi saboqlar",
+"subs": [
+[
+0.35,
+4.11,
+"Va beshinchi saboq: tarmoqda bitta zaif nuqta yetarli."
+],
+[
+4.11,
+5.98,
+"Qurt o'zi tarqalgani uchun,"
+],
+[
+5.98,
+11.34,
+"bitta yangilanmagan kompyuter butun kasalxonani yoki zavodni ochiq qoldirgan."
+],
+[
+11.34,
+13.64,
+"Xavfsizlik — jamoaviy mas'uliyat."
+]
+],
+"v": "lesson"
+},
+{
+"i": 40,
+"start": 502.424,
+"dur": 13.927,
+"vdur": 13.026508,
+"chapter": "7-BOB · Bugungi saboqlar",
+"subs": [
+[
+0.35,
+1.7,
+"Xulosa qilib aytganda,"
+],
+[
+1.7,
+6.25,
+"WannaCry internetning o'smirlik davridagi eng katta ogohlantirish bo'ldi."
+],
+[
+6.25,
+13.38,
+"U bitta e'tiborsizlik qanday qilib butun bir mamlakatning kasalxonalarini to'xtatib qo'yishi mumkinligini ko'rsatdi."
+]
+],
+"v": "net"
+},
+{
+"i": 41,
+"start": 516.35,
+"dur": 12.999,
+"vdur": 12.099433,
+"chapter": "7-BOB · Bugungi saboqlar",
+"subs": [
+[
+0.35,
+2.93,
+"Bugun to'lov dasturlari yanada ko'paygan."
+],
+[
+2.93,
+8.04,
+"Ular endi nafaqat yirik kompaniyalarni, balki oddiy odamlarni ham nishonga oladi."
+],
+[
+8.04,
+12.45,
+"Shuning uchun o'zingizni himoya qilish endi har birimizning vazifamiz."
+]
+],
+"v": "big"
+},
+{
+"i": 42,
+"start": 529.35,
+"dur": 15.63,
+"vdur": 14.729705,
+"chapter": "7-BOB · Bugungi saboqlar",
+"subs": [
+[
+0.35,
+5.78,
+"Agar bu hikoya foydali bo'lgan bo'lsa, kanalga obuna bo'ling va qo'ng'iroqchani bosing."
+],
+[
+5.78,
+10.15,
+"«Kiber-tarix» seriyasida keyingi safar yana bir haqiqiy voqea bo'ladi."
+],
+[
+10.15,
+13.83,
+"Izohlarda yozing: siz qaysi kiberhujum haqida bilmoqchisiz?"
+],
+[
+13.83,
+15.08,
+"Ko'rishguncha, xayr!"
+]
+],
+"v": "end"
+},
+{
+"i": 43,
+"start": 544.98,
+"dur": 10.602,
+"vdur": 9.702245,
+"chapter": "7-BOB · Bugungi saboqlar",
+"subs": [
+[
+0.35,
+7.26,
+"O'zbekcha sun'iy intellekt diktor ovozini bepul sinab ko'ring: Telegramda, @okauka_ai_bot."
+],
+[
+7.26,
+10.05,
+"Havolani video tavsifida qoldiramiz."
+]
+],
+"v": "big"
+}
+]
