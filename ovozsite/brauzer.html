@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>OKA-UKA AI — Ichki brauzer + robot yo'riqchi</title>
+<style>
+  :root{--bg:#0b1020;--card:#161f3d;--line:#26325c;--fg:#eef2ff;--mut:#9fb0d6;
+    --acc:#6ea8ff;--acc2:#8b7bff;--ok:#3ad29f;--warn:#ffcf5c;--danger:#ff6b6b;}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+    background:radial-gradient(1200px 600px at 50% -10%,#1a2550,var(--bg) 60%);color:var(--fg);min-height:100dvh}
+  .wrap{max-width:560px;margin:0 auto;padding:14px 14px 40px}
+  header{display:flex;align-items:center;gap:10px;padding:6px 0 10px}
+  .logo{width:38px;height:38px;border-radius:11px;background:linear-gradient(135deg,var(--acc),var(--acc2));
+    display:grid;place-items:center;font-size:19px}
+  .brand{font-weight:800;font-size:15px}
+  .brand small{display:block;font-weight:500;color:var(--mut);font-size:11px}
+
+  /* ichki brauzer korpusi */
+  .browser{border:1px solid var(--line);border-radius:16px;overflow:hidden;background:#0d1430;box-shadow:0 12px 30px #0006}
+  .bbar{display:flex;align-items:center;gap:8px;padding:9px 12px;background:#121a33;border-bottom:1px solid var(--line)}
+  .dot{width:11px;height:11px;border-radius:50%}
+  .url{flex:1;background:#0b1126;border:1px solid var(--line);border-radius:8px;padding:6px 10px;
+    color:var(--mut);font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .url b{color:var(--ok)}
+  .stage{position:relative;min-height:430px;background:#fff;color:#1b2440}
+
+  /* namuna sayt (ichki) */
+  .site{padding:22px 20px;font-size:15px}
+  .site h2{margin:0 0 4px;font-size:21px;color:#16204a}
+  .site p.s{color:#64708f;margin:0 0 18px;font-size:13.5px}
+  .fld{margin:0 0 14px}
+  .fld label{display:block;font-size:13px;color:#55617f;margin:0 0 6px;font-weight:600}
+  .fld input{width:100%;padding:12px;border:1.5px solid #d6ddea;border-radius:11px;font-size:16px;color:#16204a;background:#fff}
+  .fld input:focus{outline:none;border-color:#2f6bff}
+  .fld.secret label::after{content:" 🔒 (o'zingiz kiriting)";color:#c0392b;font-weight:700;font-size:11.5px}
+  .fld.secret input{border-color:#f0c0b8;background:#fff8f6}
+  .sbtn{width:100%;padding:14px;border:0;border-radius:12px;background:#17b978;color:#fff;
+    font-size:16px;font-weight:800;cursor:pointer}
+  .done{display:none;text-align:center;padding:30px 20px}
+  .done.show{display:block}
+  .done .big{font-size:40px}
+  .done h3{color:#17b978;margin:8px 0 4px}
+  .done p{color:#64708f;margin:0;font-size:14px}
+
+  /* robot + yo'riqcha qatlami */
+  #ring{position:absolute;border:3px solid var(--acc);border-radius:12px;pointer-events:none;
+    box-shadow:0 0 0 4px #6ea8ff44,0 0 24px #6ea8ff99;transition:all .5s cubic-bezier(.2,.8,.2,1);opacity:0}
+  #robot{position:absolute;width:112px;pointer-events:none;transition:all .6s cubic-bezier(.2,.8,.2,1);opacity:0;z-index:6}
+  #bubble{position:absolute;max-width:230px;background:#101a3a;color:#eef2ff;border:1px solid var(--acc);
+    border-radius:14px;padding:10px 13px;font-size:13.5px;line-height:1.45;pointer-events:none;
+    box-shadow:0 8px 22px #0007;transition:all .5s;opacity:0;z-index:7}
+  #bubble .spk{display:inline-block;margin-right:6px}
+  @keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+  #robot.anim{animation:bob 1.6s ease-in-out infinite}
+
+  .controls{display:flex;gap:10px;margin-top:14px}
+  .controls button{flex:1;border:1px solid var(--line);background:#0d1430;color:var(--fg);
+    border-radius:12px;padding:13px;font-size:15px;font-weight:700;cursor:pointer}
+  .controls button.go{border:0;background:linear-gradient(135deg,var(--acc),var(--acc2));color:#071024}
+  .note{color:var(--mut);font-size:12px;text-align:center;margin-top:12px;line-height:1.6}
+  .muted{color:var(--warn);font-size:12px;text-align:center;margin-top:6px;display:none}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="logo">🤖</div>
+    <div class="brand">OKA-UKA AI — Ichki brauzer
+      <small>Robot yo'riqchi · skrinshotsiz · beta</small>
+    </div>
+  </header>
+
+  <div class="browser">
+    <div class="bbar">
+      <span class="dot" style="background:#ff5f57"></span>
+      <span class="dot" style="background:#febc2e"></span>
+      <span class="dot" style="background:#28c840"></span>
+      <span class="url">🔒 <b>namuna-sayt.uz</b>/royxatdan-otish</span>
+    </div>
+    <div class="stage" id="stage">
+      <!-- ichki namuna sayt -->
+      <div class="site" id="site">
+        <h2>Bepul ovoz sinoviga yozilish</h2>
+        <p class="s">Namuna sayt — robot yo'riqchi qanday ishlashini ko'rsatish uchun.</p>
+        <div class="fld"><label>Ismingiz</label><input id="f_name" placeholder="Masalan: Dilnoza"></div>
+        <div class="fld"><label>Telefon</label><input id="f_phone" placeholder="+998 __ ___ __ __"></div>
+        <div class="fld secret"><label>Parol</label><input id="f_pass" type="password" placeholder="Parol o'ylab toping"></div>
+        <button class="sbtn" id="f_submit">Ro'yxatdan o'tish</button>
+      </div>
+      <div class="done" id="done">
+        <div class="big">🎉</div>
+        <h3>Tabriklaymiz!</h3>
+        <p>Siz bepul ovoz sinoviga muvaffaqiyatli yozildingiz.</p>
+      </div>
+      <!-- yo'riqcha qatlami -->
+      <div id="ring"></div>
+      <div id="bubble"><span class="spk">💬</span><span id="bubbletext"></span></div>
+      <svg id="robot" viewBox="0 0 120 130" xmlns="http://www.w3.org/2000/svg">
+        <ellipse cx="60" cy="122" rx="30" ry="6" fill="#00000022"/>
+        <line x1="60" y1="20" x2="60" y2="8" stroke="#6ea8ff" stroke-width="3"/>
+        <circle cx="60" cy="6" r="5" fill="#8b7bff"/>
+        <rect x="24" y="22" width="72" height="60" rx="16" fill="#1b2a5a" stroke="#6ea8ff" stroke-width="2.5"/>
+        <rect x="34" y="40" width="52" height="26" rx="10" fill="#0b1126"/>
+        <circle cx="49" cy="53" r="6" fill="#6ea8ff"/><circle cx="71" cy="53" r="6" fill="#6ea8ff"/>
+        <circle cx="49" cy="53" r="2.4" fill="#eaf2ff"/><circle cx="71" cy="53" r="2.4" fill="#eaf2ff"/>
+        <rect x="40" y="84" width="40" height="30" rx="10" fill="#22336b" stroke="#6ea8ff" stroke-width="2"/>
+        <!-- ishora qiluvchi qo'l -->
+        <g id="arm">
+          <rect x="92" y="60" width="26" height="9" rx="4.5" fill="#22336b" stroke="#6ea8ff" stroke-width="2" transform="rotate(20 92 64)"/>
+          <circle cx="116" cy="74" r="8" fill="#ffd27f"/>
+          <path d="M112 74 h12" stroke="#6b4b1f" stroke-width="2.5" stroke-linecap="round"/>
+        </g>
+      </svg>
+    </div>
+  </div>
+
+  <div class="controls">
+    <button class="go" id="start">▶ Yo'riqchini boshlash</button>
+    <button id="reset">↺ Qaytadan</button>
+  </div>
+  <div class="muted" id="muted">🔇 Ovoz hozircha ulanmadi — matn bilan davom etamiz.</div>
+  <div class="note">
+    Robot qayerni bosishni <b>ovoz bilan</b> aytadi va ko'rsatadi. Parol kabi maxfiy maydonlarni
+    🔒 belgi bilan ajratadi — ularni faqat <b>siz</b> kiritasiz. Hech qanday skrinshot kerak emas.
+  </div>
+</div>
+
+<script>
+(function(){
+  var KEY='okauka_voice';
+  var stage=document.getElementById('stage'), ring=document.getElementById('ring'),
+      robot=document.getElementById('robot'), bubble=document.getElementById('bubble'),
+      btext=document.getElementById('bubbletext'), muted=document.getElementById('muted');
+  var voice=localStorage.getItem(KEY)||'ayol';
+  var audio=new Audio(), cache={}, speaking=false;
+
+  // ---- ovoz (bizning TTS) + matn pufakchasi ----
+  function speak(text){
+    btext.textContent=text;
+    if(cache[text]){ play(cache[text]); return; }
+    fetch('/api/tts',{method:'POST',headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({text:text, voice:voice, speed:1.0})})
+      .then(function(r){ if(!r.ok) throw 0; return r.blob(); })
+      .then(function(b){ var u=URL.createObjectURL(b); cache[text]=u; play(u); })
+      .catch(function(){ muted.style.display='block'; });
+  }
+  function play(u){ try{ audio.src=u; audio.play().catch(function(){ muted.style.display='block'; }); }catch(e){} }
+
+  // ---- robot + halqani elementga qo'yish ----
+  function pointTo(el){
+    var s=stage.getBoundingClientRect(), r=el.getBoundingClientRect();
+    var x=r.left-s.left, y=r.top-s.top, w=r.width, h=r.height;
+    ring.style.opacity=1; ring.style.left=(x-6)+'px'; ring.style.top=(y-6)+'px';
+    ring.style.width=(w+12)+'px'; ring.style.height=(h+12)+'px';
+    // robotni element yoniga (iloji bo'lsa o'ng/past tomonga)
+    var rx=Math.min(x+w-70, s.width-120), ry=y+h+8;
+    if(ry>s.height-140){ ry=y-130; }
+    robot.style.opacity=1; robot.style.left=Math.max(6,rx)+'px'; robot.style.top=Math.max(6,ry)+'px';
+    robot.classList.add('anim');
+    // pufakcha
+    bubble.style.opacity=1; bubble.style.left=Math.max(8, Math.min(x, s.width-240))+'px';
+    bubble.style.top=Math.max(6,(ry-54))+'px';
+  }
+  function hideGuide(){ ring.style.opacity=0; robot.style.opacity=0; bubble.style.opacity=0; robot.classList.remove('anim'); }
+
+  // ---- qadamlar ----
+  var site=document.getElementById('site'), done=document.getElementById('done');
+  var name=document.getElementById('f_name'), phone=document.getElementById('f_phone'),
+      pass=document.getElementById('f_pass'), submit=document.getElementById('f_submit');
+  var i=0, steps;
+
+  function typeInto(el, val, cb){  // "avtomatik to'ldirish" animatsiyasi
+    el.focus(); var k=0;
+    (function tick(){ el.value=val.slice(0,k++); if(k<=val.length) setTimeout(tick,55); else cb&&cb(); })();
+  }
+
+  function defineSteps(){
+    steps=[
+      {el:name, say:"Keling, birga ro'yxatdan o'tamiz. Ismni men o'zim to'ldiraman.",
+       run:function(done){ pointTo(name); typeInto(name,'Dilnoza',function(){ setTimeout(done,500); }); }},
+      {el:phone, say:"Telefon raqamini ham men yozib qo'yaman.",
+       run:function(done){ pointTo(phone); typeInto(phone,'+998 90 123 45 67',function(){ setTimeout(done,500); }); }},
+      {el:pass, say:"Bu — parol maydoni. Bu maxfiy, shuning uchun uni faqat o'zingiz kiritasiz. Yozib bo'lgach, davom etamiz.",
+       wait:function(done){ pointTo(pass); if(pass.value.length>=3){ done(); return; } var h=function(){ if(pass.value.length>=3){ pass.removeEventListener('input',h); done(); } }; pass.addEventListener('input',h); }},
+      {el:submit, say:"Ajoyib! Endi mana shu yashil tugmani bosing.",
+       wait:function(done){ pointTo(submit); var h=function(){ submit.removeEventListener('click',h); done(); }; submit.addEventListener('click',h); }},
+      {el:null, say:"Voh, molodets! Siz muvaffaqiyatli ro'yxatdan o'tdingiz. Mana, natijani o'zim o'qib beraman.",
+       run:function(done){ hideGuide(); site.style.display='none'; done_show(); setTimeout(done,10); }},
+    ];
+  }
+  function done_show(){ done.classList.add('show'); }
+
+  function next(){
+    if(i>=steps.length){ finish(); return; }
+    var st=steps[i++];
+    speak(st.say);
+    if(st.run){ st.run(function(){ next(); }); }
+    else if(st.wait){ st.wait(function(){ setTimeout(next,400); }); }
+  }
+  function finish(){
+    hideGuide();
+    speak("Tayyor! Ko'rdingizmi — hech qanday skrinshot kerak bo'lmadi. Keyingi safar ham shunday yordam beraman.");
+  }
+
+  function reset(){
+    i=0; hideGuide(); muted.style.display='none';
+    site.style.display='block'; done.classList.remove('show');
+    name.value=''; phone.value=''; pass.value='';
+  }
+
+  document.getElementById('start').addEventListener('click', function(){ reset(); defineSteps(); next(); });
+  document.getElementById('reset').addEventListener('click', reset);
+})();
+</script>
+</body>
+</html>
