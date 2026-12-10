@@ -40,6 +40,14 @@
   .row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
   .count{margin-left:auto;color:var(--mut);font-size:12px}
 
+  .chips{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 10px}
+  .chip{border:1px solid var(--line);background:#0d1430;color:var(--mut);border-radius:999px;
+    padding:7px 13px;font-size:13px;cursor:pointer}
+  .chip:hover{border-color:var(--acc);color:var(--fg)}
+  .speed{display:flex;align-items:center;gap:8px;margin:12px 0 0;color:var(--mut);font-size:13px}
+  .speed .sbtn{border:1px solid var(--line);background:#0d1430;color:var(--fg);border-radius:10px;
+    padding:7px 12px;font-size:14px;cursor:pointer}
+  .speed .sbtn.active{border-color:var(--acc);background:#16245a}
   .voicepick{display:flex;gap:10px;margin:12px 0 4px}
   .vbtn{flex:1;border:1px solid var(--line);background:#0d1430;color:var(--fg);
     border-radius:14px;padding:12px;font-size:15px;font-weight:700;cursor:pointer;
@@ -113,9 +121,22 @@
     <textarea id="txt" maxlength="600" placeholder="Masalan: Assalomu alaykum! Bugun havo juda chiroyli."></textarea>
     <div class="row"><span class="count"><span id="cc">0</span> / 600</span></div>
 
+    <div class="chips" id="chips">
+      <span class="chip">Assalomu alaykum! Xush kelibsiz.</span>
+      <span class="chip">Bugungi yangiliklar bilan tanishing.</span>
+      <span class="chip">Buyurtmangiz qabul qilindi, rahmat!</span>
+      <span class="chip">Diqqat! Chegirmalar boshlandi.</span>
+    </div>
+
     <div class="voicepick" id="voicepick">
       <button class="vbtn" data-voice="ayol"><span class="em">👩</span> Ayol ovozi</button>
       <button class="vbtn" data-voice="erkak"><span class="em">👨</span> Erkak ovozi</button>
+    </div>
+
+    <div class="speed">Tezlik:
+      <button class="sbtn" data-speed="0.9">Sekin</button>
+      <button class="sbtn active" data-speed="1.0">Oddiy</button>
+      <button class="sbtn" data-speed="1.1">Tez</button>
     </div>
 
     <button class="primary" id="go">Ovoz yarat</button>
@@ -153,9 +174,10 @@
       <button class="vbtn" data-pick="ayol"><span class="em">👩</span> Ayol kishi ovozi</button>
       <button class="vbtn" data-pick="erkak"><span class="em">👨</span> Erkak kishi ovozi</button>
     </div>
-    <div class="hint">Keyin istalgan vaqtda yuqoridagi tugmalar orqali almashtira olasiz.</div>
+    <div class="hint">🔊 Ovozli savol eshitilmasa, ekranga bir marta bosing. Keyin tugmalar orqali almashtira olasiz.</div>
   </div>
 </div>
+<audio id="greet" src="/assets/greeting.mp3" preload="auto"></audio>
 
 <script>
 (function(){
@@ -165,30 +187,51 @@
   var player=document.getElementById('player'), audio=document.getElementById('audio'), dl=document.getElementById('dl');
   var overlay=document.getElementById('overlay');
   var picks=document.querySelectorAll('#voicepick .vbtn');
+  var greet=document.getElementById('greet');
   var voice=localStorage.getItem(KEY);
+  var speed=1.0;
 
   function setVoice(v){
     voice=v; localStorage.setItem(KEY,v);
     picks.forEach(function(b){ b.classList.toggle('active', b.dataset.voice===v); });
   }
 
-  // Birinchi ochilish — savol
+  // Birinchi ochilish — ovoz bilan salomlashib, savol beradi
   if(voice!=='ayol' && voice!=='erkak'){
     overlay.classList.add('show');
+    var tryGreet=function(){ greet.play().catch(function(){}); };
+    tryGreet();
+    // avtomatik ijro bloklansa — birinchi bosishda ijro etamiz
+    var once=function(){ tryGreet(); document.removeEventListener('pointerdown', once); };
+    document.addEventListener('pointerdown', once);
   } else {
     setVoice(voice);
   }
   overlay.querySelectorAll('[data-pick]').forEach(function(b){
     b.addEventListener('click', function(){
+      try{ greet.pause(); }catch(e){}
       setVoice(b.dataset.pick);
       overlay.classList.remove('show');
-      // tanlangan ovozda qisqa salom
-      speak('Assalomu alaykum! Ovoz ilovasiga xush kelibsiz.');
+      // tanlangan ovozda qisqa tasdiq
+      speak(b.dataset.pick==='ayol' ? 'Ayol ovozi tanlandi. Matningizni yozing.' : 'Erkak ovozi tanlandi. Matningizni yozing.');
     });
   });
 
   picks.forEach(function(b){
     b.addEventListener('click', function(){ setVoice(b.dataset.voice); });
+  });
+
+  // tezlik tugmalari
+  document.querySelectorAll('.speed .sbtn').forEach(function(b){
+    b.addEventListener('click', function(){
+      speed=parseFloat(b.dataset.speed);
+      document.querySelectorAll('.speed .sbtn').forEach(function(x){ x.classList.toggle('active', x===b); });
+    });
+  });
+
+  // namuna iboralar
+  document.querySelectorAll('#chips .chip').forEach(function(c){
+    c.addEventListener('click', function(){ txt.value=c.textContent; cc.textContent=txt.value.length; txt.focus(); });
   });
 
   txt.addEventListener('input', function(){ cc.textContent = txt.value.length; });
@@ -200,7 +243,7 @@
     go.disabled=true; setMsg('<span class="spinner"></span> Ovoz tayyorlanmoqda...','');
     player.classList.remove('show');
     fetch('/api/tts',{method:'POST',headers:{'Content-Type':'application/json'},
-      body:JSON.stringify({text:text, voice:voice})})
+      body:JSON.stringify({text:text, voice:voice, speed:speed})})
       .then(function(r){
         if(!r.ok){ return r.json().then(function(j){ throw new Error(j.xato||('Xato '+r.status)); }); }
         return r.blob();

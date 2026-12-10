@@ -16,10 +16,14 @@ import json, os, pathlib, subprocess, sys, tempfile, time, uuid
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
 HERE = pathlib.Path(__file__).resolve().parent
-TTS_SCRIPT = pathlib.Path(os.environ.get("TTS_SCRIPT", HERE.parent / "tools" / "muxlisa_tts.sh"))
+TOOLS = HERE.parent / "tools"
 INDEX = HERE / "index.html"
 MAX_CHARS = int(os.environ.get("MAX_CHARS", "600"))
-VOICE_SPEAKER = {"ayol": "0", "erkak": "1"}  # Muxlisa speaker raqami
+# 2 doimiy ovoz. Asosiy: Vibi (ElevenLabs eleven_v4, ishonchli). Zaxira: Muxlisa (xizmat uzilsa).
+VIBI_VOICE = {"erkak": "agoC45V78njTIxYzwmSb",  # Davronbek
+              "ayol": "CdAqYBLnsNjmTqYgD5Ha"}  # Dani
+MUXLISA_SPEAKER = {"ayol": "0", "erkak": "1"}  # Maftuna / Asomiddin
+VOICES = ("ayol", "erkak")
 
 # oddiy xotira-ichi tezlik cheklovi: IP -> [vaqtlar]
 _hits = {}
@@ -34,20 +38,38 @@ def _rate_ok(ip):
     return len(xs) <= RATE_N
 
 
-def synth(text, voice):
-    """Matnni ovozga aylantiradi, WAV baytlarini qaytaradi."""
-    speaker = VOICE_SPEAKER.get(voice, "1")
+def synth(text, voice, speed=1.0):
+    """Matnni ovozga aylantiradi, WAV baytlarini qaytaradi.
+    Avval Vibi (ishonchli), ishlamasa Muxlisa zaxira. Tezlik 0.8–1.2."""
     work = pathlib.Path(tempfile.mkdtemp(prefix="ovoz_"))
     try:
-        src = work / "matn.txt"
-        src.write_text(text, encoding="utf-8")
-        out = work / "chiqish.wav"
-        r = subprocess.run(
-            ["bash", str(TTS_SCRIPT), str(src), str(out), speaker],
-            capture_output=True, text=True, timeout=240,
-        )
-        if r.returncode != 0 or not out.exists():
-            raise RuntimeError((r.stderr or r.stdout or "TTS xatosi")[-400:])
+        src = work / "matn.txt"; src.write_text(text, encoding="utf-8")
+        out = work / "chiqish.wav"; ok = False
+        # 1) Vibi urinishi
+        raw = work / "raw.wav"
+        env = dict(os.environ, VIBI_VOICE=VIBI_VOICE.get(voice, VIBI_VOICE["erkak"]))
+        try:
+            r = subprocess.run(["python3", str(TOOLS / "vibi_tts.py"), str(src), str(raw)],
+                               capture_output=True, text=True, timeout=180, env=env)
+            if r.returncode == 0 and raw.exists() and raw.stat().st_size > 1000:
+                m = subprocess.run(["bash", str(TOOLS / "master.sh"), str(raw), str(out)],
+                                   capture_output=True, text=True, timeout=90)
+                ok = m.returncode == 0 and out.exists()
+        except Exception:
+            ok = False
+        # 2) Muxlisa zaxira (to'g'ri jins bilan)
+        if not ok:
+            sys.stderr.write("[tts] Vibi ishlamadi -> Muxlisa zaxira\n")
+            r = subprocess.run(["bash", str(TOOLS / "muxlisa_tts.sh"), str(src), str(out),
+                                MUXLISA_SPEAKER.get(voice, "1")], capture_output=True, text=True, timeout=240)
+            if r.returncode != 0 or not out.exists():
+                raise RuntimeError((r.stderr or r.stdout or "TTS xatosi")[-400:])
+        # 3) tezlik (ixtiyoriy)
+        if abs(speed - 1.0) > 0.01:
+            sp = out.with_name("sp.wav")
+            subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(out), "-filter:a",
+                            f"atempo={max(0.8, min(1.2, speed)):.2f}", str(sp)], check=True)
+            return sp.read_bytes()
         return out.read_bytes()
     finally:
         for p in sorted(work.rglob("*"), reverse=True):
@@ -91,6 +113,15 @@ class H(BaseHTTPRequestHandler):
                 self._send(500, {"xato": "index.html topilmadi"})
         elif path == "/salomat":  # health
             self._send(200, {"holat": "ishlayapti"})
+        elif path.startswith("/assets/"):
+            name = path[len("/assets/"):]
+            fp = (HERE / "assets" / name).resolve()
+            if fp.is_file() and str(fp).startswith(str((HERE / "assets").resolve())):
+                ctype = {"mp3": "audio/mpeg", "wav": "audio/wav", "png": "image/png",
+                         "jpg": "image/jpeg", "svg": "image/svg+xml"}.get(fp.suffix[1:].lower(), "application/octet-stream")
+                self._send(200, fp.read_bytes(), ctype)
+            else:
+                self._send(404, {"xato": "topilmadi"})
         else:
             self._send(404, {"xato": "topilmadi"})
 
@@ -111,19 +142,21 @@ class H(BaseHTTPRequestHandler):
             data = json.loads(self.rfile.read(n).decode("utf-8"))
             text = (data.get("text") or "").strip()
             voice = (data.get("voice") or "erkak").strip().lower()
+            try: speed = float(data.get("speed", 1.0))
+            except (TypeError, ValueError): speed = 1.0
         except Exception as e:
             self._send(400, {"xato": f"Noto'g'ri so'rov: {e}"})
             return
         if not text:
             self._send(400, {"xato": "Matn bo'sh."})
             return
-        if voice not in VOICE_SPEAKER:
+        if voice not in VOICES:
             voice = "erkak"
         if len(text) > MAX_CHARS:
             self._send(400, {"xato": f"Matn juda uzun. Eng ko'pi {MAX_CHARS} belgi (hozir {len(text)})."})
             return
         try:
-            wav = synth(text, voice)
+            wav = synth(text, voice, speed)
         except Exception as e:
             sys.stderr.write(f"[tts xato] {e}\n")
             self._send(502, {"xato": "Ovoz yaratilmadi. Birozdan keyin qayta urinib ko'ring."})
@@ -135,7 +168,7 @@ class H(BaseHTTPRequestHandler):
 def main():
     port = int(sys.argv[1]) if len(sys.argv) > 1 else int(os.environ.get("PORT", "8787"))
     srv = ThreadingHTTPServer(("0.0.0.0", port), H)
-    print(f"OKA-UKA AI ovoz sayti: http://0.0.0.0:{port}  (TTS: {TTS_SCRIPT.name}, max {MAX_CHARS} belgi)")
+    print(f"OKA-UKA AI ovoz sayti: http://0.0.0.0:{port}  (TTS: Vibi+Muxlisa zaxira, max {MAX_CHARS} belgi)")
     try:
         srv.serve_forever()
     except KeyboardInterrupt:
