@@ -15,9 +15,9 @@ WORKDIR /app
 COPY . /app
 
 ENV PYTHONUNBUFFERED=1
-# Akkaunt bazasi doimiy volume'da saqlanadi (Railway'da /data ulang).
+# Akkaunt bazasi doimiy volume'da saqlanadi (Railway'da /data volume ulanadi;
+# Railway Dockerfile ichidagi VOLUME buyrug'ini qo'llamaydi — o'z volume tizimi bor).
 ENV ACCOUNT_DB=/data/account.db
-VOLUME ["/data"]
 
 # Kerakli maxfiy muhit o'zgaruvchilari (host dashboard'ida beriladi, .env EMAS):
 #   VIBI_API_KEY      — Vibi (ElevenLabs proksi) kaliti  [ASOSIY TTS]
