@@ -18,7 +18,8 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 import account
 
 HERE = pathlib.Path(__file__).resolve().parent
-TOOLS = HERE.parent / "tools"
+# Avval ovozsite ichidagi tools/ (mustaqil deploy); bo'lmasa repo ildizidagi tools/.
+TOOLS = (HERE / "tools") if (HERE / "tools").is_dir() else (HERE.parent / "tools")
 INDEX = HERE / "index.html"
 MAX_CHARS = int(os.environ.get("MAX_CHARS", "600"))
 # Bulut akkaunt (juftlash kodi + qurilma + E2E sinxron).

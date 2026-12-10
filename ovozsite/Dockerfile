@@ -1,6 +1,7 @@
 # OKA-UKA AI — Ovoz ilovasi serveri (matn->ovoz + bulut akkaunt API).
-# Qurilish konteksti REPO ILDIZI bo'lishi kerak (tools/ ni ham nusxalaydi).
-#   docker build -f ovozsite/Dockerfile -t ovoz .
+# MUSTAQIL: qurilish konteksti = ovozsite/ (Railway Root Directory = ovozsite).
+# tools/ ovozsite ichida bo'lgani uchun ildizga bog'liq emas.
+#   docker build -f Dockerfile -t ovoz ovozsite/
 FROM python:3.13-slim
 
 # ffmpeg — TTS masteringi va tezlik (atempo) uchun; bash — muxlisa_tts.sh uchun.
@@ -9,8 +10,9 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
  && rm -rf /var/lib/apt/lists/*
 
 WORKDIR /app
-COPY ovozsite/ ./ovozsite/
-COPY tools/ ./tools/
+# Kontekst = ovozsite/, shuning uchun hamma narsa (server.py, account.py,
+# index.html, hisob.html, brauzer.html, assets/, tools/) shu yerga ko'chiriladi.
+COPY . /app
 
 ENV PYTHONUNBUFFERED=1
 # Akkaunt bazasi doimiy volume'da saqlanadi (Railway'da /data ulang).
@@ -23,6 +25,5 @@ VOLUME ["/data"]
 #   PAIR_ADMIN_TOKEN  — bot kod so'rashi uchun ichki token
 #   PORT              — host beradi (Railway avtomatik)
 
-WORKDIR /app/ovozsite
 EXPOSE 8787
 CMD ["python", "server.py"]
