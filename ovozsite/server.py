@@ -12,7 +12,7 @@ Muhit:
   TTS_SCRIPT  — muxlisa_tts.sh yo'li (standart: ../tools/muxlisa_tts.sh)
   MAX_CHARS   — bir so'rovdagi eng ko'p belgi (standart 600)
 """
-import json, os, pathlib, subprocess, sys, tempfile, time, uuid
+import json, os, pathlib, socket, subprocess, sys, tempfile, time, traceback, uuid
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
 import account
@@ -282,10 +282,31 @@ class H(BaseHTTPRequestHandler):
         self._send(200, wav, "audio/wav", {"Content-Disposition": f'inline; filename="{fname}"'})
 
 
+class DualStackServer(ThreadingHTTPServer):
+    """IPv6 soket, lekin IPv4 ulanishlarni ham qabul qiladi (Railway ichki
+    tarmog'i ko'pincha IPv6). V6ONLY o'chirilsa, bitta soket ikkalasini tinglaydi."""
+    address_family = socket.AF_INET6
+    daemon_threads = True
+
+    def server_bind(self):
+        try:
+            self.socket.setsockopt(socket.IPPROTO_IPV6, socket.IPV6_V6ONLY, 0)
+        except (AttributeError, OSError):
+            pass
+        super().server_bind()
+
+
 def main():
     port = int(sys.argv[1]) if len(sys.argv) > 1 else int(os.environ.get("PORT", "8787"))
-    srv = ThreadingHTTPServer(("0.0.0.0", port), H)
-    print(f"OKA-UKA AI ovoz sayti: http://0.0.0.0:{port}  (TTS: Vibi+Muxlisa zaxira, max {MAX_CHARS} belgi)")
+    bind = "::"
+    try:
+        srv = DualStackServer((bind, port), H)
+    except OSError as e:
+        # IPv6 mavjud bo'lmasa — IPv4 ga qaytamiz.
+        print(f"[ogohlik] IPv6 bind xato ({e}); IPv4 0.0.0.0 ga o'tamiz", flush=True)
+        bind = "0.0.0.0"
+        srv = ThreadingHTTPServer((bind, port), H)
+    print(f"OKA-UKA AI ovoz sayti: tinglayapti [{bind}]:{port}  (TTS: Vibi+Muxlisa zaxira, max {MAX_CHARS} belgi)", flush=True)
     try:
         srv.serve_forever()
     except KeyboardInterrupt:
@@ -293,4 +314,11 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    try:
+        main()
+    except Exception:
+        print("!!! SERVER QULADI — xato izi:", flush=True)
+        traceback.print_exc()
+        sys.stdout.flush()
+        sys.stderr.flush()
+        raise
