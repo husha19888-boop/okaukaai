@@ -85,6 +85,9 @@ def _sha(s: str) -> str:
 class Accounts:
     def __init__(self, path="account.db"):
         self.path = path
+        d = os.path.dirname(path)
+        if d:
+            os.makedirs(d, exist_ok=True)
         self._init()
 
     def _conn(self):
