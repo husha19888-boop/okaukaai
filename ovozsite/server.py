@@ -27,6 +27,9 @@ MAX_CHARS = int(os.environ.get("MAX_CHARS", "600"))
 ACC = account.Accounts(os.environ.get("ACCOUNT_DB", str(HERE / "account.db")))
 # Bot/admin kod yaratish uchun ichki token (maxfiy, muhitdan). Bo'sh bo'lsa ichki API o'chiq.
 PAIR_ADMIN_TOKEN = os.environ.get("PAIR_ADMIN_TOKEN", "")
+# Obuna sharti: "1" bo'lsa /api/tts faqat to'lagan (obunasi amal qiladigan) qurilmaga ishlaydi.
+# Standart "0" — hamma narsa tayyor bo'lguncha ilova buzilmaydi. Tayyor bo'lgach yoqamiz.
+OBUNA_SHART = os.environ.get("OBUNA_SHART", "0") == "1"
 MAX_PUBKEY = 1000          # E2E ochiq kalit (base64) eng ko'p belgi
 MAX_CIPHERTEXT = 262144    # sinxron blob eng ko'p (256 KiB)
 # 2 doimiy ovoz. Asosiy: Vibi (ElevenLabs eleven_v4, ishonchli). Zaxira: Muxlisa (xizmat uzilsa).
@@ -150,6 +153,23 @@ class H(BaseHTTPRequestHandler):
         code = ACC.new_code(tid, username)
         self._send(200, {"code": code, "ttl": account.CODE_TTL, "max_qurilma": account.CODE_MAX_REDEEM})
 
+    def _grant(self):
+        """Ichki: to'lov TASDIQLANGACH — hisobga 30 kun obuna beradi va kod qaytaradi.
+        Bot admin to'lovni tasdiqlaganda chaqiradi (X-Pair-Admin bilan)."""
+        if not PAIR_ADMIN_TOKEN or self.headers.get("X-Pair-Admin", "") != PAIR_ADMIN_TOKEN:
+            self._send(403, {"xato": "ruxsat yo'q"}); return
+        try:
+            d = self._json_body(10_000)
+            tid = int(d["tid"])
+            username = (d.get("username") or None)
+            days = int(d.get("days", 30))
+        except Exception as e:
+            self._send(400, {"xato": f"Noto'g'ri so'rov: {e}"}); return
+        paid_until = ACC.grant_access(tid, days, username)
+        code = ACC.new_code(tid, username)
+        self._send(200, {"code": code, "ttl": account.CODE_TTL, "max_qurilma": account.CODE_MAX_REDEEM,
+                         "paid_until": paid_until, "days_left": ACC.days_left(tid)})
+
     def _pair(self):
         """Qurilma kodni kiritib ulanadi -> token qaytariladi (bir marta)."""
         try:
@@ -259,9 +279,22 @@ class H(BaseHTTPRequestHandler):
             return self._revoke()
         if path == "/api/internal/new-code":
             return self._new_code()
+        if path == "/api/internal/grant":
+            return self._grant()
         if path != "/api/tts":
             self._send(404, {"xato": "topilmadi"})
             return
+        # Obuna cheklovchisi (yoqilgan bo'lsa): faqat to'lagan qurilma ovoz yaratadi.
+        if OBUNA_SHART:
+            dev = self._bearer()
+            if not dev:
+                self._send(401, {"xato": "Avval obuna oling. Botdan kod oling va ilovaga kiriting.",
+                                 "sabab": "token_yoq"})
+                return
+            if not ACC.has_access(dev["tid"]):
+                self._send(402, {"xato": "Obuna muddati tugagan. Botdan qayta to'lang.",
+                                 "sabab": "obuna_tugagan"})
+                return
         try:
             n = int(self.headers.get("Content-Length", "0"))
             if n <= 0 or n > 100_000:
