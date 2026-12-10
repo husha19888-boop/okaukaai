@@ -8,7 +8,19 @@ Chiqish kodi 3 = kredit yetmaydi (tts.sh Muxlisa'ga o'tadi)."""
 import json, os, pathlib, re, subprocess, sys, tempfile, time, urllib.request, urllib.error
 BASE = "https://api.vibi.pro"
 # Shu sandboxda proksi kalitni qo'yadi; tashqi hostda VIBI_API_KEY beriladi.
-H = {"xi-api-key": os.environ.get("VIBI_API_KEY", "proxy-injected"),
+def _toza_kalit(v):
+    """Foydalanuvchi butun sarlavhani ('xi-api-key: sk_...' yoki 'Bearer sk_...')
+    qo'yib yuborsa ham, faqat kalitning o'zini ajratib olamiz."""
+    v = (v or "").strip().strip('"').strip("'").strip()
+    # sarlavha nomi qolib ketgan bo'lsa (masalan 'xi-api-key: sk_...') — oxirgi bo'lakni olamiz
+    if ":" in v:
+        v = v.split(":")[-1].strip()
+    # 'Bearer sk_...' yoki boshqa old qo'shimcha bo'lsa — oxirgi so'zni olamiz
+    if " " in v:
+        v = v.split()[-1].strip()
+    return v
+_VK = _toza_kalit(os.environ.get("VIBI_API_KEY", "proxy-injected"))
+H = {"xi-api-key": _VK,
      "Content-Type": "application/json", "User-Agent": "curl/8.5.0"}
 VOICE = os.environ.get("VIBI_VOICE", "agoC45V78njTIxYzwmSb")
 MODEL = os.environ.get("VIBI_MODEL", "eleven_v4")
