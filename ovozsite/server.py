@@ -15,10 +15,18 @@ Muhit:
 import json, os, pathlib, subprocess, sys, tempfile, time, uuid
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
+import account
+
 HERE = pathlib.Path(__file__).resolve().parent
 TOOLS = HERE.parent / "tools"
 INDEX = HERE / "index.html"
 MAX_CHARS = int(os.environ.get("MAX_CHARS", "600"))
+# Bulut akkaunt (juftlash kodi + qurilma + E2E sinxron). DB ovozsite/account.db.
+ACC = account.Accounts(str(HERE / "account.db"))
+# Bot/admin kod yaratish uchun ichki token (maxfiy, muhitdan). Bo'sh bo'lsa ichki API o'chiq.
+PAIR_ADMIN_TOKEN = os.environ.get("PAIR_ADMIN_TOKEN", "")
+MAX_PUBKEY = 1000          # E2E ochiq kalit (base64) eng ko'p belgi
+MAX_CIPHERTEXT = 262144    # sinxron blob eng ko'p (256 KiB)
 # 2 doimiy ovoz. Asosiy: Vibi (ElevenLabs eleven_v4, ishonchli). Zaxira: Muxlisa (xizmat uzilsa).
 VIBI_VOICE = {"erkak": "agoC45V78njTIxYzwmSb",  # Davronbek
               "ayol": "GZ4PpFJV8ikEGUtBrjK7"}  # Laura (foydalanuvchi tanlagan)
@@ -104,6 +112,82 @@ class H(BaseHTTPRequestHandler):
         if self.command != "HEAD":
             self.wfile.write(body)
 
+    def _bearer(self):
+        """Authorization: Bearer <token> -> qurilma yozuvi yoki None."""
+        h = self.headers.get("Authorization", "")
+        if not h.startswith("Bearer "):
+            return None
+        return ACC.auth(h[7:].strip())
+
+    def _json_body(self, limit=100_000):
+        n = int(self.headers.get("Content-Length", "0"))
+        if n <= 0 or n > limit:
+            raise ValueError("bo'sh yoki juda katta so'rov")
+        return json.loads(self.rfile.read(n).decode("utf-8"))
+
+    # ---- bulut akkaunt API ----
+    def _new_code(self):
+        """Ichki: bot/admin hisob uchun juftlash kodi so'raydi (X-Pair-Admin bilan)."""
+        if not PAIR_ADMIN_TOKEN or self.headers.get("X-Pair-Admin", "") != PAIR_ADMIN_TOKEN:
+            self._send(403, {"xato": "ruxsat yo'q"}); return
+        try:
+            d = self._json_body(10_000)
+            tid = int(d["tid"])
+            username = (d.get("username") or None)
+        except Exception as e:
+            self._send(400, {"xato": f"Noto'g'ri so'rov: {e}"}); return
+        code = ACC.new_code(tid, username)
+        self._send(200, {"code": code, "ttl": account.CODE_TTL, "max_qurilma": account.CODE_MAX_REDEEM})
+
+    def _pair(self):
+        """Qurilma kodni kiritib ulanadi -> token qaytariladi (bir marta)."""
+        try:
+            d = self._json_body(10_000)
+            code = str(d.get("code") or "")
+            name = (str(d.get("device_name") or "")[:60] or None)
+            pub = d.get("e2e_pubkey")
+            if pub is not None:
+                pub = str(pub)[:MAX_PUBKEY]
+        except Exception as e:
+            self._send(400, {"xato": f"Noto'g'ri so'rov: {e}"}); return
+        try:
+            res = ACC.redeem(code, name, pub)
+        except ValueError as e:
+            msg = {"invalid": "Kod noto'g'ri.", "expired": "Kod muddati o'tgan — botdan yangi kod oling.",
+                   "used_up": "Bu kod bilan qurilmalar soni to'lgan — yangi kod oling."}.get(str(e), "Kod qabul qilinmadi.")
+            self._send(400, {"xato": msg, "kod_holati": str(e)}); return
+        self._send(200, {"token": res["token"], "device_id": res["device_id"], "tid": res["tid"]})
+
+    def _sync_put(self):
+        """E2E shifrlangan blobni saqlash (auth). Server ciphertext'ni o'qiy olmaydi."""
+        dev = self._bearer()
+        if not dev:
+            self._send(401, {"xato": "ruxsat yo'q"}); return
+        try:
+            d = self._json_body(MAX_CIPHERTEXT + 4096)
+            ct = d.get("ciphertext")
+            ver = int(d.get("version"))
+            if not isinstance(ct, str) or len(ct) > MAX_CIPHERTEXT or ver < 0:
+                raise ValueError("ciphertext yoki version yaroqsiz")
+        except Exception as e:
+            self._send(400, {"xato": f"Noto'g'ri so'rov: {e}"}); return
+        saved = ACC.put_sync(dev["tid"], ct, ver)
+        cur = ACC.get_sync(dev["tid"])
+        self._send(200, {"saqlandi": saved, "version": cur["version"] if cur else ver})
+
+    def _revoke(self):
+        """Hisobdagi qurilmani o'chirish (auth). Faqat o'z hisobidagini."""
+        dev = self._bearer()
+        if not dev:
+            self._send(401, {"xato": "ruxsat yo'q"}); return
+        try:
+            d = self._json_body(10_000)
+            did = str(d["device_id"])
+        except Exception as e:
+            self._send(400, {"xato": f"Noto'g'ri so'rov: {e}"}); return
+        done = ACC.revoke_device(dev["tid"], did)
+        self._send(200, {"ochirildi": done})
+
     def do_GET(self):
         path = self.path.split("?", 1)[0]
         if path in ("/", "/index.html"):
@@ -119,6 +203,23 @@ class H(BaseHTTPRequestHandler):
                 self._send(404, {"xato": "topilmadi"})
         elif path == "/salomat":  # health
             self._send(200, {"holat": "ishlayapti"})
+        elif path == "/api/sync":  # E2E shifrlangan sinxron blobni olish (auth)
+            dev = self._bearer()
+            if not dev:
+                self._send(401, {"xato": "ruxsat yo'q"}); return
+            row = ACC.get_sync(dev["tid"])
+            if not row:
+                self._send(204, b"", "application/json; charset=utf-8"); return
+            self._send(200, {"ciphertext": row["ciphertext"], "version": row["version"],
+                             "updated_at": row["updated_at"]})
+        elif path == "/api/devices":  # hisobdagi qurilmalar ro'yxati (auth)
+            dev = self._bearer()
+            if not dev:
+                self._send(401, {"xato": "ruxsat yo'q"}); return
+            devs = [{"id": d["id"], "name": d["name"], "created_at": d["created_at"],
+                     "last_seen": d["last_seen"], "revoked": bool(d["revoked"]),
+                     "shu_qurilma": d["id"] == dev["id"]} for d in ACC.list_devices(dev["tid"])]
+            self._send(200, {"devices": devs})
         elif path.startswith("/assets/"):
             name = path[len("/assets/"):]
             fp = (HERE / "assets" / name).resolve()
@@ -134,12 +235,21 @@ class H(BaseHTTPRequestHandler):
     do_HEAD = do_GET
 
     def do_POST(self):
-        if self.path.split("?", 1)[0] != "/api/tts":
-            self._send(404, {"xato": "topilmadi"})
-            return
+        path = self.path.split("?", 1)[0]
         ip = self.headers.get("X-Forwarded-For", self.client_address[0]).split(",")[0].strip()
         if not _rate_ok(ip):
             self._send(429, {"xato": "Juda tez-tez. Bir oz kuting."})
+            return
+        if path == "/api/pair":
+            return self._pair()
+        if path == "/api/sync":
+            return self._sync_put()
+        if path == "/api/devices/revoke":
+            return self._revoke()
+        if path == "/api/internal/new-code":
+            return self._new_code()
+        if path != "/api/tts":
+            self._send(404, {"xato": "topilmadi"})
             return
         try:
             n = int(self.headers.get("Content-Length", "0"))
