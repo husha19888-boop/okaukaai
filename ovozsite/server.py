@@ -195,8 +195,8 @@ class H(BaseHTTPRequestHandler):
                 self._send(200, INDEX.read_bytes(), "text/html; charset=utf-8")
             else:
                 self._send(500, {"xato": "index.html topilmadi"})
-        elif path in ("/brauzer", "/brauzer.html"):
-            fp = HERE / "brauzer.html"
+        elif path in ("/brauzer", "/brauzer.html", "/hisob", "/hisob.html"):
+            fp = HERE / ("hisob.html" if "hisob" in path else "brauzer.html")
             if fp.exists():
                 self._send(200, fp.read_bytes(), "text/html; charset=utf-8")
             else:

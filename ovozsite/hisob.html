@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>OKA-UKA AI — Hisob va qurilmalar</title>
+<style>
+  :root{--bg:#070b16;--card:#0d1430;--fg:#eaf0ff;--mut:#9fb0d0;--line:#223052;--acc:#3b6cff;--ok:#1fb27a;--dang:#e2564e}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--fg);font-family:-apple-system,Segoe UI,Roboto,Arial,sans-serif;
+    line-height:1.5;-webkit-text-size-adjust:100%}
+  .wrap{max-width:560px;margin:0 auto;padding:18px 16px 60px}
+  h1{font-size:20px;margin:6px 0 2px}
+  .sub{color:var(--mut);font-size:13px;margin-bottom:18px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:14px}
+  label{display:block;font-size:13px;color:var(--mut);margin-bottom:6px}
+  input[type=text]{width:100%;background:#0a1026;border:1px solid var(--line);color:var(--fg);
+    border-radius:12px;padding:13px;font-size:18px;letter-spacing:3px;text-transform:uppercase;text-align:center}
+  button{cursor:pointer;border:none;border-radius:12px;font-weight:700;font-size:15px;padding:13px 14px}
+  .btn{background:linear-gradient(135deg,#3b6cff,#6a4bff);color:#fff;width:100%;margin-top:12px}
+  .btn:disabled{opacity:.6}
+  .ghost{background:#0a1026;border:1px solid var(--line);color:var(--fg)}
+  .msg{font-size:13.5px;margin-top:10px;min-height:18px}
+  .msg.err{color:var(--dang)} .msg.ok{color:var(--ok)}
+  .row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:11px 0;border-top:1px solid var(--line)}
+  .row:first-child{border-top:none}
+  .row .d-name{font-weight:700} .row .d-meta{color:var(--mut);font-size:12px}
+  .tag{font-size:11px;padding:2px 8px;border-radius:999px;background:#12204a;color:#8fb4ff;margin-left:6px}
+  .revoke{background:#2a1416;border:1px solid #5b2a2a;color:#ff9a93;padding:8px 12px;font-size:13px}
+  .seg{display:flex;gap:8px}
+  .seg button{flex:1;background:#0a1026;border:1px solid var(--line);color:var(--fg)}
+  .seg button.on{background:#12204a;border-color:var(--acc);color:#cfe0ff}
+  .hide{display:none}
+  .pill{display:inline-block;background:#0f1a3a;border:1px solid var(--line);border-radius:999px;padding:4px 10px;font-size:12px;color:var(--mut)}
+  .foot{color:var(--mut);font-size:12px;text-align:center;margin-top:18px}
+  a{color:#8fb4ff}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Hisob va qurilmalar</h1>
+  <div class="sub">Bitta hisob — bir nechta qurilma. Telefon va kompyuteringizni bitta kod bilan ulang.</div>
+
+  <!-- ULANMAGAN -->
+  <div id="pairCard" class="card">
+    <label for="code">Juftlash kodi</label>
+    <input id="code" type="text" maxlength="8" placeholder="XXXXXXXX" autocomplete="one-time-code" inputmode="latin">
+    <div class="sub" style="margin:10px 0 0">
+      Kodni <b>Telegram bot</b>dan oling: <a href="https://t.me/okauka_ai_bot" target="_blank" rel="noopener">@okauka_ai_bot</a> → «Qurilma ulash».
+    </div>
+    <button id="pairBtn" class="btn">Ulash</button>
+    <div id="pairMsg" class="msg"></div>
+  </div>
+
+  <!-- ULANGAN -->
+  <div id="acctCard" class="card hide">
+    <div style="display:flex;align-items:center;justify-content:space-between">
+      <div><span class="pill">✓ Ulangan</span> <span id="tidTag" class="tag"></span></div>
+      <button id="logoutBtn" class="ghost" style="width:auto;padding:8px 12px;font-size:13px">Chiqish</button>
+    </div>
+
+    <div style="margin-top:16px">
+      <label>Ovoz tanlovi (barcha qurilmalarda sinxron)</label>
+      <div class="seg" id="voiceSeg">
+        <button data-v="ayol">👩 Ayol (Laura)</button>
+        <button data-v="erkak">👨 Erkak (Davronbek)</button>
+      </div>
+      <div id="syncMsg" class="msg"></div>
+    </div>
+  </div>
+
+  <!-- QURILMALAR -->
+  <div id="devCard" class="card hide">
+    <label>Mening qurilmalarim</label>
+    <div id="devList"></div>
+    <div id="devMsg" class="msg"></div>
+  </div>
+
+  <div class="foot">Xavfsizlik: token qurilmada saqlanadi, parol emas. Qurilmani istalgan vaqt o'chirsangiz, u darhol uziladi.</div>
+</div>
+
+<script>
+const LS = { tok:'okauka_token', did:'okauka_device_id', tid:'okauka_tid', voice:'okauka_voice', ver:'okauka_syncver' };
+const $ = s => document.querySelector(s);
+const tok = () => localStorage.getItem(LS.tok);
+
+function authHeaders(){ return { 'Authorization': 'Bearer ' + tok() }; }
+
+async function api(path, opts={}){
+  const r = await fetch(path, opts);
+  let body = null; try { body = await r.json(); } catch(e){}
+  return { status: r.status, body };
+}
+
+// ---- juftlash ----
+$('#pairBtn').addEventListener('click', async () => {
+  const code = $('#code').value.trim().toUpperCase();
+  const msg = $('#pairMsg'); msg.className='msg'; msg.textContent='';
+  if(code.length < 4){ msg.className='msg err'; msg.textContent='Kodni to‘liq kiriting.'; return; }
+  $('#pairBtn').disabled = true; $('#pairBtn').textContent = 'Ulanmoqda…';
+  const name = guessDeviceName();
+  const { status, body } = await api('/api/pair', {
+    method:'POST', headers:{'Content-Type':'application/json'},
+    body: JSON.stringify({ code, device_name: name })
+  });
+  $('#pairBtn').disabled = false; $('#pairBtn').textContent = 'Ulash';
+  if(status === 200 && body && body.token){
+    localStorage.setItem(LS.tok, body.token);
+    localStorage.setItem(LS.did, body.device_id);
+    localStorage.setItem(LS.tid, body.tid);
+    msg.className='msg ok'; msg.textContent='Ulandi! ✓';
+    await enterAccount();
+  } else {
+    msg.className='msg err'; msg.textContent = (body && body.xato) || 'Ulanmadi. Qayta urining.';
+  }
+});
+
+function guessDeviceName(){
+  const ua = navigator.userAgent;
+  if(/Mobi|Android|iPhone/i.test(ua)) return 'Telefon';
+  if(/iPad|Tablet/i.test(ua)) return 'Planshet';
+  return 'Kompyuter';
+}
+
+// ---- ovoz sinxron ----
+let currentVoice = localStorage.getItem(LS.voice) || 'ayol';
+function paintVoice(){
+  document.querySelectorAll('#voiceSeg button').forEach(b =>
+    b.classList.toggle('on', b.dataset.v === currentVoice));
+}
+document.querySelectorAll('#voiceSeg button').forEach(b => b.addEventListener('click', async () => {
+  currentVoice = b.dataset.v; localStorage.setItem(LS.voice, currentVoice); paintVoice();
+  await pushSync();
+}));
+
+async function pullSync(){
+  const { status, body } = await api('/api/sync', { headers: authHeaders() });
+  if(status === 200 && body && body.ciphertext){
+    try {
+      const data = JSON.parse(body.ciphertext);   // hozircha oddiy sozlama blobi (maxfiy ma'lumot emas)
+      if(data.voice){ currentVoice = data.voice; localStorage.setItem(LS.voice, currentVoice); }
+      localStorage.setItem(LS.ver, body.version);
+    } catch(e){}
+  }
+  paintVoice();
+}
+async function pushSync(){
+  const ver = (parseInt(localStorage.getItem(LS.ver)||'0',10) || 0) + 1;
+  const blob = JSON.stringify({ voice: currentVoice });
+  const { status, body } = await api('/api/sync', {
+    method:'POST', headers:{...authHeaders(),'Content-Type':'application/json'},
+    body: JSON.stringify({ ciphertext: blob, version: ver })
+  });
+  const msg = $('#syncMsg');
+  if(status === 200){ localStorage.setItem(LS.ver, (body && body.version) || ver);
+    msg.className='msg ok'; msg.textContent='Saqlandi — barcha qurilmalarda yangilanadi.'; }
+  else { msg.className='msg err'; msg.textContent = (body && body.xato) || 'Saqlanmadi.'; }
+}
+
+// ---- qurilmalar ----
+async function loadDevices(){
+  const { status, body } = await api('/api/devices', { headers: authHeaders() });
+  if(status !== 200 || !body){ return; }
+  const mine = localStorage.getItem(LS.did);
+  const list = $('#devList'); list.innerHTML = '';
+  body.devices.filter(d => !d.revoked).forEach(d => {
+    const row = document.createElement('div'); row.className = 'row';
+    const left = document.createElement('div');
+    const self = d.shu_qurilma || d.id === mine;
+    left.innerHTML = `<div class="d-name">${esc(d.name||'Qurilma')}${self?'<span class="tag">shu qurilma</span>':''}</div>`+
+      `<div class="d-meta">oxirgi faollik: ${when(d.last_seen)}</div>`;
+    row.appendChild(left);
+    if(!self){
+      const btn = document.createElement('button'); btn.className='revoke'; btn.textContent='O‘chirish';
+      btn.addEventListener('click', () => revoke(d.id, d.name));
+      row.appendChild(btn);
+    } else {
+      const t = document.createElement('span'); t.className='pill'; t.textContent='siz'; row.appendChild(t);
+    }
+    list.appendChild(row);
+  });
+}
+async function revoke(id, name){
+  if(!confirm(`"${name||'Qurilma'}" o‘chirilsinmi? U darhol uziladi.`)) return;
+  const { status, body } = await api('/api/devices/revoke', {
+    method:'POST', headers:{...authHeaders(),'Content-Type':'application/json'},
+    body: JSON.stringify({ device_id: id })
+  });
+  const msg = $('#devMsg');
+  if(status === 200 && body && body.ochirildi){ msg.className='msg ok'; msg.textContent='Qurilma o‘chirildi.'; await loadDevices(); }
+  else { msg.className='msg err'; msg.textContent='O‘chirilmadi.'; }
+}
+
+$('#logoutBtn').addEventListener('click', () => {
+  [LS.tok, LS.did, LS.tid, LS.ver].forEach(k => localStorage.removeItem(k));
+  showPair();
+});
+
+function esc(s){ return String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])); }
+function when(ts){ if(!ts) return '—'; const d=Date.now()/1000-ts; if(d<60) return 'hozir';
+  if(d<3600) return Math.floor(d/60)+' daqiqa oldin'; if(d<86400) return Math.floor(d/3600)+' soat oldin';
+  return Math.floor(d/86400)+' kun oldin'; }
+
+function showPair(){ $('#pairCard').classList.remove('hide'); $('#acctCard').classList.add('hide'); $('#devCard').classList.add('hide'); }
+async function enterAccount(){
+  $('#pairCard').classList.add('hide'); $('#acctCard').classList.remove('hide'); $('#devCard').classList.remove('hide');
+  $('#tidTag').textContent = 'ID ' + (localStorage.getItem(LS.tid)||'');
+  await pullSync(); await loadDevices();
+}
+
+// boshlanishi: tokenni tekshiramiz
+(async () => {
+  if(tok()){
+    const { status } = await api('/api/devices', { headers: authHeaders() });
+    if(status === 200){ await enterAccount(); return; }
+    // token eskirgan/revoke bo'lgan
+    [LS.tok, LS.did, LS.ver].forEach(k => localStorage.removeItem(k));
+  }
+  showPair();
+})();
+</script>
+</body>
+</html>
