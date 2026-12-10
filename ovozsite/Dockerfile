@@ -4,9 +4,9 @@
 #   docker build -f Dockerfile -t ovoz ovozsite/
 FROM python:3.13-slim
 
-# ffmpeg — TTS masteringi va tezlik (atempo) uchun; bash — muxlisa_tts.sh uchun.
+# ffmpeg — TTS masteringi va tezlik (atempo) uchun; bash+curl — muxlisa_tts.sh zaxirasi uchun.
 RUN apt-get update && apt-get install -y --no-install-recommends \
-    ffmpeg bash ca-certificates \
+    ffmpeg bash curl ca-certificates \
  && rm -rf /var/lib/apt/lists/*
 
 WORKDIR /app

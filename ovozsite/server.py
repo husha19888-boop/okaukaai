@@ -48,9 +48,11 @@ def _rate_ok(ip):
     return len(xs) <= RATE_N
 
 
-def synth(text, voice, speed=1.0):
+def synth(text, voice, speed=1.0, diag=None):
     """Matnni ovozga aylantiradi, WAV baytlarini qaytaradi.
     Avval Vibi (ishonchli), ishlamasa Muxlisa zaxira. Tezlik 0.8–1.2."""
+    if diag is None:
+        diag = {}
     work = pathlib.Path(tempfile.mkdtemp(prefix="ovoz_"))
     try:
         src = work / "matn.txt"; src.write_text(text, encoding="utf-8")
@@ -61,11 +63,18 @@ def synth(text, voice, speed=1.0):
         try:
             r = subprocess.run(["python3", str(TOOLS / "vibi_tts.py"), str(src), str(raw)],
                                capture_output=True, text=True, timeout=180, env=env)
+            diag["vibi_rc"] = r.returncode
+            diag["vibi_err"] = (r.stderr or r.stdout or "")[-400:]
+            diag["raw_bor"] = raw.exists()
+            diag["raw_hajm"] = raw.stat().st_size if raw.exists() else 0
             if r.returncode == 0 and raw.exists() and raw.stat().st_size > 1000:
                 m = subprocess.run(["bash", str(TOOLS / "master.sh"), str(raw), str(out)],
                                    capture_output=True, text=True, timeout=90)
+                diag["master_rc"] = m.returncode
+                diag["master_err"] = (m.stderr or "")[-300:]
                 ok = m.returncode == 0 and out.exists()
-        except Exception:
+        except Exception as ex:
+            diag["vibi_istisno"] = str(ex)[-300:]
             ok = False
         # 2) Muxlisa zaxira (to'g'ri jins bilan)
         if not ok:
@@ -273,8 +282,9 @@ class H(BaseHTTPRequestHandler):
         if len(text) > MAX_CHARS:
             self._send(400, {"xato": f"Matn juda uzun. Eng ko'pi {MAX_CHARS} belgi (hozir {len(text)})."})
             return
+        diag = {}
         try:
-            wav = synth(text, voice, speed)
+            wav = synth(text, voice, speed, diag)
         except Exception as e:
             sys.stderr.write(f"[tts xato] {e}\n")
             resp = {"xato": "Ovoz yaratilmadi. Birozdan keyin qayta urinib ko'ring."}
@@ -282,6 +292,7 @@ class H(BaseHTTPRequestHandler):
                 resp["sabab"] = str(e)[-500:]
                 resp["vibi_key_bor"] = bool(os.environ.get("VIBI_API_KEY"))
                 resp["muxlisa_key_bor"] = bool(os.environ.get("MUXLISA_API_KEY"))
+                resp["diag"] = diag
             self._send(502, resp)
             return
         fname = f"oka-uka-ovoz-{uuid.uuid4().hex[:8]}.wav"
