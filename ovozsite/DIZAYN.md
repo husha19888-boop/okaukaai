@@ -31,6 +31,29 @@ ulangan bo'lishi mumkin. Shuning uchun:
 - E2E kalitlari **har qurilma uchun alohida** bo'ladi, shunda bir qurilmani o'chirish
   boshqasini ochib qo'ymaydi.
 
+### Bulut (cloud) sinxronizatsiya — foydalanuvchi qo'shimcha aytdi
+Bir akkaunt barcha qurilmalarda bulut orqali avtomatik ulangan bo'lsin, shunda
+har safar kod kiritish shart emas. Ikki yondashuvni solishtirdik:
+
+- **A) Faqat kod bilan juftlash:** har qurilma kod kiritib ulanadi. Oddiy, lekin
+  qayta-qayta kod kiritish zerikarli.
+- **B) Bulut akkaunt + bir martalik juftlash (TAVSIYA):** birinchi marta kod bilan
+  ulanadi, keyin qurilma o'z tokenini saqlaydi va bulut orqali avtomatik sinxron
+  bo'ladi (ovoz tanlovi, sozlamalar, obuna holati). Boshqa qurilma qo'shilsa ham
+  o'sha akkauntga tushadi, qayta kod shart emas.
+
+**Yakuniy qaror:** B yondashuv. Hisob bulutda (Telegram ID = kimligi), sozlama/obuna
+avtomatik sinxron; har qurilmaning o'z sessiya tokeni va o'z E2E kaliti bor.
+
+### ENG MUHIM shart (foydalanuvchi urg'uladi)
+Bulut/akkaunt/sinxron tizimi **ovoz ilovasi va robot yo'riqchining ishiga
+hech qanday xalaqit bermasligi** kerak. Shuning uchun:
+- Robot yo'riqchi sessiyasi bir vaqtda **faqat bitta faol qurilmaga** bog'lanadi
+  (ikki qurilma bir yo'riqni bir vaqtda boshqarib, to'qnashmasligi uchun).
+- Sinxron fon rejimida, sekin bo'lsa ham, ilova/robotni bloklamaydi (non-blocking);
+  internet uzilsa ham ilova lokal ishlayveradi, keyin sinxron bo'ladi.
+- Akkaunt/token tekshiruvi yo'riq oqimini to'xtatmaydi — oldindan, fon rejimida.
+
 ## Xavfsizlik / maxfiylik (halol)
 - Parol / Google-login / obuna sotib olishni foydalanuvchining O'ZI kiritadi —
   men hech qachon parol yozmayman, hisobga kirmayman, pul sarflamayman.
