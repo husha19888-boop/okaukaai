@@ -21,7 +21,7 @@ INDEX = HERE / "index.html"
 MAX_CHARS = int(os.environ.get("MAX_CHARS", "600"))
 # 2 doimiy ovoz. Asosiy: Vibi (ElevenLabs eleven_v4, ishonchli). Zaxira: Muxlisa (xizmat uzilsa).
 VIBI_VOICE = {"erkak": "agoC45V78njTIxYzwmSb",  # Davronbek
-              "ayol": "CdAqYBLnsNjmTqYgD5Ha"}  # Dani
+              "ayol": "GZ4PpFJV8ikEGUtBrjK7"}  # Laura (foydalanuvchi tanlagan)
 MUXLISA_SPEAKER = {"ayol": "0", "erkak": "1"}  # Maftuna / Asomiddin
 VOICES = ("ayol", "erkak")
 
