@@ -289,15 +289,9 @@ class H(BaseHTTPRequestHandler):
             sys.stderr.write(f"[tts xato] {e}\n")
             resp = {"xato": "Ovoz yaratilmadi. Birozdan keyin qayta urinib ko'ring."}
             if self.headers.get("X-Pair-Admin", "") == PAIR_ADMIN_TOKEN and PAIR_ADMIN_TOKEN:
-                resp["sabab"] = str(e)[-500:]
-                vk = os.environ.get("VIBI_API_KEY", "")
-                resp["vibi_key_bor"] = bool(vk)
-                resp["vibi_key_uzunlik"] = len(vk)
-                resp["vibi_key_sk_bilan"] = vk.startswith("sk_")
-                resp["vibi_key_probel_bor"] = (vk != vk.strip()) or (" " in vk)
-                resp["vibi_key_tirnoq_bor"] = ('"' in vk) or ("'" in vk)
+                resp["sabab"] = str(e)[-300:]
+                resp["vibi_key_bor"] = bool(os.environ.get("VIBI_API_KEY"))
                 resp["muxlisa_key_bor"] = bool(os.environ.get("MUXLISA_API_KEY"))
-                resp["diag"] = diag
             self._send(502, resp)
             return
         fname = f"oka-uka-ovoz-{uuid.uuid4().hex[:8]}.wav"
