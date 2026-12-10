@@ -14,6 +14,7 @@ import ssl
 
 import aiohttp
 from aiogram import Router, F, Bot
+from aiogram.filters import Command
 from aiogram.fsm.context import FSMContext
 from aiogram.types import Message, CallbackQuery
 from aiogram.utils.keyboard import InlineKeyboardBuilder
@@ -66,6 +67,32 @@ def _admin_kb(tid: int, uname: str):
     b.button(text="❌ Rad etish", callback_data=f"obno:{tid}")
     b.adjust(2)
     return b.as_markup()
+
+
+# ---- Admin: qo'lda obuna berish (test / qo'lda sotuv) ----
+# /obuna_ber            -> o'zingizga OBUNA_KUN kun
+# /obuna_ber 123456789  -> o'sha tid ga
+# /obuna_ber 123456789 90 -> 90 kun
+@router.message(Command("obuna_ber"))
+async def obuna_ber(msg: Message):
+    if msg.from_user.id not in ADMIN_IDS:
+        return
+    qism = (msg.text or "").split()
+    tid = int(qism[1]) if len(qism) > 1 and qism[1].lstrip("-").isdigit() else msg.from_user.id
+    kun = int(qism[2]) if len(qism) > 2 and qism[2].isdigit() else OBUNA_KUN
+    try:
+        res = await grant_subscription(tid, None, kun)
+    except RuntimeError as e:
+        await msg.answer(f"❌ Bo'lmadi: <code>{e}</code>\n(OVOZ_API_URL / server tekshiring)")
+        return
+    code = res.get("code", "")
+    days = res.get("days_left", kun)
+    app = OVOZ_APP_URL or "ilova sahifasi"
+    await msg.answer(
+        f"✅ <b>Obuna berildi</b> (tid <code>{tid}</code>, {days} kun)\n\n"
+        f"Kod: <code>{code}</code>\n"
+        f"Ilova: {app}\n"
+        "«Hisob va qurilmalar» → kodni kiriting.")
 
 
 # ---- 1) Sotib olishni boshlash ----
