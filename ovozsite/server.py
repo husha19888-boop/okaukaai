@@ -30,6 +30,9 @@ PAIR_ADMIN_TOKEN = os.environ.get("PAIR_ADMIN_TOKEN", "")
 # Obuna sharti: "1" bo'lsa /api/tts faqat to'lagan (obunasi amal qiladigan) qurilmaga ishlaydi.
 # Standart "0" — hamma narsa tayyor bo'lguncha ilova buzilmaydi. Tayyor bo'lgach yoqamiz.
 OBUNA_SHART = os.environ.get("OBUNA_SHART", "0") == "1"
+# Admin Telegram id'lari — ular doimiy obunali hisoblanadi (to'lovsiz, cheksiz).
+# Bot ADMIN_IDS bilan bir xil qiymat qo'yiladi (vergul bilan).
+ADMIN_TIDS = {int(x) for x in os.environ.get("ADMIN_TIDS", "").replace(" ", "").split(",") if x.lstrip("-").isdigit()}
 MAX_PUBKEY = 1000          # E2E ochiq kalit (base64) eng ko'p belgi
 MAX_CIPHERTEXT = 262144    # sinxron blob eng ko'p (256 KiB)
 # 2 doimiy ovoz. Asosiy: Vibi (ElevenLabs eleven_v4, ishonchli). Zaxira: Muxlisa (xizmat uzilsa).
@@ -180,6 +183,8 @@ class H(BaseHTTPRequestHandler):
             tid = int(d["tid"])
         except Exception as e:
             self._send(400, {"xato": f"Noto'g'ri so'rov: {e}"}); return
+        if tid in ADMIN_TIDS:
+            self._send(200, {"has_access": True, "days_left": 36500, "paid_until": 0, "admin": True}); return
         self._send(200, {"has_access": ACC.has_access(tid), "days_left": ACC.days_left(tid),
                          "paid_until": ACC.access_until(tid)})
 
@@ -306,7 +311,7 @@ class H(BaseHTTPRequestHandler):
                 self._send(401, {"xato": "Avval obuna oling. Botdan kod oling va ilovaga kiriting.",
                                  "sabab": "token_yoq"})
                 return
-            if not ACC.has_access(dev["tid"]):
+            if dev["tid"] not in ADMIN_TIDS and not ACC.has_access(dev["tid"]):
                 self._send(402, {"xato": "Obuna muddati tugagan. Botdan qayta to'lang.",
                                  "sabab": "obuna_tugagan"})
                 return
