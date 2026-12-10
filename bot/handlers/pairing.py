@@ -28,6 +28,12 @@ def _ssl_ctx():
 async def request_pair_code(tid: int, username: str = None) -> dict:
     """Ovoz serveridan juftlash kodi so'raydi. {code, ttl, max_qurilma} yoki xato (RuntimeError)."""
     if not OVOZ_API_URL or not PAIR_ADMIN_TOKEN:
+        yetishmaydi = []
+        if not OVOZ_API_URL:
+            yetishmaydi.append("OVOZ_API_URL")
+        if not PAIR_ADMIN_TOKEN:
+            yetishmaydi.append("PAIR_ADMIN_TOKEN")
+        logging.warning("Qurilma ulash sozlanmagan — yetishmaydi: %s", ", ".join(yetishmaydi))
         raise RuntimeError("not_configured")
     url = OVOZ_API_URL + "/api/internal/new-code"
     ctx = _ssl_ctx()
