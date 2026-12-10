@@ -15,5 +15,9 @@ class Trial(StatesGroup):
     text = State()
 
 
+class Obuna(StatesGroup):
+    receipt = State()
+
+
 class Enhance(StatesGroup):
     waiting = State()
