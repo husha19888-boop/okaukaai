@@ -16,7 +16,46 @@ CREATE TABLE IF NOT EXISTS orders (
     created_at TEXT DEFAULT CURRENT_TIMESTAMP
 );
 CREATE TABLE IF NOT EXISTS settings (key TEXT PRIMARY KEY, value TEXT);
+CREATE TABLE IF NOT EXISTS waitlist (
+    user_id INTEGER PRIMARY KEY,
+    username TEXT,
+    full_name TEXT,
+    created_at TEXT DEFAULT CURRENT_TIMESTAMP
+);
 """
+
+
+async def waitlist_add(user_id, username, full_name):
+    """Returns True if newly added, False if already on the list."""
+    async with aiosqlite.connect(DB_PATH) as db:
+        cur = await db.execute("SELECT 1 FROM waitlist WHERE user_id=?", (user_id,))
+        if await cur.fetchone():
+            return False
+        await db.execute(
+            "INSERT INTO waitlist(user_id,username,full_name) VALUES(?,?,?)",
+            (user_id, username, full_name))
+        await db.commit()
+        return True
+
+
+async def waitlist_has(user_id):
+    async with aiosqlite.connect(DB_PATH) as db:
+        cur = await db.execute("SELECT 1 FROM waitlist WHERE user_id=?", (user_id,))
+        return bool(await cur.fetchone())
+
+
+async def waitlist_count():
+    async with aiosqlite.connect(DB_PATH) as db:
+        cur = await db.execute("SELECT COUNT(*) FROM waitlist")
+        return (await cur.fetchone())[0]
+
+
+async def waitlist_all(limit=500):
+    async with aiosqlite.connect(DB_PATH) as db:
+        db.row_factory = aiosqlite.Row
+        cur = await db.execute(
+            "SELECT * FROM waitlist ORDER BY id DESC LIMIT ?".replace("id", "rowid"), (limit,))
+        return await cur.fetchall()
 
 
 async def init():

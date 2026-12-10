@@ -16,7 +16,7 @@ from aiogram.types import ErrorEvent
 import db
 from config import BOT_TOKEN, ADMIN_IDS, DB_PATH
 from middlewares import ThrottleMiddleware
-from handlers import admin, channel, growth, order, start, enhance, tasks as task_handlers
+from handlers import admin, channel, growth, order, start, enhance, waitlist, tasks as task_handlers
 
 
 def make_session():
@@ -105,6 +105,7 @@ async def main():
     dp.include_router(growth.router)
     dp.include_router(order.router)
     dp.include_router(enhance.router)
+    dp.include_router(waitlist.router)
     dp.include_router(start.router)
     dp.include_router(task_handlers.router)   # oxirida: boshqa hech narsa ushlamagan admin xabarlari = vazifa
 
