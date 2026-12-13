@@ -117,3 +117,10 @@ Asboblar: `/home/user/okaukaai/tools/` (GitHub: husha19888-boop/okaukaai) — sk
 - Haqiqiy shaxslar yuzi bor kadrni boshqa voqeaga bog'lab ishlatmang.
 - Hech bir kadr qotmasin: video — sekin zoom; foto — Ken Burns (siljish + zoom); o'tish — surilish + chaqnash.
 - Donador (grain) shovqin qo'shilsa, yakuniy kodlashni crf 24 + maxrate 6M bilan qiling (aks holda 200+ MB).
+
+## Saboqlar (2026-12-13, Tehron kameralari)
+- Ko'cha videolarida tasodifiy o'tkinchilar bor: fon uchun gblur sigma≥12 (film) / ≥9 (Short), yuz tanilmasin. Nishon, "UY MANZILI", tarmoq nuqtalari kabi belgilarni ODAM ustiga qo'ymang — faqat yo'l/mashina/bino kadri ustiga.
+- Oddiy arxiv videoni voqea kunining kamera yozuvi qilib ko'rsatmang (soxta sana/vaqt belgisi YO'Q) — "ILLYUSTRATIV KADR" deb yozing.
+- Short renderda kadrlarni xotiraga to'liq yuklamang (16 GB ham yetmaydi) — oqim bilan o'qing (shorts/06-tehron/render.py vclip klassi).
+- GitHub fayl chegarasi 100 MB: 7 daqiqalik film uchun crf 26 + maxrate 1500k (~89 MB).
+- Wikimedia upload serveri 429 beradi: kam so'rov, uzun pauza; video uchun ffmpeg -ss bilan faqat kerakli bo'laklarni yuklang.
