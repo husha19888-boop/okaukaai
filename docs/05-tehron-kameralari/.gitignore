@@ -1,0 +1,13 @@
+tts/
+seg/
+__pycache__/
+*.wav
+video_only.mp4
+build.log
+contact.jpg
+film.mp4
+video_only.mp4
+*.jpg
+youtube.json
+plan.json
+src/

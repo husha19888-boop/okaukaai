@@ -1,0 +1,887 @@
+[
+{
+"i": 0,
+"start": 0.0,
+"dur": 13.859,
+"vdur": 12.959456,
+"chapter": "",
+"subs": [
+[
+0.35,
+4.4,
+"Ikki ming yigirma oltinchi yil, yigirma sakkizinchi fevral."
+],
+[
+4.4,
+6.59,
+"Ertalab soat sakkizu o'n daqiqa."
+],
+[
+6.59,
+7.07,
+"Tehron."
+],
+[
+7.07,
+13.31,
+"Isroil samolyotlari Eronning Oliy rahbari Ali Xomanaiy yashaydigan qo'rg'onga zarba beradi."
+]
+],
+"v": "big"
+},
+{
+"i": 1,
+"start": 13.859,
+"dur": 11.163,
+"vdur": 10.262562,
+"chapter": "",
+"subs": [
+[
+0.35,
+3.71,
+"Bu zarbaga yillar oldin tayyorgarlik boshlangan edi."
+],
+[
+3.71,
+7.97,
+"Jahon matbuoti xabariga ko'ra, asosiy qurollardan biri bomba emas,"
+],
+[
+7.97,
+10.61,
+"Tehronning o'z ko'cha kameralari bo'lgan."
+]
+],
+"v": "big"
+},
+{
+"i": 2,
+"start": 25.022,
+"dur": 10.52,
+"vdur": 9.620204,
+"chapter": "",
+"subs": [
+[
+0.35,
+5.03,
+"Nazorat uchun qurilgan kameralar qanday qilib o'z egasiga qarshi ishladi?"
+],
+[
+5.03,
+8.11,
+"Bunda sun'iy intellektning o'rni qanday bo'lgan?"
+],
+[
+8.11,
+9.97,
+"Bugun shu haqida gaplashamiz."
+]
+],
+"v": "big"
+},
+{
+"i": 3,
+"start": 35.542,
+"dur": 17.268,
+"vdur": 15.767687,
+"chapter": "",
+"subs": [
+[
+0.35,
+2.27,
+"Bugun «Kiber-tarix» seriyasida."
+],
+[
+2.27,
+4.0,
+"Ma'lumotlar Financial Times,"
+],
+[
+4.0,
+8.26,
+"Associated Press va boshqa nashrlarning tekshiruvlariga asoslangan."
+],
+[
+8.26,
+14.08,
+"Ularning ko'pi nomi oshkor qilinmagan manbalarga tayanadi va Isroil buni rasman tasdiqlamagan."
+],
+[
+14.08,
+16.12,
+"Shuni yodda tutib tomosha qiling."
+]
+],
+"v": "title"
+},
+{
+"i": 4,
+"start": 52.81,
+"dur": 5.507,
+"vdur": 4.007211,
+"chapter": "1-BOB · Ko'zlar shahri",
+"subs": [
+[
+0.35,
+4.36,
+"Avval bu kameralar nima uchun o'rnatilganini tushunib olaylik."
+]
+],
+"v": "chapter"
+},
+{
+"i": 5,
+"start": 58.317,
+"dur": 10.106,
+"vdur": 9.205918,
+"chapter": "1-BOB · Ko'zlar shahri",
+"subs": [
+[
+0.35,
+5.41,
+"So'nggi yillarda Eron hukumati poytaxtda juda katta kuzatuv tarmog'ini qurdi."
+],
+[
+5.41,
+9.56,
+"Ko'chalar, chorrahalar va metroda minglab kameralar o'rnatildi."
+]
+],
+"v": "big"
+},
+{
+"i": 6,
+"start": 68.423,
+"dur": 16.153,
+"vdur": 15.253447,
+"chapter": "1-BOB · Ko'zlar shahri",
+"subs": [
+[
+0.35,
+3.06,
+"Rasmiy maqsad yo'l harakati xavfsizligi edi."
+],
+[
+3.06,
+5.27,
+"Lekin Associated Press yozishicha,"
+],
+[
+5.27,
+12.28,
+"metrodagi kameralar yuzni tanish orqali majburiy ro'mol qoidasini buzgan ayollarni aniqlash uchun ham ishlatilgan."
+],
+[
+12.28,
+15.6,
+"Tarmoq norozilikni nazorat qilish vositasiga aylangan."
+]
+],
+"v": "list"
+},
+{
+"i": 7,
+"start": 84.576,
+"dur": 12.698,
+"vdur": 11.798231,
+"chapter": "1-BOB · Ko'zlar shahri",
+"subs": [
+[
+0.35,
+4.62,
+"Associated Press tekshiruvining sarlavhasi hammasini aytib beradi:"
+],
+[
+4.62,
+8.88,
+"Eron norozilarni nazorat qilish uchun ulkan kamera tarmog'ini qurdi."
+],
+[
+8.88,
+12.15,
+"Isroil esa uni nishonga olish vositasiga aylantirdi."
+]
+],
+"v": "quote"
+},
+{
+"i": 8,
+"start": 97.275,
+"dur": 4.749,
+"vdur": 3.248934,
+"chapter": "2-BOB · Jim kirib olish",
+"subs": [
+[
+0.35,
+3.6,
+"Endi bu tarmoqqa qanday kirilganiga o'tamiz."
+]
+],
+"v": "chapter"
+},
+{
+"i": 9,
+"start": 102.024,
+"dur": 12.881,
+"vdur": 11.981497,
+"chapter": "2-BOB · Jim kirib olish",
+"subs": [
+[
+0.35,
+2.27,
+"Associated Press xabariga ko'ra,"
+],
+[
+2.27,
+7.19,
+"Tehron kameralari ikki ming yigirma birinchi yildan boshlab qayta-qayta buzib kirilgan."
+],
+[
+7.19,
+12.33,
+"Bir manbaning aytishicha, shahardagi deyarli barcha yo'l kameralari nazorat ostiga olingan."
+]
+],
+"v": "timeline"
+},
+{
+"i": 10,
+"start": 114.905,
+"dur": 7.792,
+"vdur": 6.891837,
+"chapter": "2-BOB · Jim kirib olish",
+"subs": [
+[
+0.35,
+4.59,
+"Kameralardan olingan tasvirlar Isroildagi serverlarga uzatilgan."
+],
+[
+4.59,
+7.24,
+"Kuzatilayotgan shahar esa buni bilmagan."
+]
+],
+"v": "net"
+},
+{
+"i": 11,
+"start": 122.697,
+"dur": 14.656,
+"vdur": 13.756145,
+"chapter": "2-BOB · Jim kirib olish",
+"subs": [
+[
+0.35,
+8.96,
+"Ikki ming yigirma beshinchi yilda eronlik yuqori lavozimli bir siyosatchi kameralar Isroil tomonidan buzilganini ochiq aytib ogohlantirgan."
+],
+[
+8.96,
+14.11,
+"Ammo, AP ma'lumotiga ko'ra, bu ogohlantirishlar yetarlicha jiddiy qabul qilinmagan."
+]
+],
+"v": "timeline"
+},
+{
+"i": 12,
+"start": 137.353,
+"dur": 11.277,
+"vdur": 10.376893,
+"chapter": "2-BOB · Jim kirib olish",
+"subs": [
+[
+0.35,
+4.18,
+"Kameralar aynan qanday buzilgani ommaga oshkor qilinmagan."
+],
+[
+4.18,
+7.49,
+"Biz ham buzish usullarini ataylab tushuntirmaymiz."
+],
+[
+7.49,
+10.73,
+"Bizning maqsadimiz o'rgatish emas, ogohlantirish."
+]
+],
+"v": "doc"
+},
+{
+"i": 13,
+"start": 148.63,
+"dur": 5.506,
+"vdur": 4.005578,
+"chapter": "3-BOB · Sun'iy intellekt ishga tushadi",
+"subs": [
+[
+0.35,
+2.88,
+"Endi eng muhim qismga keldik."
+],
+[
+2.88,
+4.36,
+"Sun'iy intellekt."
+]
+],
+"v": "chapter"
+},
+{
+"i": 14,
+"start": 154.136,
+"dur": 10.314,
+"vdur": 9.414104,
+"chapter": "3-BOB · Sun'iy intellekt ishga tushadi",
+"subs": [
+[
+0.35,
+3.45,
+"Yuzlab kameradan har kuni millionlab kadr keladi."
+],
+[
+3.45,
+6.79,
+"Buning hammasini odamlar ko'rib chiqishga ulgurmaydi."
+],
+[
+6.79,
+9.76,
+"Aynan shu yerda sun'iy intellekt ishga tushadi."
+]
+],
+"v": "big"
+},
+{
+"i": 15,
+"start": 164.45,
+"dur": 17.056,
+"vdur": 16.155556,
+"chapter": "3-BOB · Sun'iy intellekt ishga tushadi",
+"subs": [
+[
+0.35,
+2.2,
+"Financial Times xabariga ko'ra,"
+],
+[
+2.2,
+7.53,
+"ishning asosiy qismini Isroil armiyasining 8200-bo'linmasi bajargan."
+],
+[
+7.53,
+16.51,
+"Ular Eron rahbariyati haqida yig'ilgan ma'lumotlarni saralash uchun o'zlari ishlab chiqqan sun'iy intellekt vositalari va algoritmlaridan foydalangan."
+]
+],
+"v": "profile"
+},
+{
+"i": 16,
+"start": 181.505,
+"dur": 19.027,
+"vdur": 18.127324,
+"chapter": "3-BOB · Sun'iy intellekt ishga tushadi",
+"subs": [
+[
+0.35,
+4.61,
+"Asosiy nishon rahbarlarning o'zi emas, ularning qo'riqchilari bo'lgan."
+],
+[
+4.61,
+9.72,
+"Algoritmlar har bir qo'riqchi uchun profil tuzgan: uy manzili, navbatchilik jadvali,"
+],
+[
+9.72,
+12.33,
+"ishga boradigan yo'li va kimni qo'riqlashi."
+],
+[
+12.33,
+13.37,
+"Xabarlarga ko'ra,"
+],
+[
+13.37,
+18.48,
+"bitta kamera hatto qo'riqchilar mashinasini qayerga qo'yishini ham ko'rsatib turgan."
+]
+],
+"v": "list"
+},
+{
+"i": 17,
+"start": 200.533,
+"dur": 11.644,
+"vdur": 10.744467,
+"chapter": "3-BOB · Sun'iy intellekt ishga tushadi",
+"subs": [
+[
+0.35,
+6.09,
+"Shu tariqa Oliy rahbar va uning qo'riqchilari uchun «hayot tarzi xaritasi» yaratilgan:"
+],
+[
+6.09,
+11.09,
+"qachon qayerga borishi, qaysi soatlarda faol bo'lishi va kim bilan yurishi."
+]
+],
+"v": "big"
+},
+{
+"i": 18,
+"start": 212.177,
+"dur": 15.77,
+"vdur": 14.869501,
+"chapter": "3-BOB · Sun'iy intellekt ishga tushadi",
+"subs": [
+[
+0.35,
+4.48,
+"Taniqli xavfsizlik mutaxassisi Bruce Schneier buni shunday izohlagan:"
+],
+[
+4.48,
+7.38,
+"ilgari kamerani buzish ishning faqat yarmi edi,"
+],
+[
+7.38,
+11.27,
+"chunki odam qayerdaligini baribir insonlar aniqlashi kerak edi."
+],
+[
+11.27,
+15.22,
+"Sun'iy intellekt bilan esa ko'p narsani avtomatik qilish mumkin."
+]
+],
+"v": "quote"
+},
+{
+"i": 19,
+"start": 227.947,
+"dur": 6.009,
+"vdur": 4.509025,
+"chapter": "4-BOB · Birinchi sinov",
+"subs": [
+[
+0.35,
+4.86,
+"Bu tizim birinchi marta yigirma oltinchi yildan oldin sinovdan o'tgan."
+]
+],
+"v": "chapter"
+},
+{
+"i": 20,
+"start": 233.956,
+"dur": 14.779,
+"vdur": 13.879274,
+"chapter": "4-BOB · Birinchi sinov",
+"subs": [
+[
+0.35,
+4.69,
+"Ikki ming yigirma beshinchi yil iyun oyida o'n ikki kunlik urush bo'ldi."
+],
+[
+4.69,
+6.75,
+"Associated Press xabariga ko'ra,"
+],
+[
+6.75,
+13.14,
+"o'shanda Isroil Tehron kameralari yordamida Eron Oliy milliy xavfsizlik kengashining yig'ilishini kuzatib,"
+],
+[
+13.14,
+14.23,
+"unga zarba bergan."
+]
+],
+"v": "timeline"
+},
+{
+"i": 21,
+"start": 248.735,
+"dur": 13.315,
+"vdur": 12.414875,
+"chapter": "4-BOB · Birinchi sinov",
+"subs": [
+[
+0.35,
+6.14,
+"O'sha zarbada Eron prezidenti Masud Pezeshkiyon yarador bo'lgan, lekin tirik qolgan."
+],
+[
+6.14,
+11.66,
+"Bu muhim aniqlik: kameralar orqali kuzatilib halok bo'lgan shaxs prezident emas,"
+],
+[
+11.66,
+12.76,
+"Oliy rahbar edi."
+]
+],
+"v": "big"
+},
+{
+"i": 22,
+"start": 262.05,
+"dur": 5.94,
+"vdur": 4.439683,
+"chapter": "5-BOB · 28-fevral",
+"subs": [
+[
+0.35,
+4.79,
+"Va ikki ming yigirma oltinchi yil, yigirma sakkizinchi fevral keladi."
+]
+],
+"v": "chapter"
+},
+{
+"i": 23,
+"start": 267.989,
+"dur": 11.051,
+"vdur": 10.151338,
+"chapter": "5-BOB · 28-fevral",
+"subs": [
+[
+0.35,
+2.03,
+"Financial Times yozishicha,"
+],
+[
+2.03,
+10.5,
+"kameralardan tashqari Amerika Markaziy razvedka boshqarmasining inson manbasi ham Oliy rahbar o'sha kuni qayerda bo'lishini tasdiqlagan."
+]
+],
+"v": "timeline"
+},
+{
+"i": 24,
+"start": 279.041,
+"dur": 13.543,
+"vdur": 12.64263,
+"chapter": "5-BOB · 28-fevral",
+"subs": [
+[
+0.35,
+1.45,
+"Yana bir tafsilot:"
+],
+[
+1.45,
+6.21,
+"Pasteur ko'chasi atrofidagi o'nga yaqin mobil aloqa minorasining ishi buzilgan."
+],
+[
+6.21,
+9.57,
+"Qo'ng'iroq qilinganda telefonlar band bo'lib ko'ringan."
+],
+[
+9.57,
+12.99,
+"Shu tufayli qo'riqchilarga ogohlantirish yetib bormagan."
+]
+],
+"v": "list"
+},
+{
+"i": 25,
+"start": 292.583,
+"dur": 10.512,
+"vdur": 9.61195,
+"chapter": "5-BOB · 28-fevral",
+"subs": [
+[
+0.35,
+3.55,
+"Ertalab soat sakkizu o'n daqiqada zarba beriladi."
+],
+[
+3.55,
+5.97,
+"Odatdan tashqari, bu kunduzi bo'lgan."
+],
+[
+5.97,
+9.96,
+"Xabarlarga ko'ra, qo'rg'onga o'ttizga yaqin bomba tashlangan."
+]
+],
+"v": "timeline"
+},
+{
+"i": 26,
+"start": 303.095,
+"dur": 12.515,
+"vdur": 11.615011,
+"chapter": "5-BOB · 28-fevral",
+"subs": [
+[
+0.35,
+3.46,
+"Avvaliga Eron rasmiylari bu xabarni rad etdi."
+],
+[
+3.46,
+11.97,
+"Ammo bir mart kuni erta tongda Eron davlat ommaviy axborot vositalari Oliy rahbar Ali Xomanaiy halok bo'lganini tasdiqladi."
+]
+],
+"v": "big"
+},
+{
+"i": 27,
+"start": 315.61,
+"dur": 12.835,
+"vdur": 11.934807,
+"chapter": "5-BOB · 28-fevral",
+"subs": [
+[
+0.35,
+6.22,
+"Eron davlat matbuoti xabariga ko'ra, zarbada uning oila a'zolari, jumladan qizi, kuyovi,"
+],
+[
+6.22,
+8.68,
+"nevarasi va kelini ham halok bo'lgan."
+],
+[
+8.68,
+12.28,
+"Urush ikki tomonda ham ko'plab qurbonlarga olib keldi."
+]
+],
+"v": "big"
+},
+{
+"i": 28,
+"start": 328.445,
+"dur": 4.654,
+"vdur": 3.153764,
+"chapter": "6-BOB · Kiberurush davom etadi",
+"subs": [
+[
+0.35,
+3.5,
+"Bu voqea kiberurushning tugashi emas edi."
+]
+],
+"v": "chapter"
+},
+{
+"i": 29,
+"start": 333.099,
+"dur": 14.821,
+"vdur": 13.920703,
+"chapter": "6-BOB · Kiberurush davom etadi",
+"subs": [
+[
+0.35,
+3.33,
+"Recorded Future tadqiqotchilari xabariga ko'ra,"
+],
+[
+3.33,
+8.55,
+"Eron bilan bog'liq xakerlar ham o'z hujumlariga sun'iy intellektni qo'sha boshlagan."
+],
+[
+8.55,
+14.27,
+"Ularning nishoni G'arbdagi muhim infratuzilmalar, ya'ni suv, energetika va sanoat tizimlari."
+]
+],
+"v": "big"
+},
+{
+"i": 30,
+"start": 347.92,
+"dur": 13.136,
+"vdur": 12.235896,
+"chapter": "6-BOB · Kiberurush davom etadi",
+"subs": [
+[
+0.35,
+7.48,
+"Ikki ming yigirma oltinchi yil dekabrida Isroil va Amerika «CyberDome» nomli qo'shma kiber mashg'ulot o'tkazdi."
+],
+[
+7.48,
+12.59,
+"Birinchi marta unda sun'iy intellekt ham hujum, ham himoyada asosiy rol o'ynagan."
+]
+],
+"v": "timeline"
+},
+{
+"i": 31,
+"start": 361.056,
+"dur": 7.598,
+"vdur": 6.097914,
+"chapter": "SABOQLAR · Bu biz uchun nimani anglatadi?",
+"subs": [
+[
+0.35,
+1.89,
+"Endi eng muhim savol."
+],
+[
+1.89,
+6.45,
+"Bu voqea oddiy odamlar va kompaniyalar uchun nimani anglatadi?"
+]
+],
+"v": "chapter"
+},
+{
+"i": 32,
+"start": 368.653,
+"dur": 12.185,
+"vdur": 11.284762,
+"chapter": "SABOQLAR · Bu biz uchun nimani anglatadi?",
+"subs": [
+[
+0.35,
+1.39,
+"Birinchi saboq."
+],
+[
+1.39,
+5.61,
+"Internetga ulangan har bir kamera aslida kichik kompyuterdir."
+],
+[
+5.61,
+7.13,
+"Uni ham buzish mumkin."
+],
+[
+7.13,
+11.63,
+"Uyingizdagi yoki do'koningizdagi kamera ham bundan mustasno emas."
+]
+],
+"v": "lesson"
+},
+{
+"i": 33,
+"start": 380.838,
+"dur": 12.666,
+"vdur": 11.766236,
+"chapter": "SABOQLAR · Bu biz uchun nimani anglatadi?",
+"subs": [
+[
+0.35,
+1.39,
+"Ikkinchi saboq."
+],
+[
+1.39,
+8.7,
+"Kamera va routerning zavoddan kelgan parolini albatta o'zgartiring va dasturini muntazam yangilab turing."
+],
+[
+8.7,
+12.12,
+"Eski dastur va standart parol ochiq eshik degani."
+]
+],
+"v": "lesson"
+},
+{
+"i": 34,
+"start": 393.504,
+"dur": 13.594,
+"vdur": 12.694082,
+"chapter": "SABOQLAR · Bu biz uchun nimani anglatadi?",
+"subs": [
+[
+0.35,
+1.36,
+"Uchinchi saboq."
+],
+[
+1.36,
+6.9,
+"Sun'iy intellekt davrida mayda ma'lumotlar ham birlashib, kuchli qurolga aylanadi."
+],
+[
+6.9,
+11.56,
+"Odam qachon, qayerda va kim bilan bo'lishi kabi ma'lumotlar qimmatli."
+],
+[
+11.56,
+13.04,
+"Ularni ehtiyot qiling."
+]
+],
+"v": "lesson"
+},
+{
+"i": 35,
+"start": 407.099,
+"dur": 9.167,
+"vdur": 8.26737,
+"chapter": "SABOQLAR · Bu biz uchun nimani anglatadi?",
+"subs": [
+[
+0.35,
+2.76,
+"Bu voqeaning eng achchiq sabog'i shu:"
+],
+[
+2.76,
+8.62,
+"xalqni nazorat qilish uchun qurilgan tizim davlatning o'zi uchun eng zaif nuqtaga aylandi."
+]
+],
+"v": "quote"
+},
+{
+"i": 36,
+"start": 416.266,
+"dur": 12.875,
+"vdur": 11.974807,
+"chapter": "SABOQLAR · Bu biz uchun nimani anglatadi?",
+"subs": [
+[
+0.35,
+2.28,
+"Bu «Kiber-tarix» seriyasi edi."
+],
+[
+2.28,
+6.08,
+"Video foydali bo'lsa, layk bosing va kanalga obuna bo'ling."
+],
+[
+6.08,
+7.95,
+"Fikringizni izohlarda yozing."
+],
+[
+7.95,
+12.32,
+"Keyingi filmda yana bir haqiqiy kiberhujum tarixini ko'rib chiqamiz."
+]
+],
+"v": "end"
+}
+]
