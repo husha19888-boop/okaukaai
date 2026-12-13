@@ -109,3 +109,11 @@ Asboblar: `/home/user/okaukaai/tools/` (GitHub: husha19888-boop/okaukaai) — sk
 - Bot imkoniyatlari: bepul ovoz sinovi (1 marta, ≤200 belgi), do'st taklif qilish — ikkalasiga 20% kupon, /stat (admin).
 - **Telegram kanal @okauka_ai_kanal** (bot admin): har bir yangi video Instagram/YouTube'ga chiqqach, kanalga ham joylanadi:
   `cd bot && /tmp/claude-0/s/206373103397/scratchpad/botvenv/bin/python kanal_post.py "<b>ilmoq</b>\n\n2–3 jumla" ../videos/NN-nom.mp4` (≤50 MB; HTML; ostida avtomatik "🎁 Bepul ovoz sinovi" tugmasi). Uzun film (>50 MB) uchun: tizer reel + YouTube havolasi (`--tugma "🎬 To'liq film|https://youtu.be/ID"`). Kanalga kuniga 1–3 post, takrorlamang (bot/kanal_posted.txt ga fayl nomini yozing).
+
+## Ochiq manbali haqiqiy kadrlar (2026-12-13)
+- Manbalar: NASA (images-api.nasa.gov, public domain) va Wikimedia Commons (faqat PD/CC0/CC BY/CC BY-SA). Har kadr pastida va tavsifda muallif + litsenziya yozilsin.
+- Commons 429 beradi: API'ga sekin murojaat qiling; katta asl fayl o'rniga `upload.wikimedia.org/wikipedia/commons/thumb/<h>/<hh>/<fayl>/1920px-<fayl>` (h = md5(fayl nomi)).
+- NASA videolarida ichiga yozilgan inglizcha subtitr va logotip bor: kadrni soniyama-soniya ko'rib, yozuvsiz oraliqni tanlang; vertikal kesimda logotip chetda qoladi. Ffmpeg -ss bilan birinchi 2–3 kadrni tashlang.
+- Haqiqiy shaxslar yuzi bor kadrni boshqa voqeaga bog'lab ishlatmang.
+- Hech bir kadr qotmasin: video — sekin zoom; foto — Ken Burns (siljish + zoom); o'tish — surilish + chaqnash.
+- Donador (grain) shovqin qo'shilsa, yakuniy kodlashni crf 24 + maxrate 6M bilan qiling (aks holda 200+ MB).
