@@ -1,0 +1,17 @@
+# Instagram @oka_uka_ai — kunlik Reels rejasi (2026-12-14 foydalanuvchi tasdiqlagan)
+
+Maqsad: obunachi bo'lmagan yangi odamlarga yetish (Trial Reels), ulashish va saqlash.
+
+## Qoidalar
+- Faqat @oka_uka_ai (17841414964734053). @oka_uka_ai_video ga JOYLANMAYDI.
+- Har kuni 1 ta Reels, ~17:27 Toshkent. 9:16, 1080x1920, 7–15 s.
+- Birinchi 1 soniyada katta savol/ilmoq matni. Ovoz: Vibi Davronbek. Katta subtitr.
+- Mavzular navbat bilan:
+  1. Firibgarlardan ogohlantirish (SMS, Telegram, karta, "yutuq" aldovlari)
+  2. Telefon / kompyuter foydali sirlari
+  3. AI bilan 1 daqiqada foydali ish
+  4. Hazil / mahalliy hayot (Mahalla Bolalari uslubi)
+- Tavsif: 1–2 qator + 1 savol + 3–5 heshteg. Bot havolasi faqat yakshanba.
+- Faqat haqiqiy, tekshirilgan ma'lumot. Uydirma yo'q. Begona musiqa/kadr yo'q.
+
+## Jurnal (sana | mavzu | fayl | havola | reach)
