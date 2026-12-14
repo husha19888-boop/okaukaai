@@ -1,0 +1,16 @@
+# Oka-uka AI — o'sish strategiyasi (2026-12-14)
+
+Foydalanuvchi: "YouTube va Instagram'ni jiddiy ravishda yuqori natijaga olib chiqish uchun har qanday ishni qil".
+
+## Jadval (Toshkent vaqti)
+| Kun | 13:17 | 17:13 | 17:27 |
+|---|---|---|---|
+| Chorshanba | Kiber-tarix filmi (8–10 daq) | statistika + izohlar | Instagram Reels |
+| Qolgan 6 kun | — | yangi YouTube Short | Instagram Reels |
+| Yakshanba 20:41 | | | haftalik tahlil |
+
+## Nega
+- Shorts: Morris 1001, Abror 40 912 ko'rish. Filmlar: 17–38 ko'rish → film haftada 1 marta, Shorts har kuni.
+- Instagram: 8 593 obunachi, lekin reach ~2% → Trial Reels (yangi odamlarga), qisqa tavsif.
+
+## Haftalik tahlil jurnali
