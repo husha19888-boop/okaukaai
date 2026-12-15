@@ -15,3 +15,4 @@ Maqsad: obunachi bo'lmagan yangi odamlarga yetish (Trial Reels), ulashish va saq
 - Faqat haqiqiy, tekshirilgan ma'lumot. Uydirma yo'q. Begona musiqa/kadr yo'q.
 
 ## Jurnal (sana | mavzu | fayl | havola | reach)
+| 2026-12-15 | Mahalla Bolalari 2-qism (Trial Reel, obloshka 2-QISM) | videos/08-mahalla-bolalari-02-uz.mp4 | media 18136330642692170 | — |
