@@ -1,5 +1,6 @@
 # Instagram @oka_uka_ai — kunlik Reels rejasi (2026-12-14 foydalanuvchi tasdiqlagan)
 
+> 🎬 2026-12-16 foydalanuvchi: "Shorts YouTube uchun va kiber_uz uchun qo'yasan, eslatma" — har bir YouTube Short (videos/NN-*.mp4, 9:16) shu kuni @kiber_uz_ai (17841479793134531) ga ham Reels qilib joylanadi (17:27), alohida video yasalmaydi. YouTube'ga Short chiqmagan kuni — @kiber_uz_ai uchun o'zi yasaladi.
 > ❓ 2026-12-16 foydalanuvchi: foydalanuvchi yuborgan videoni joylashdan OLDIN qayerga (@oka_uka_ai / @kiber_uz_ai / YouTube) joylashni so'rang/eslating.
 > 🐱 PROBNIY (TRIAL) REJIM faqat @oka_uka_ai (17841414964734053) da bor — FAQAT shu sahifaga joylashda "Probniy rejimga qo'yaymi?" deb so'rang. YouTube'da va boshqa Instagram sahifalarida (@kiber_uz_ai) bu rejim yo'q — ular uchun SO'RAMANG. Mahalla Bolalari har qismi katta "N-QISM" obloshka bilan.
 > ✅ 2026-12-15: kunlik Reels endi YANGI sahifa @kiber_uz_ai (17841479793134531) ga joylanadi. @oka_uka_ai ga faqat foydalanuvchi yuborgan multfilmlar.
