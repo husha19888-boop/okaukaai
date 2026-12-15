@@ -14,3 +14,5 @@ Foydalanuvchi: "YouTube va Instagram'ni jiddiy ravishda yuqori natijaga olib chi
 - Instagram: 8 593 obunachi, lekin reach ~2% → Trial Reels (yangi odamlarga), qisqa tavsif.
 
 ## Haftalik tahlil jurnali
+
+- 2026-12-15: foydalanuvchi qarori — uzun (8–10 daq) filmlar TO'XTATILDI (ko'rish 17–38, Shorts 1000+). YouTube: har kuni, chorshanba ham, bitta Short (17:13). Instagram @kiber_uz_ai 17:27 o'zgarishsiz.
