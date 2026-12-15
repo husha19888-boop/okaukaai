@@ -1,0 +1,2 @@
+Manba: O'zbekiston banklari va Markaziy bankning doimiy ogohlantirishi — bank xodimlari mijozdan SMS/tasdiqlash kodini hech qachon so'ramaydi.
+Vizual: o'zimiz chizgan grafika. Musiqa: tools/music_doc.py (96 BPM, seed 7, short). Ovoz: Vibi, Davronbek.
