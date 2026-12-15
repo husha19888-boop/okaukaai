@@ -1,5 +1,7 @@
 # Instagram @oka_uka_ai — kunlik Reels rejasi (2026-12-14 foydalanuvchi tasdiqlagan)
 
+> ⛔ 2026-12-15: foydalanuvchi "Boshqa qo'yma Instagramga" dedi — kunlik Reels TO'XTATILDI. Instagram'ga faqat foydalanuvchi o'zi yuborgan videolar (Mahalla Bolalari) joylanadi.
+
 Maqsad: obunachi bo'lmagan yangi odamlarga yetish (Trial Reels), ulashish va saqlash.
 
 ## Qoidalar
