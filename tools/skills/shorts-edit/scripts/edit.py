@@ -74,8 +74,8 @@ def clip_filter(i, c, fps):
     elif mv == "shake":
         chain.append(f"crop={W}:{H}:x='(iw-{W})/2+18*sin(t*41)*exp(-t*2)':y='(ih-{H})/2+14*sin(t*53)*exp(-t*2)'")
     elif mv in ("kb_left", "kb_right"):
-        sgn = "" if mv == "kb_left" else "-"
-        chain.append(f"crop={W}:{H}:x='(iw-{W})/2+{sgn}(iw-{W})/2*(1-2*t/{d})':y='(ih-{H})/2'")
+        sgn = 1 if mv == "kb_left" else -1   # ffmpeg ifodasi "+-(" ni tushunmaydi -> ko'paytuvchi
+        chain.append(f"crop={W}:{H}:x='(iw-{W})/2*(1+({sgn})*(1-2*t/{d}))':y='(ih-{H})/2'")
     else:
         chain.append(f"scale={W}:{H}")
     chain.append("setsar=1,format=yuv420p")

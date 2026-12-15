@@ -1,0 +1,14 @@
+FAKTLAR
+- CIMON (Crew Interactive MObile companioN): Airbus va IBM tomonidan DLR uchun yasalgan sun'iy intellektli yordamchi; 2018-yil iyun oyida SpaceX CRS-15 bilan XKSga yuborilgan, Aleksandr Gerst bilan ishlagan. Manba: DLR / Airbus press-relizlari (2018), NASA rasm tavsiflari (iss073e0384104).
+- Ovoz klonlash uchun bir necha soniyalik yozuv yetarli: McAfee "Beware the Artificial Impostor" (2023) — 3 soniyalik audio; FTC Consumer Alert (2023-03-20) — oilaviy "favqulodda" qo'ng'iroq firibgarligi.
+- Gonkong, 2024: Arup kompaniyasi xodimi deepfake videoqo'ng'iroqda soxta moliya direktori va hamkasblarini ko'rib, 200 mln HK$ (~25 mln $) o'tkazgan. Manba: Gonkong politsiyasi (2024-02), CNN, The Guardian (2024-05, Arup tasdiqlagan).
+
+KADRLAR (hammasi NASA, public domain)
+- Astrobee Media Resource Reel (B-Roll), NASA Ames, 2019 — images.nasa.gov/details/ARC-20190417-AAV3185-AstrobeeResource-BRoll-NASAWeb
+- Ames Modular Supercomputing Facility B-roll, NASA Ames, 2019 — images.nasa.gov/details/ARC-20190821-AAV3214-ModularSupercomputer-BRollResource-NASAWeb
+- 4K Earth Views Extended Cut, NASA JSC, 2021 — images.nasa.gov/details/jsc2021m000138
+- CIMON on ISS, NASA JSC, 2025 — iss073e0384104, iss073e0384102
+- The city lights of Hong Kong and Shenzhen, NASA JSC — iss072e399613
+
+"Temir odam" (Iron Man) va JARVIS — Marvel'ga tegishli nomlar; bu video ular bilan bog'liq emas, filmdan kadr ishlatilmagan.
+Ovoz: Vibi (Davronbek). Musiqa: o'zimiz yaratgan (tools/music_doc.py).
