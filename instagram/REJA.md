@@ -1,6 +1,6 @@
 # Instagram @oka_uka_ai — kunlik Reels rejasi (2026-12-14 foydalanuvchi tasdiqlagan)
 
-> 🐱 2026-12-16 foydalanuvchi: "Faqat oka_uka_ai ga tegishli, esla" — Mahalla Bolalari multfilmlari FAQAT @oka_uka_ai (17841414964734053) ga. @kiber_uz_ai ga va YouTube'ga HECH QACHON joylanmaydi. Har qism alohida katta "N-QISM" obloshka bilan.
+> 🐱 2026-12-16 foydalanuvchi (tuzatish): Mahalla Bolalari'ni @oka_uka_ai ga qo'yish so'ralganda — joylashdan OLDIN "Probniy (Trial) rejimga qo'yaymi?" deb SO'RANG. Javobsiz joylamang. Har qism katta "N-QISM" obloshka bilan.
 > ❓ 2026-12-16 foydalanuvchi: "Doim so'ra, qayerga joylashni eslat menga" — foydalanuvchi yuborgan har bir videoni joylashdan OLDIN so'rang: qaysi sahifa (@oka_uka_ai / @kiber_uz_ai / YouTube) va oddiy yoki Trial (probniy) rejim. Javobsiz joylamang. (Kunlik avtomatik vazifalar o'z jadvali bo'yicha davom etadi.)
 > ✅ 2026-12-15: kunlik Reels endi YANGI sahifa @kiber_uz_ai (17841479793134531) ga joylanadi. @oka_uka_ai ga faqat foydalanuvchi yuborgan multfilmlar.
 > ⛔ 2026-12-15 (oldin): foydalanuvchi "Boshqa qo'yma Instagramga" dedi — kunlik Reels TO'XTATILDI. Instagram'ga faqat foydalanuvchi o'zi yuborgan videolar (Mahalla Bolalari) joylanadi.
