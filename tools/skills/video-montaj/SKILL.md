@@ -6,6 +6,8 @@ description: Oka-uka AI kanali uchun professional video montaj qoidalari va o'tg
 # Video montaj — Oka-uka AI (o'tgan xatolardan saboqlar)
 
 Har bir video yasashdan oldin shu faylni o'qing va oxiridagi **TEKSHIRUV RO'YXATI**ni bajaring.
+
+> 🎬 PROFESSIONAL EDIT (2026-12-15): kadr almashish, o'tishlar, punch/shake, beat-sync, rang, SFX va qonuniy kadr izlash — `shorts-edit` skill (/root/.claude/skills/shorts-edit, nusxa: tools/skills/shorts-edit). Har Short/Reels'da ishlating.
 Asboblar: `/home/user/okaukaai/tools/` (GitHub: husha19888-boop/okaukaai) — skill yo'qolsa ham u yerda bor
 (`tools/skills/video-montaj/SKILL.md` nusxasi).
 
