@@ -1,11 +1,12 @@
 # Instagram @oka_uka_ai — kunlik Reels rejasi (2026-12-14 foydalanuvchi tasdiqlagan)
 
-> ⛔ 2026-12-15: foydalanuvchi "Boshqa qo'yma Instagramga" dedi — kunlik Reels TO'XTATILDI. Instagram'ga faqat foydalanuvchi o'zi yuborgan videolar (Mahalla Bolalari) joylanadi.
+> ✅ 2026-12-15: kunlik Reels endi YANGI sahifa @kiber_uz_ai (17841479793134531) ga joylanadi. @oka_uka_ai ga faqat foydalanuvchi yuborgan multfilmlar.
+> ⛔ 2026-12-15 (oldin): foydalanuvchi "Boshqa qo'yma Instagramga" dedi — kunlik Reels TO'XTATILDI. Instagram'ga faqat foydalanuvchi o'zi yuborgan videolar (Mahalla Bolalari) joylanadi.
 
 Maqsad: obunachi bo'lmagan yangi odamlarga yetish (Trial Reels), ulashish va saqlash.
 
 ## Qoidalar
-- Faqat @oka_uka_ai (17841414964734053). @oka_uka_ai_video ga JOYLANMAYDI.
+- Kunlik Reels FAQAT @kiber_uz_ai (17841479793134531). @oka_uka_ai va @oka_uka_ai_video ga JOYLANMAYDI.
 - Har kuni 1 ta Reels, ~17:27 Toshkent. 9:16, 1080x1920, 7–15 s.
 - Birinchi 1 soniyada katta savol/ilmoq matni. Ovoz: Vibi Davronbek. Katta subtitr.
 - Mavzular navbat bilan:
