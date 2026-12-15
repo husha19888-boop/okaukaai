@@ -19,3 +19,4 @@ Maqsad: obunachi bo'lmagan yangi odamlarga yetish (Trial Reels), ulashish va saq
 
 ## Jurnal (sana | mavzu | fayl | havola | reach)
 | 2026-12-15 | Mahalla Bolalari 2-qism (Trial Reel, obloshka 2-QISM) | videos/08-mahalla-bolalari-02-uz.mp4 | media 18136330642692170 | — |
+| 2026-12-15 | @kiber_uz_ai #001 firibgarlik: SMS kod | videos/ig-001-sms-kod.mp4 | https://www.instagram.com/reel/Dg-CIFBQU92/ | — |
