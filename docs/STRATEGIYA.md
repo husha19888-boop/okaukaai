@@ -16,3 +16,5 @@ Foydalanuvchi: "YouTube va Instagram'ni jiddiy ravishda yuqori natijaga olib chi
 ## Haftalik tahlil jurnali
 
 - 2026-12-15: foydalanuvchi qarori — uzun (8–10 daq) filmlar TO'XTATILDI (ko'rish 17–38, Shorts 1000+). YouTube: har kuni, chorshanba ham, bitta Short (17:13). Instagram @kiber_uz_ai 17:27 o'zgarishsiz.
+
+- 2026-12-16: JARVIS Short YouTube https://youtu.be/5y8jVb-tC_o (86 s). Instagram ikkala sahifa sessiyasi bekor (parol/xavfsizlik) — qayta ulash kutilmoqda.
