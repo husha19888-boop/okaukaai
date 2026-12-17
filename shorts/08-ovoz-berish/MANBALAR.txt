@@ -1,0 +1,11 @@
+FAKTLAR
+- Soxta "ovoz berish" (eng yaxshi buvi/bobo/ota/ona tanlovi) havolasi orqali Telegram akkauntini o'g'irlash; sahifa Telegram'ga o'xshaydi, raqam va kodni so'raydi; o'g'irlangan akkauntdan yaqinlardan pul so'raladi. Ogohlantirish: IIV Kiberxavfsizlik markazi va Toshkent shahar IIBB.
+  Manbalar: zamin.uz/en/technology/225935-new-scam-targeting-telegram-users-the-fake-voting-scheme.html ; caspianpost.com/uzbekistan/scammers-target-uzbek-users-with-best-parent-polls ; anhor.uz/uzl/news/firibgarlik/
+- Soxta Telegram kirish sahifalari (26 domen), "ovoz bering" xabari bilan: silentpush.com/blog/telegram-phishing/
+- Himoya: ikki bosqichli tekshiruv, kodni saytga kiritmaslik, faol seanslarni tekshirish (IIV tavsiyasi; spot.uz 2026-06).
+
+KADRLAR (hammasi NASA, public domain)
+- The city lights of Tashkent, NASA JSC — iss072e445581 (yorqinlashtirilgan, kesilgan)
+- 4K Earth Views Extended Cut — jsc2021m000138
+- Ames Modular Supercomputing Facility B-roll (2019); Astrobee Media Resource Reel (2019)
+Ekrandagi chat/sahifa/raqam/kod — o'zimiz chizgan namuna, haqiqiy emas. Ovoz: Vibi (Davronbek). Musiqa: tools/music_doc.py.
