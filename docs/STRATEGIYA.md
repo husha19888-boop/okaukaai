@@ -20,3 +20,5 @@ Foydalanuvchi: "YouTube va Instagram'ni jiddiy ravishda yuqori natijaga olib chi
 - 2026-12-16: JARVIS Short YouTube https://youtu.be/5y8jVb-tC_o (86 s). Instagram ikkala sahifa sessiyasi bekor (parol/xavfsizlik) — qayta ulash kutilmoqda.
 
 - 2026-12-17: Short "Buvimga ovoz bering" (Telegram akkaunt o'g'irlash, B-mavzu, 64 s) https://youtu.be/D88nbiIOevE. Obunachi 75 (+1). WannaCry Short 1259 ko'rish — eng yaxshi.
+
+- 2026-12-18: Short "Bangladesh banki — 1 xato harf" (A-mavzu, 70 s) https://youtu.be/dlBMLyyEDxs. Obunachi 75. Tehron Short 102 ko'rish; WannaCry Short 1373 — eng yaxshi.

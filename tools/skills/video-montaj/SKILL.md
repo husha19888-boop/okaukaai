@@ -118,6 +118,7 @@ Asboblar: `/home/user/okaukaai/tools/` (GitHub: husha19888-boop/okaukaai) — sk
 - NASA videolarida ichiga yozilgan inglizcha subtitr va logotip bor: kadrni soniyama-soniya ko'rib, yozuvsiz oraliqni tanlang; vertikal kesimda logotip chetda qoladi. Ffmpeg -ss bilan birinchi 2–3 kadrni tashlang.
 - Haqiqiy shaxslar yuzi bor kadrni boshqa voqeaga bog'lab ishlatmang.
 - Hech bir kadr qotmasin: video — sekin zoom; foto — Ken Burns (siljish + zoom); o'tish — surilish + chaqnash.
+- (2026-12-18) S.mp4 (Ames superkompyuter) 30/132/150/170 s da odamlar ko'rinadi, A.mp4 300 s+ — NASA yakuniy slayd (logotip, ijtimoiy tarmoqlar). Xavfsiz: S 74/82/92/104/112/122/192, A 140/206. NASA video oxirida slayd bor — oxirgi 20 s ni ishlatmang.
 - Donador (grain) shovqin qo'shilsa, yakuniy kodlashni crf 24 + maxrate 6M bilan qiling (aks holda 200+ MB).
 
 ## Saboqlar (2026-12-13, Tehron kameralari)
