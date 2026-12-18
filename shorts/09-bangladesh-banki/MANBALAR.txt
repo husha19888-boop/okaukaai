@@ -1,0 +1,6 @@
+FAKTLAR (2016-yil fevral, Bangladesh Bank)
+- Xakerlar bank tizimiga kirib, SWIFT orqali NY Fed'dagi hisobdan 35 ta so'rov (~951 mln $) yuborishgan; 81 mln $ Filippinga (RCBC, kazinolar) o'tgan; Shri-Lankaga 20 mln $ "fandation" xatosi tufayli to'xtatilgan (Deutsche Bank payqagan); printer zararli dastur bilan chalg'itilgan.
+  CSO Online: csoonline.com/article/3060798 ; Dark Reading (malware lies to SWIFT) ; Fortune 2016-04-25 ; The Star / Reuters 2016-03-17 (printer) ; Globe and Mail (951 mln).
+- Tergov: Lazarus guruhi bilan bog'langan (The Financial Express / BBC 2021); bankdagi xavfsizlik kamchiliklari (Bloomberg 2016-06-22).
+KADRLAR (NASA, public domain): iss074e0003055 (Nyu-York, tun, 2025-12-20); jsc2021m000138 (4K Earth Views); Ames Modular Supercomputing B-roll (2019); Astrobee B-roll (2019).
+Ovoz: Vibi (Davronbek). Musiqa: tools/music_doc.py.
