@@ -81,10 +81,16 @@ Asboblar: `/home/user/okaukaai/tools/` (GitHub: husha19888-boop/okaukaai) — sk
   birinchi kadrda ishlatmang (mavzuni savolga aylantiring:
   "dars 2: boshlash" emas, "AI'dan foydalanishni 2 daqiqada qanday boshlaysiz?").
 
+### Kuchli ilmoq qoidasi (2026-12-18, foydalanuvchi: "Hook kuchli bo'lsin qolgan videolarda")
+- 1-soniyada: ekranda katta (≥230 px) 2–4 so'zli zarba matni + diktorning BIRINCHI gapi shu da'vo bilan boshlanadi. Salom, kanal nomi, "bugun ... haqida" kabi kirish YO'Q.
+- Formulalar (eng yaxshi natijalar): kutilmagan raqam/qarama-qarshilik ("1 HARF = ~1 MLRD $", "10 dollarga to'xtatdi"), to'g'ridan-to'g'ri ogohlantirish ("BU HAVOLANI BOSMANG!"), sir-savol ("Nega 23 yoshli talaba internetni o'chirdi?"), "siz"ga murojaat ("Akangizning ovozi pul so'rasa-chi?").
+- Javobni ilmoqda bermang — ochiq halqa; javob videoning ~2/3 qismida. 1,5–3 s da ikkinchi zarba (raqam, kadr, ovoz effekti).
+- Yozishdan oldin 3 ta ilmoq varianti yozing (≤12 so'z), eng aniq va kutilmaganini tanlang. Sarlavha va muqova (thumb_offset) shu va'dani takrorlasin.
+
 ## TEKSHIRUV RO'YXATI (joylashdan oldin)
 1. [ ] Stills kontakt varag'ini ko'rdim — matn chiqib ketmagan, belgilar to'g'ri.
 2. [ ] Diktor ≈ -16 LUFS; musiqa film uchun ~12 LU, Shorts uchun ~8 LU past (O'LCHADIM).
-3. [ ] Shorts/Reels: musiqa va ritm 1-soniyadan; birinchi kadrda katta ilmoq matni.
+3. [ ] Shorts/Reels: musiqa va ritm 1-soniyadan; birinchi kadrda katta ilmoq matni; 1-gap = ilmoq (kirishsiz), 3 variantdan tanlangan.
 4. [ ] Subtitrda talaffuz-yozuv emas, to'g'ri imlo.
 5. [ ] Hajm < 95 MB; davomiylik to'g'ri; oxirida 2 s fade.
 6. [ ] YouTube limiti (bugun ishlatilganmi?) tekshirildi.
