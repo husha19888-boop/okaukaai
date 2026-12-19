@@ -1,0 +1,8 @@
+Carbanak (2013–2018) — manbalar
+- Kaspersky Lab, "Carbanak APT: The Great Bank Robbery", 2015-02 (100+ moliya tashkiloti, ~1 mlrd $ zarar, bankomatlardan naqd pul chiqarish, xodimlar ekranini kuzatish).
+- Europol va Ispaniya hukumati, 2018-03-26: guruh rahbari deb gumon qilingan shaxs Alikante (Ispaniya)da qo'lga olindi.
+- Bloomberg, 2018-03-26: https://www.bloomberg.com/news/articles/2018-03-26/malware-mastermind-who-rigged-atms-to-spew-cash-caught-in-spain
+- Dark Reading, 2018-03: https://www.darkreading.com/attacks-breaches/leader-of-cybercrime-apt-behind-$12-billion-in-bank-heists-arrested-/d/d-id/1331371
+- INCIBE-CERT: https://incibe.es/en/incibe-cert/publications/cybersecurity-highlights/mastermind-band-cybercriminals-arrested-spain
+Kadrlar: NASA (public domain). Grafikalar — o'zimiz chizgan namuna.
+Ilmoq variantlari: 1) "Bankomat o'zi pul otdi" (tanlandi) 2) "1 xat = 1 mlrd $" 3) "Xakerlar bankni oylab kuzatdi".
