@@ -25,3 +25,4 @@ Foydalanuvchi: "YouTube va Instagram'ni jiddiy ravishda yuqori natijaga olib chi
 - 2026-12-19: Short #10 Carbanak (bankomat o'zi pul otdi) — https://youtu.be/hIa32zu7glY · ilmoq: "BANKOMAT O'ZI PUL OTDI" + ilmoqdan keyin obuna tugmasi (birinchi marta) · obunachi 76 (+1).
 - 2026-12-20: Short #11 Bybit (1 imzo = 1,5 mlrd $) — https://youtu.be/T8ND_VN49uM · ilmoq: "1 IMZO = 1,5 MLRD $" + obuna tugmasi · obunachi 76 (0). Stok to'plami #1 yuborildi (10 video + 2 musiqa).
 - 2026-12-20: Short #12 Ahmadboy (foydalanuvchi so'rovi) — ilmoq: "XAKER EMAS" + "1 VA'DA: 100%".
+  - ZAXIRA (2026-12-20, foydalanuvchi: "o'zim aytmagunimcha chiqarma"): videos/17-ahmadboy-short.mp4 — YouTube/Instagram'ga JOYLAMANG, faqat foydalanuvchi aytganda.
