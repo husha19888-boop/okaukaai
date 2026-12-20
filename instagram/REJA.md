@@ -34,3 +34,4 @@ Maqsad: obunachi bo'lmagan yangi odamlarga yetish (Trial Reels), ulashish va saq
 | 2026-12-20 | @kiber_uz_ai | #006 Bybit Short | https://www.instagram.com/reel/DhK5LCtxYch/ · media 18116369324227360 · followers 1 · #005 Carbanak: reach 119 / views 145 |
 | 2026-12-20 | oka_uka_ai Mahalla Bolalari 6-qism «Bozorning egasi» — 1-mavsum finali (PROBNIY/Trial, MANUAL) | videos/18-mahalla-bolalari-06-uz.mp4 + 06-obloshka.jpg | media 18090196553328091 https://www.instagram.com/reel/DhLTxvvNaVp/ (timeout, qayta urinilmadi, 1 nusxa) | — |
 | 2026-12-21 (reja) | oka_uka_ai «Boshqa tanada, boshqa jon» 1-qism — yangi serial (PROBNIY/Trial, MANUAL), foydalanuvchi so'rovi bilan ertaga joylanadi | videos/19-boshqa-tanada-01-uz.mp4 + instagram/boshqa-tanada/01-obloshka.jpg | — | — |
+| 2026-12-22 19:00 (reja) | oka_uka_ai «Boshqa tanada, boshqa jon» 2-qism «Begona tana» (PROBNIY/Trial, MANUAL) | videos/20-boshqa-tanada-02-uz.mp4 + instagram/boshqa-tanada/02-obloshka.jpg | — | — |
