@@ -1,0 +1,8 @@
+Ronin / Axie Infinity (2022) — Short manbalari
+Ilmoq variantlari: 1) "1 ish taklifi = 620 mln $" (tanlandi) 2) "620 mln $ ketdi — 6 kun hech kim sezmadi" 3) "Bitta PDF fayl o'yinni yiqitdi"
+- The Block (2022-07-06): "How a fake job offer took down the world's most popular crypto game" — katta muhandisga soxta ish taklifi, PDF orqali josus dastur.
+- The Hacker News (2022-07): Hackers used fake job offer to hack Axie Infinity's Ronin.
+- Malwarebytes (2022-07): Fake job offer leads to $600 million theft — 9 validatordan 4 tasi + Axie DAO eski allowlist ruxsati (5-chi).
+- FBI bayonoti (2022-04-14), Blockworks / NBC News / Al Jazeera / TechRadar: Lazarus (APT38), Shimoliy Koreya; o'g'irlik 23-mart, 29-mart e'lon qilingan; foydalanuvchi 5 000 ETH yecha olmagach aniqlangan.
+- Summa: 173 600 ETH + 25,5 mln USDC (~620 mln $), ikki tranzaksiya.
+Kadrlar: NASA (public domain) — 4K Earth Views (jsc2021m000138), Ames Modular Supercomputing B-roll, Astrobee B-roll.

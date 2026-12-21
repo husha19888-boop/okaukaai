@@ -33,3 +33,4 @@ Foydalanuvchi: "YouTube va Instagram'ni jiddiy ravishda yuqori natijaga olib chi
 - @oka_uka_ai: 8 543 obunachi; Mahalla Bolalari qismlari 1 220–1 470 qamrov (4-qism: 48 layk, 4 ulashish, 4 saqlash) — eng kuchli kontent.
 - Qaror: A (kiber-tarix/pul o'g'irligi) haftada 5–6, B ≤1, C to'xtatildi; davomiylik 45–65 s; Windsor sinov tarifi — kuniga 1 YouTube upload (cheklov ko'rsatmaga yozildi). Ahmadboy Shorti zaxirada.
 - Vibi: 87 349 kredit. Windsor: Trial (pullik emas).
+- 2026-12-21: Short #13 Ronin/Axie Infinity (2022) — ilmoq "1 ISH TAKLIFI = 620 MLN $" + "6 kun hech kim sezmadi", 63 s, videos/21-ronin-short.mp4. YouTube: (joylanmoqda)
