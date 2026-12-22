@@ -74,7 +74,7 @@ async def enh_start(cb: CallbackQuery, state: FSMContext, bot: Bot):
     if await db.is_blocked(cb.from_user.id):
         return await cb.answer("Kechirasiz, siz bu xizmatdan foydalana olmaysiz.", show_alert=True)
     if not await subs.is_subscribed(bot, cb.from_user.id):
-        text, kb = await subs.sub_prompt("enh")
+        text, kb = await subs.sub_prompt("enh", bot, cb.from_user.id)
         try:
             await cb.message.edit_text(text, reply_markup=kb)
         except Exception:
@@ -100,7 +100,7 @@ async def enh_do(msg: Message, state: FSMContext, bot: Bot):
     if await db.is_blocked(uid):
         return await msg.answer("Kechirasiz, siz bu xizmatdan foydalana olmaysiz.")
     if not await subs.is_subscribed(bot, uid):
-        text, kb = await subs.sub_prompt("enh")
+        text, kb = await subs.sub_prompt("enh", bot, uid)
         return await msg.answer(text, reply_markup=kb)
 
     if msg.photo:
