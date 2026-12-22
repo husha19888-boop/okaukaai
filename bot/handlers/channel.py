@@ -10,7 +10,16 @@ from config import ADMIN_IDS
 router = Router()
 
 
+async def is_namoz_channel(chat) -> bool:
+    """Namoz Vaqtlari ilovasi kanali asosiy (majburiy obuna) kanal o'rnini egallamasin."""
+    name = (await db.get_setting("namoz_channel")).lstrip("@").lower()
+    return bool(name) and (chat.username or "").lower() == name
+
+
 async def save_channel(bot: Bot, chat):
+    if await is_namoz_channel(chat):
+        logging.info("CHANNEL skip (namoz app channel) id=%s", chat.id)
+        return
     old = await db.get_setting("channel_id")
     await db.set_setting("channel_id", str(chat.id))
     await db.set_setting("channel_title", chat.title or "")

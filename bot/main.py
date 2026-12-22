@@ -16,7 +16,7 @@ from aiogram.types import ErrorEvent
 import db
 from config import BOT_TOKEN, ADMIN_IDS, DB_PATH
 from middlewares import ThrottleMiddleware
-from handlers import admin, channel, growth, order, start, enhance, waitlist, pairing, obuna, tasks as task_handlers
+from handlers import admin, channel, namoz, growth, order, start, enhance, waitlist, pairing, obuna, tasks as task_handlers
 
 
 def make_session():
@@ -101,6 +101,7 @@ async def main():
         return True  # xato hal qilindi deb belgilaymiz — polling davom etadi
 
     dp.include_router(channel.router)
+    dp.include_router(namoz.router)   # Namoz Vaqtlari ilovasi (APK tarqatish)
     dp.include_router(admin.router)   # admin first so its filters win
     dp.include_router(growth.router)
     dp.include_router(order.router)
