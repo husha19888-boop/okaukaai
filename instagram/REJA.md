@@ -42,3 +42,4 @@ Maqsad: obunachi bo'lmagan yangi odamlarga yetish (Trial Reels), ulashish va saq
 | 2026-12-22 03:47 | oka_uka_ai «Boshqa tanada, boshqa jon» TREYLER (PROBNIY/Trial, MANUAL) | videos/25-boshqa-tanada-treyler.mp4 | media 18117332023885183 + izoh | — |
 | 2026-12-23 | kiber_uz_ai #009 Poly Network (YouTube Short bilan bir xil) | videos/26-poly-network-short.mp4 | media 18201322288392150 https://www.instagram.com/reel/DhSoLIFh2Mr/ + izoh (timeout, qayta urinilmadi) | followers 1; Coincheck reach 144, 165 ko'rish, 3 layk |
 | 2026-12-24 06:00 (reja) | oka_uka_ai «Boshqa tanada, boshqa jon» 4-qism «Shisha» (PROBNIY/Trial, MANUAL) | videos/27-boshqa-tanada-04-uz.mp4 + instagram/boshqa-tanada/04-obloshka.jpg | — | — |
+| 2026-12-25 06:00 (reja) | oka_uka_ai «Boshqa tanada, boshqa jon» 5-qism «Ring» (PROBNIY/Trial, MANUAL) | videos/28-boshqa-tanada-05-uz.mp4 + instagram/boshqa-tanada/05-obloshka.jpg | — | — |
