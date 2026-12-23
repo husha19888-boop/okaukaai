@@ -25,7 +25,7 @@ Foydalanuvchi: "YouTube va Instagram'ni jiddiy ravishda yuqori natijaga olib chi
 - 2026-12-19: Short #10 Carbanak (bankomat o'zi pul otdi) — https://youtu.be/hIa32zu7glY · ilmoq: "BANKOMAT O'ZI PUL OTDI" + ilmoqdan keyin obuna tugmasi (birinchi marta) · obunachi 76 (+1).
 - 2026-12-20: Short #11 Bybit (1 imzo = 1,5 mlrd $) — https://youtu.be/T8ND_VN49uM · ilmoq: "1 IMZO = 1,5 MLRD $" + obuna tugmasi · obunachi 76 (0). Stok to'plami #1 yuborildi (10 video + 2 musiqa).
 - 2026-12-20: Short #12 Ahmadboy (foydalanuvchi so'rovi) — ilmoq: "XAKER EMAS" + "1 VA'DA: 100%".
-  - ZAXIRA (2026-12-20, foydalanuvchi: "o'zim aytmagunimcha chiqarma"): videos/17-ahmadboy-short.mp4 — YouTube/Instagram'ga JOYLAMANG, faqat foydalanuvchi aytganda.
+  - ZAXIRA (2026-12-20, foydalanuvchi: "o'zim aytmagunimcha chiqarma"). 2026-12-23 foydalanuvchi: "Ahmadboy videosini ertaga chiqar" — 2026-12-24 kuni YouTube + @kiber_uz_ai ga joylanadi (alohida bir martalik vazifa, 17:03 Toshkent).
 
 ### Haftalik tahlil — 2026-12-20
 - YouTube: 76 obunachi (o'tgan hafta ~74). 30 kun: "Abror muhtor ali" 40 960 ko'rish / +33 obuna (eski kontent); bizning Shortlar: WannaCry 1397 (+2), Morris 1027, Tehron 129 (+1), JARVIS 39, "Buvimga ovoz bering" 9. Morris uzun filmi +5 obuna (43 ko'rish). Bangladesh/Carbanak/Bybit ma'lumoti hali kelmadi.
