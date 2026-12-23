@@ -35,3 +35,4 @@ Foydalanuvchi: "YouTube va Instagram'ni jiddiy ravishda yuqori natijaga olib chi
 - Vibi: 87 349 kredit. Windsor: Trial (pullik emas).
 - 2026-12-21: Short #13 Ronin/Axie Infinity (2022) — ilmoq "1 ISH TAKLIFI = 620 MLN $" + "6 kun hech kim sezmadi", 63 s, videos/21-ronin-short.mp4. YouTube: https://youtu.be/z_RdYTZBjSg
 - 2026-12-22: Short #14 Coincheck (2018) — ilmoq "1 KALIT = 530 MLN $" + "8 soat hech kim sezmadi", 59 s, videos/23-coincheck-short.mp4. YouTube: https://youtu.be/ArCB4vIetSk
+- 2026-12-23: Short #15 Poly Network (2021) — ilmoq "610 MLN $ O'G'IRLANDI — keyin esa...?", 60 s, videos/26-poly-network-short.mp4. YouTube: (joylanmoqda)
