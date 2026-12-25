@@ -36,6 +36,7 @@ Foydalanuvchi: "YouTube va Instagram'ni jiddiy ravishda yuqori natijaga olib chi
 - 2026-12-21: Short #13 Ronin/Axie Infinity (2022) — ilmoq "1 ISH TAKLIFI = 620 MLN $" + "6 kun hech kim sezmadi", 63 s, videos/21-ronin-short.mp4. YouTube: https://youtu.be/z_RdYTZBjSg
 - 2026-12-22: Short #14 Coincheck (2018) — ilmoq "1 KALIT = 530 MLN $" + "8 soat hech kim sezmadi", 59 s, videos/23-coincheck-short.mp4. YouTube: https://youtu.be/ArCB4vIetSk
 - 2026-12-23: Short #15 Poly Network (2021) — ilmoq "610 MLN $ O'G'IRLANDI — keyin esa...?", 60 s, videos/26-poly-network-short.mp4. YouTube: https://youtu.be/8MxCKz0qsWQ
+- 2026-12-25: Short #16 Mt. Gox (2014) — ilmoq "850 000 BITKOIN G'OYIB! Yillab hech kim sezmadi?", 66 s, videos/30-mt-gox-short.mp4. YouTube: https://youtu.be/PsdZa_AqVu4
 
 ## 2026-12-23 — YO'NALISH QARORI (foydalanuvchi: "Kiber")
 - Kanal faqat KIBER yo'nalishida: A) pul/bank/kripto o'g'irligi va mashhur xakerlik voqealari (asosiy), B) firibgarlikdan himoya (haftada ≤1). Boshqa mavzu (musiqa, rep, prikol, ko'ngilochar) YouTube'ga joylanmaydi.
