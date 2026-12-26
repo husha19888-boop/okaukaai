@@ -1,0 +1,8 @@
+Ikki 14 yoshli bola bankomatni buzdi (Vinnipeg, Kanada, 2014-iyun) — Short manbalari
+FORMAT: 3D multfilm (zach-d-films uslubi, three.js), ilmoq "2 BOLA BANKOMATNI BUZDI → LEKIN... 0 $?"
+Ilmoq variantlari: 1) "2 bola tushlik tanaffusida bankomatni buzdi — lekin bir dollar ham olmadi" (tanlandi) 2) "Bankomat paroli internetda yotgan edi" 3) "14 yoshli bolalar bankni qanday ogohlantirdi?"
+- The Register (2014-06-12): kids hack Canuck bank ATM during lunch break.
+- Gizmodo / The Hacker News / Finextra / SC Magazine (2014-06): Matthew Hewlett va Caleb Turon, BMO bankomati (Safeway ichida), onlayn topilgan operator qo'llanmasi, zavod (standart) 6 belgili parol — birinchi urinishda.
+- Bank xodimlari avval ishonmagan; bolalar qaytib, ichidagi naqd pul, tranzaksiyalar va komissiya daromadi haqida hisobot chop etib kelishgan.
+- Filial boshqaruvchisi maktabga tushlikdan kech qolishgani uchun uzr xati yozib bergan; hech qanday ayblov qo'yilmagan; bank zaiflikni tuzatgan, mijoz ma'lumotlari xavf ostida bo'lmagan.
+Grafika: o'zimizning 3D render (three.js), personajlar umumlashtirilgan (haqiqiy shaxslar yuzi emas). Musiqa: tools/music_doc.py.

@@ -134,3 +134,10 @@ Asboblar: `/home/user/okaukaai/tools/` (GitHub: husha19888-boop/okaukaai) — sk
 - Short renderda kadrlarni xotiraga to'liq yuklamang (16 GB ham yetmaydi) — oqim bilan o'qing (shorts/06-tehron/render.py vclip klassi).
 - GitHub fayl chegarasi 100 MB: 7 daqiqalik film uchun crf 26 + maxrate 1500k (~89 MB).
 - Wikimedia upload serveri 429 beradi: kam so'rov, uzun pauza; video uchun ffmpeg -ss bilan faqat kerakli bo'laklarni yuklang.
+
+## YANGI FORMAT (2026-12-26, foydalanuvchi: "hook yo'q, qiziq fakt yo'q, natija yo'q") — 3D MULTFILM SHORT
+- NASA kosmos kadrlari + grafika formati TO'XTATILDI (mavzuga mos kelmaydi, ko'rish 3–19 ta). Endi har bir Short — Zack D. Films uslubidagi 3D multfilm: odamlar, buyumlar, voqea sahnalari kod bilan (three.js).
+- Dvigatel: /root/.claude/skills/zach-d-films (kit: /root/.claude/kit). Namuna loyiha: shorts/17-bankomat-bolalar/engine (src/shots.js — sahnalar, human.js — kid/banker opsiyalari: shirt, pants, shoes, hair, noBeard; ATM, qog'oz, qulf, stol propslari).
+- Ish tartibi: ssenariy (9 gap, ~45–50 s) → tools/tts.sh har gap → atempo 1.08 → timing.json (starts, caps) → shots.js (har 3–6 s yangi kadr, yuzlar subtitr zonasidan tepada) → `GL=swiftshader node render.mjs stills ...` ko'z bilan tekshirish → `node render.mjs video silent.mp4 30` (~0.8 s/kadr, ~20 daqiqa) → post.py (ilmoq matni tepada, obuna tugmasi, yakuniy chaqiruv, musiqa+sfx) → videos/NN.
+- Mavzu tanlash: tor "kiber" emas — ODAMLARNI HAYRATLANTIRADIGAN haqiqiy voqea (bolalar, oddiy odam, kutilmagan burilish), pul/xakerlik/firibgarlik atrofida. Ilmoq = ziddiyat + ochiq savol ("bankomatni buzdi — lekin 1 dollar ham olmadi. Nega?").
+- Kamera: kadrga boshlar sig'sin (fov 34–38, masofa 2.8–3.6 m keng planda); bank/stol sahnalarida yon tomondan (x≈-3).
