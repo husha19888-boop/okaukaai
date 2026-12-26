@@ -47,3 +47,4 @@ Maqsad: obunachi bo'lmagan yangi odamlarga yetish (Trial Reels), ulashish va saq
 | 2026-12-24 | kiber_uz_ai #010 Ahmadboy (YouTube Short bilan bir xil) | videos/17-ahmadboy-short.mp4 | media 18005181282044096 https://www.instagram.com/reel/DhVM8BdNk-q/ + izoh | followers 1; Poly Network reach 116/134 ko'rish; Namoz reklamasi reach 103, 6 layk |
 | 2026-12-26 06:00 (reja) | oka_uka_ai «Boshqa tanada, boshqa jon» 6-qism «Narx» | videos/29-boshqa-tanada-06-uz.mp4 + instagram/boshqa-tanada/06-obloshka.jpg | — | — |
 | 2026-12-25 | kiber_uz_ai #011 Mt. Gox (YouTube Short bilan bir xil) | videos/30-mt-gox-short.mp4 | media 17937503277167000 https://www.instagram.com/reel/DhXx1QYhxw_/ + izoh | followers 1; Ahmadboy reach 118/134 ko'rish, 1 layk |
+| 2026-12-27 06:00 (reja) | oka_uka_ai «Boshqa tanada, boshqa jon» 7-qism «Va'da» | videos/31-boshqa-tanada-07-uz.mp4 + instagram/boshqa-tanada/07-obloshka.jpg | — | — |
