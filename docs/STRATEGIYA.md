@@ -14,6 +14,7 @@ Foydalanuvchi: "YouTube va Instagram'ni jiddiy ravishda yuqori natijaga olib chi
 - Instagram: 8 593 obunachi, lekin reach ~2% → Trial Reels (yangi odamlarga), qisqa tavsif.
 
 ## Haftalik tahlil jurnali
+- 2026-12-27: YouTube 76 obunachi (7 kunda +0); 30 kunda eng yaxshi — Abror muhtor ali 40 990 (mahalliy), Bangladesh 1 459, WannaCry 1 406, Morris 1 032, Ahmadboy 219; eng yomoni kripto-o'g'irlik "1 X = N mln $" (Bybit 16, Ronin 8, Coincheck 4). Filmlar 46/38/14 ko'rish (3 hafta <50). @kiber_uz_ai 1 obunachi, Reel reach 114–153. @oka_uka_ai 8 469 (−17), serial qismlari reach 1 350–1 790; 25-dek 09:30 Reel 266 ulashish. QAROR: kripto-o'g'irlik sarlavhalari to'xtatildi; haftada ≥3 mahalliy/kundalik hayot mavzusi; 3D format davom; ilmoq qutisi yuzni yopmasin. Filmni Short'ga almashtirish taklif qilindi.
 
 - 2026-12-15: foydalanuvchi qarori — uzun (8–10 daq) filmlar TO'XTATILDI (ko'rish 17–38, Shorts 1000+). YouTube: har kuni, chorshanba ham, bitta Short (17:13). Instagram @kiber_uz_ai 17:27 o'zgarishsiz.
 
