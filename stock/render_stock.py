@@ -191,6 +191,183 @@ def glitch_blocks():
 
 ALL = {f.__name__: f for f in [binary_rain, network_globe, hud_rings, particles_flow, neon_waves, data_stream, hex_grid, lock_shield, winter_bokeh, glitch_blocks]}
 
+
+# ---------- 2-hafta (2026-12-27) ----------
+def _per(i, k=1): return TAU * k * i / N
+
+
+# 11) terminal matn terish (yashil)
+def terminal_typing():
+    base = bg((2, 6, 4), (4, 14, 8)); f = ImageFont.truetype(MONO, 28); rr = np.random.default_rng(11)
+    words = ['scan', 'init', 'auth', 'sync', 'port', 'node', 'hash', 'load', 'ping', 'key', 'ok', 'run', 'net', 'sys']
+    lines = [' '.join(rr.choice(words, rr.integers(3, 8))) + '  0x' + ''.join(rr.choice(list('0123456789ABCDEF'), 8)) for _ in range(80)]
+    def fr(i):
+        im = base.copy(); d = ImageDraw.Draw(im); p = i / N; total = 40 * 34
+        cur = int(p * total) + 26 * 34; ln = cur // 34
+        for k in range(26):
+            idx = ln - 25 + k
+            if idx < 0: continue
+            t = '> ' + lines[idx % 80]
+            if idx == ln: t = t[:2 + (cur % 34) * len(t) // 34] + ('_' if (i // 8) % 2 else '')
+            d.text((90, 60 + k * 37), t, font=f, fill=(60, 255, 120) if idx == ln else (30, 170, 80))
+        for y in range(0, H, 3): d.line([(0, y), (W, y)], fill=(0, 0, 0))
+        return glow(im, 5)
+    return fr
+
+
+# 12) sxema platasi yo'llari bo'ylab yorug'lik
+def circuit_board():
+    base = bg((2, 12, 10), (4, 24, 20)); rr = np.random.default_rng(12); paths = []
+    for _ in range(70):
+        x, y = rr.integers(0, W // 40) * 40, rr.integers(0, H // 40) * 40; pts = [(x, y)]
+        for _ in range(rr.integers(3, 8)):
+            if rr.random() < .5: x += int(rr.choice([-1, 1]) * rr.integers(2, 10) * 40)
+            else: y += int(rr.choice([-1, 1]) * rr.integers(2, 8) * 40)
+            pts.append((x, y))
+        paths.append((pts, rr.random(), rr.integers(1, 3)))
+    st = base.copy(); d0 = ImageDraw.Draw(st)
+    for pts, _, _ in paths:
+        d0.line(pts, fill=(20, 80, 60), width=3)
+        for q in (pts[0], pts[-1]): d0.ellipse([q[0] - 7, q[1] - 7, q[0] + 7, q[1] + 7], outline=(40, 140, 110), width=3)
+    def fr(i):
+        im = st.copy(); d = ImageDraw.Draw(im)
+        for pts, ph, sp in paths:
+            seg = [math.dist(pts[j], pts[j + 1]) for j in range(len(pts) - 1)]; L = sum(seg) or 1
+            pos = ((i / N) * sp + ph) % 1 * L
+            for j, sl in enumerate(seg):
+                if pos <= sl:
+                    a, b = pts[j], pts[j + 1]; t = pos / sl if sl else 0
+                    x, y = a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t
+                    d.ellipse([x - 6, y - 6, x + 6, y + 6], fill=(120, 255, 210)); break
+                pos -= sl
+        return glow(im, 9)
+    return fr
+
+
+# 13) DNK spirali
+def dna_helix():
+    base = bg((6, 4, 20), (14, 8, 40))
+    def fr(i):
+        im = base.copy(); d = ImageDraw.Draw(im); a = _per(i)
+        for k in range(48):
+            x = 120 + k * 36; ph = k * 0.32 + a
+            y1 = H / 2 + 230 * math.sin(ph); y2 = H / 2 - 230 * math.sin(ph); z = math.cos(ph)
+            d.line([(x, y1), (x, y2)], fill=(80, 60, 160), width=2)
+            for y, c, zz in ((y1, (255, 80, 200), z), (y2, (80, 200, 255), -z)):
+                s = 9 + 5 * zz; d.ellipse([x - s, y - s, x + s, y + s], fill=c)
+        return glow(im, 10)
+    return fr
+
+
+# 14) radar skaneri
+def radar_scan():
+    base = bg((2, 10, 6), (2, 18, 10)); rr = np.random.default_rng(14); bl = [(rr.random() * TAU, 80 + rr.random() * 380) for _ in range(14)]
+    def fr(i):
+        im = base.copy(); d = ImageDraw.Draw(im); cx, cy = W / 2, H / 2; sa = _per(i, 2)
+        for r in range(100, 501, 100): d.ellipse([cx - r, cy - r, cx + r, cy + r], outline=(20, 120, 50), width=2)
+        d.line([(cx - 500, cy), (cx + 500, cy)], fill=(20, 120, 50)); d.line([(cx, cy - 500), (cx, cy + 500)], fill=(20, 120, 50))
+        for k in range(40):
+            ang = sa - k * 0.02; c = (30, max(40, 255 - k * 6), 80)
+            d.line([(cx, cy), (cx + 500 * math.cos(ang), cy + 500 * math.sin(ang))], fill=c, width=4)
+        for ang, r in bl:
+            age = (sa - ang) % TAU; a = max(0, 1 - age / 3)
+            if a > 0:
+                x, y = cx + r * math.cos(ang), cy + r * math.sin(ang); s = 8
+                d.ellipse([x - s, y - s, x + s, y + s], fill=(int(120 * a), int(255 * a), int(140 * a)))
+        return glow(im, 8)
+    return fr
+
+
+# 15) valyuta belgilari oqimi
+def currency_flow():
+    base = bg((6, 10, 6), (14, 26, 16)); f = ImageFont.truetype('/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf', 60); rr = np.random.default_rng(15)
+    syms = list('$€£¥%$'); P = [(rr.random() * W, rr.random(), rr.integers(1, 3), syms[rr.integers(0, 6)], 0.5 + rr.random()) for _ in range(90)]
+    def fr(i):
+        im = base.copy(); d = ImageDraw.Draw(im)
+        for x, ph, sp, ch, sz in P:
+            y = H + 80 - ((i / N * sp + ph) % 1) * (H + 160); g = int(120 + 100 * sz)
+            d.text((x + 30 * math.sin(_per(i) + ph * 9), y), ch, font=f, fill=(60, g, 90))
+        return glow(im, 7)
+    return fr
+
+
+# 16) o'sayotgan grafik (moliya)
+def growth_chart():
+    base = bg((6, 8, 20), (10, 16, 36)); rr = np.random.default_rng(16)
+    vals = np.cumsum(rr.normal(0.6, 2.2, 200)); vals = (vals - vals.min()) / (vals.max() - vals.min())
+    def fr(i):
+        im = base.copy(); d = ImageDraw.Draw(im)
+        for x in range(0, W, 120): d.line([(x, 0), (x, H)], fill=(20, 30, 60))
+        for y in range(0, H, 120): d.line([(0, y), (W, y)], fill=(20, 30, 60))
+        p = 0.5 + 0.5 * (1 - math.cos(_per(i))) / 2 * 1.0; n = max(2, int(200 * min(1, (i / N) * 1.15)))
+        pts = [(100 + k * (W - 200) / 199, H - 140 - vals[k] * (H - 300)) for k in range(n)]
+        d.polygon(pts + [(pts[-1][0], H - 140), (100, H - 140)], fill=(10, 50, 60))
+        d.line(pts, fill=(40, 255, 160), width=5); x, y = pts[-1]; d.ellipse([x - 10, y - 10, x + 10, y + 10], fill=(200, 255, 230))
+        return glow(im, 8)
+    return fr
+
+
+# 17) yulduzli osmon (sekin aylanish)
+def star_field():
+    rr = np.random.default_rng(17); n = 2500; ang = rr.random(n) * TAU; rad = np.sqrt(rr.random(n)) * 1300; br = rr.random(n); tw = rr.random(n) * TAU
+    base = bg((2, 3, 12), (10, 12, 34))
+    def fr(i):
+        im = base.copy(); d = ImageDraw.Draw(im); a = _per(i) / 12
+        x = W / 2 + rad * np.cos(ang + a); y = H * 0.9 + rad * np.sin(ang + a)
+        for k in range(n):
+            if 0 <= x[k] < W and 0 <= y[k] < H:
+                b = int(120 + 135 * br[k] * (0.6 + 0.4 * math.sin(_per(i, 3) + tw[k]))); s = 1 + (br[k] > .9)
+                d.ellipse([x[k] - s, y[k] - s, x[k] + s, y[k] + s], fill=(b, b, min(255, b + 20)))
+        return glow(im, 3)
+    return fr
+
+
+# 18) aurora (qutb yog'dusi)
+def aurora():
+    yy = np.linspace(0, 1, H)[:, None]; xx = np.linspace(0, 1, W)[None, :]
+    def fr(i):
+        a = _per(i); img = np.zeros((H, W, 3))
+        for k, c in enumerate([(40, 255, 140), (60, 160, 255), (180, 80, 255)]):
+            cy = 0.35 + 0.08 * k + 0.06 * np.sin(xx * 6 + a + k) + 0.03 * np.sin(xx * 15 - a * 2 + k)
+            band = np.exp(-((yy - cy) / (0.05 + 0.02 * np.sin(xx * 4 + a))) ** 2) * (0.6 + 0.4 * np.sin(xx * 9 + a * (k + 1)))
+            img += band[..., None] * np.array(c) * 0.8
+        img += (np.array((4, 6, 20)) * (1 - yy) + np.array((10, 14, 30)) * yy)[..., None, :] if False else np.dstack([4 + 6 * yy + 0 * xx, 6 + 8 * yy + 0 * xx, 20 + 10 * yy + 0 * xx])
+        return Image.fromarray(np.clip(img, 0, 255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(3))
+    return fr
+
+
+# 19) server xonasi chiroqlari (abstrakt)
+def server_lights():
+    base = bg((4, 6, 12), (8, 10, 20)); rr = np.random.default_rng(19); ph = rr.random((8, 30, 6)) * TAU; sp = rr.integers(1, 6, (8, 30, 6))
+    def fr(i):
+        im = base.copy(); d = ImageDraw.Draw(im)
+        for r in range(8):
+            x0 = 80 + r * 225; d.rectangle([x0, 60, x0 + 190, H - 60], fill=(14, 18, 30), outline=(30, 40, 60), width=2)
+            for u in range(30):
+                y = 80 + u * 31; d.rectangle([x0 + 10, y, x0 + 180, y + 24], fill=(20, 26, 40))
+                for l in range(6):
+                    on = math.sin(_per(i, int(sp[r, u, l])) + ph[r, u, l]) > 0.2
+                    c = [(40, 255, 120), (40, 160, 255), (255, 170, 40)][l % 3] if on else (30, 40, 50)
+                    d.ellipse([x0 + 100 + l * 12, y + 8, x0 + 108 + l * 12, y + 16], fill=c)
+        return glow(im, 6)
+    return fr
+
+
+# 20) qorli yangi yil foni (mavsumiy) — tushayotgan qor parchalari
+def snowfall():
+    base = bg((10, 20, 50), (30, 50, 90)); rr = np.random.default_rng(20)
+    P = [(rr.random() * W, rr.random(), rr.integers(1, 4), 2 + rr.random() * 6, rr.random() * TAU) for _ in range(500)]
+    def fr(i):
+        im = base.copy(); d = ImageDraw.Draw(im)
+        for x, ph, sp, s, w in P:
+            y = ((i / N) * sp + ph) % 1 * (H + 40) - 20; xx = x + 25 * math.sin(_per(i, sp) + w)
+            d.ellipse([xx - s, y - s, xx + s, y + s], fill=(230, 240, 255))
+        return glow(im, 4)
+    return fr
+
+
+ALL.update({f.__name__: f for f in [terminal_typing, circuit_board, dna_helix, radar_scan, currency_flow, growth_chart, star_field, aurora, server_lights, snowfall]})
+
 if __name__ == '__main__':
     out = sys.argv[1]; os.makedirs(out, exist_ok=True)
     names = sys.argv[2].split(',') if len(sys.argv) > 2 else list(ALL)
