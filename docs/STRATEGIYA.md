@@ -38,6 +38,7 @@ Foydalanuvchi: "YouTube va Instagram'ni jiddiy ravishda yuqori natijaga olib chi
 - 2026-12-23: Short #15 Poly Network (2021) — ilmoq "610 MLN $ O'G'IRLANDI — keyin esa...?", 60 s, videos/26-poly-network-short.mp4. YouTube: https://youtu.be/8MxCKz0qsWQ
 - 2026-12-25: Short #16 Mt. Gox (2014) — ilmoq "850 000 BITKOIN G'OYIB! Yillab hech kim sezmadi?", 66 s, videos/30-mt-gox-short.mp4. YouTube: https://youtu.be/PsdZa_AqVu4
 - 2026-12-26: Short #17 (YANGI 3D FORMAT) Ikki bola bankomatni buzdi (Vinnipeg, 2014) — ilmoq "2 BOLA BANKOMATNI BUZDI → LEKIN... 0 $?", 48 s, videos/32-bankomat-bolalar-short.mp4. YouTube: https://youtu.be/J7UDcNzVsNI
+- 2026-12-27: Short #18 (3D) 2 ta pitsa uchun 10 000 bitkoin — ilmoq "2 TA PITSA = 800 MLN $ → AFSUS? YO'Q!", 50 s, videos/33-bitkoin-pitsa-short.mp4. YouTube: https://youtu.be/EJRraZwYcg8. Kuzatuv: Ahmadboy 219 ko'rish (mahalliy mavzu kuchli), Bangladesh 51.
 
 ## 2026-12-23 — YO'NALISH QARORI (foydalanuvchi: "Kiber")
 - Kanal faqat KIBER yo'nalishida: A) pul/bank/kripto o'g'irligi va mashhur xakerlik voqealari (asosiy), B) firibgarlikdan himoya (haftada ≤1). Boshqa mavzu (musiqa, rep, prikol, ko'ngilochar) YouTube'ga joylanmaydi.
