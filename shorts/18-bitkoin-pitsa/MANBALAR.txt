@@ -1,0 +1,9 @@
+2 ta pitsa uchun 10 000 bitkoin (Laszlo Hanyecz, 2010-yil may) — 3D Short manbalari
+FORMAT: 3D multfilm (three.js). Ilmoq: "2 TA PITSA = 800 MLN $ → AFSUS? YO'Q!"
+- Bitcointalk forumi: Laszlo Hanyecz 2010-yil 18-mayda 2 ta pitsa uchun 10 000 BTC taklif qilgan; 22-mayda Jeremy Sturdivant ("jercos") pitsani buyurtma qilib yetkazdi (Trezor blog, MoonPay, Blockworks).
+- Bitimda 10 000 BTC taxminan 41 dollar turgan (Trezor, crypto.news).
+- 2025-yil mayida bu summa ~815 million dollar deb baholangan (Cowboy State Daily, 2025-05-17) — videoda "keyinchalik sakkiz yuz million dollarga teng bo'ldi".
+- Sturdivant tangalarni saqlamagan, sayohat va narsalarga sarflagan (crypto.news, KuCoin News).
+- Hanyecz afsuslanmasligini aytgan (Yahoo Finance UK "No regrets"; Cointelegraph intervyusi).
+- 22-may — Bitcoin Pizza Day.
+Personajlar umumlashtirilgan multfilm (haqiqiy yuz emas), pitsa brendi ko'rsatilmagan. Musiqa: tools/music_doc.py.
