@@ -50,6 +50,6 @@ Maqsad: obunachi bo'lmagan yangi odamlarga yetish (Trial Reels), ulashish va saq
 | 2026-12-27 06:01 | oka_uka_ai «Boshqa tanada, boshqa jon» 7-qism «Va'da» (PROBNIY/Trial, MANUAL) | videos/31-boshqa-tanada-07-uz.mp4 + instagram/boshqa-tanada/07-obloshka.jpg | media 18353082973274341 https://www.instagram.com/reel/DhbssIvq3WY/ + izoh |
 | 2026-12-26 | kiber_uz_ai #012 Bankomat bolalar (3D format, YouTube Short bilan bir xil) | videos/32-bankomat-bolalar-short.mp4 | media 18238594861334025 https://www.instagram.com/reel/DhaWiVnBVQX/ + izoh | followers 1; Mt. Gox reach 130/143 ko'rish, 1 layk |
 | 2026-12-27 | kiber_uz_ai #013 Bitkoin pitsa (3D, YouTube Short bilan bir xil) | videos/33-bitkoin-pitsa-short.mp4 | media 18409158076201748 https://www.instagram.com/reel/Dhc8q-2Sy-e/ + izoh | followers 1; bankomat Reel reach 114 / 153 ko'rish / 2 layk |
-| 2026-12-28 06:00 (reja) | oka_uka_ai «Boshqa tanada, boshqa jon» 8-qism «Qo'l» (PROBNIY/Trial, MANUAL) | videos/34-boshqa-tanada-08-uz.mp4 + instagram/boshqa-tanada/08-obloshka.jpg | (reja) | |
+| 2026-12-28 06:02 | oka_uka_ai «Boshqa tanada, boshqa jon» 8-qism «Qo'l» (PROBNIY/Trial, MANUAL, #reels) | videos/34-boshqa-tanada-08-uz.mp4 + instagram/boshqa-tanada/08-obloshka.jpg | media 18139839937669455 https://www.instagram.com/reel/DheRiBeh5Jh/ + izoh | timeout, qayta urinilmadi |
 
 > QOIDA (2026-12-28, foydalanuvchi): har bir Instagram post heshteglarida #reels majburiy (birinchi heshteg).
