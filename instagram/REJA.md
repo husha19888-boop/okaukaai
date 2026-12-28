@@ -53,3 +53,4 @@ Maqsad: obunachi bo'lmagan yangi odamlarga yetish (Trial Reels), ulashish va saq
 | 2026-12-28 06:02 | oka_uka_ai «Boshqa tanada, boshqa jon» 8-qism «Qo'l» (PROBNIY/Trial, MANUAL, #reels) | videos/34-boshqa-tanada-08-uz.mp4 + instagram/boshqa-tanada/08-obloshka.jpg | media 18139839937669455 https://www.instagram.com/reel/DheRiBeh5Jh/ + izoh | timeout, qayta urinilmadi |
 
 > QOIDA (2026-12-28, foydalanuvchi): har bir Instagram post heshteglarida #reels majburiy (birinchi heshteg).
+| 2026-12-28 16:09 | kiber_uz_ai Reel + YouTube Short #19 «Zaryad joyi» (#reels) | videos/35-zaryad-joyi-short.mp4 | IG media 17927984991530746 https://www.instagram.com/reel/DhfXEHPxq8f/ + izoh; YT https://youtu.be/kGCvYqv8Xvc | foydalanuvchi so'rovi; bugungi kunlik Short shu |
