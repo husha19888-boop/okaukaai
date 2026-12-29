@@ -56,4 +56,4 @@ Maqsad: obunachi bo'lmagan yangi odamlarga yetish (Trial Reels), ulashish va saq
 | 2026-12-28 16:09 | kiber_uz_ai Reel + YouTube Short #19 «Zaryad joyi» (#reels) | videos/35-zaryad-joyi-short.mp4 | IG media 17927984991530746 https://www.instagram.com/reel/DhfXEHPxq8f/ + izoh; YT https://youtu.be/kGCvYqv8Xvc | foydalanuvchi so'rovi; bugungi kunlik Short shu |
 | 2026-12-28 17:27 | kiber_uz_ai statistika | — | Zaryad joyi Reel: 1 soatda reach 120, 132 ko'rish; bitkoin-pitsa reach 0 (ma'lumot hali yangilanmagan bo'lishi mumkin); followers 1 | yangi joylash yo'q (bugungi Short allaqachon chiqqan) |
 | 2026-12-29 06:00 BEKOR QILINDI | oka_uka_ai MilliyCola reklama (PROBNIY/Trial, MANUAL, #reels #milliycolabizniki) | videos/36-milliycola-reklama.mp4 (0–11.95 s + yakuniy yozuv; taniqli aktyor kadri olib tashlandi) | foydalanuvchi to'xtatdi | |
-| (reja) 06:00 | oka_uka_ai Prikol ovozli (PROBNIY/Trial, MANUAL, #reels) | videos/37-prikol-ovozli.mp4 | (reja) | |
+| 2026-12-29 06:01 | oka_uka_ai Prikol ovozli (PROBNIY/Trial, MANUAL, #reels) | videos/37-prikol-ovozli.mp4 | media 18156119602544785 https://www.instagram.com/reel/Dhg2RMhArzs/ + izoh | |
