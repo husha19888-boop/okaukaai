@@ -1,0 +1,4 @@
+- kun.uz 19.11.2023 "Onlayn qopqon: ommalashgan virtual firibgarlik turlari" (IIV Kiberxavfsizlik markazi): soxta xaridorlar, "pul o'tkazdim" deb havola yuborish; CVV, PIN, SMS kod hech qachon so'ralmaydi.
+- anhor.uz "Qanday qilib o'zimizni firibgarlardan himoyalashimiz mumkin?": sotuvchiga havola ochish uchun bosim; jinoyat ishi (axborot tizimlari orqali firibgarlik); 102 / 1102.
+- kun.uz (OLX mobil ilova rahbari bilan suhbat): havola orqali sotuvchi kartasidan pul yechish sxemasi.
+Umumiy sxema tasvirlangan; aniq shaxs yoki kompaniya nomi ishlatilmadi.
