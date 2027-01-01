@@ -1,0 +1,9 @@
+Kartani qo'ydingiz, PIN terdingiz va bir necha soniyada pul chiqdi. Lekin bankomat ichida aslida nima bo'ladi?
+Oxirigacha ko'ring va kanalga obuna bo'ling.
+Avval bankomat kartangizni o'qiydi, PIN kod esa shifrlangan holda bankka yuboriladi.
+Bank hisobingizni tekshirib, ruxsat berishi bilan seyf ichidagi mexanizm ishga tushadi.
+Seyfda kassetalar bor, har birida bir xil qiymatdagi pullar. Maxsus valiklar ularni bittadan tortib oladi.
+Datchik har bir kupyuraning qalinligini o'lchaydi. Ikkitasi yopishib qolsa, ular alohida qutiga tushadi.
+Pul qo'yganingizda esa bankomat har bir kupyurani skanerlaydi: ultrabinafsha, infraqizil nur va magnit bilan.
+Soxta pul alohida ajratiladi. Haqiqiy pulni esa ba'zi bankomatlar keyingi mijozga qayta beradi.
+Siz bankomatga pul qo'yishga ishonasizmi yoki kassaga borasizmi? Fikringizni kommentariyaga yozib keting va obuna bo'ling!

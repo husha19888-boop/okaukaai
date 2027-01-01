@@ -1,0 +1,4 @@
+- USPTO patentlari: cash dispenser pick mechanism, doubles (multiple note) detection -> divert/reject bin (5988634, 6082732, 4815015, 6648220)
+- Bank of England: Framework for testing banknote handling machines (recycling machines)
+- ATM Marketplace: Can ATMs detect counterfeit bills? (UV, IR, magnetic, image)
+- USPTO 9336638 Media item validation; recycler: genuine notes -> recycling box, counterfeit separated.
