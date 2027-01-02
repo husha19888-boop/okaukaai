@@ -1,0 +1,6 @@
+- USPTO: 5988634, 6082732, 4815015 (multiple-note detection, divert to reject bin); 6648220 (cash dispenser); US6073837 (retract to purge bin if not taken); 10074230 / 10529193 (shutter assembly)
+- CEN XFS CDM: WFS_CMD_CDM_RETRACT (techshelps mirror)
+- NerdWallet "An ATM took my money: now what?"; SoFi "What to do if an ATM eats your deposit" — xatoda bankka murojaat
+- Chase "What is an ATM credit?" — deposit summasini tasdiqlash bosqichi
+- Recycler: USPTO 9336638 / Bank of England framework (haqiqiy kupyura recycling qutisiga, soxta alohida)
+Izoh: "tasdiqlashdan oldin bekor qilib qaytarib olish" 2 manba bilan tasdiqlanmadi — videoda aytilmadi.

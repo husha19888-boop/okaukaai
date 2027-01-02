@@ -51,3 +51,4 @@ Foydalanuvchi: "YouTube va Instagram'ni jiddiy ravishda yuqori natijaga olib chi
 - 2026-12-30: Short #21 «Soxta xaridor» (e'lon saytidagi havola firibgarligi; IIV Kiberxavfsizlik markazi, kun.uz, anhor.uz). 76 obunachi; 7 kunda eng ko'p: Ahmadboy 244, Bybit 38. Izoh yo'q.
 - 2026-12-31: Short #22 «17 yoshli o'smir 130 akkauntni egalladi» (2020 Twitter, ijtimoiy muhandislik; CBS, Axios). 76 obunachi. Izoh yo'q. @kiber_uz_ai Windsor'dan uzilgan (12-30 dan).
 - 2027-01-01: Short #23 «Bankomat ichida nima bo'ladi?» (foydalanuvchi so'rovi; tushuntirish). 76 obunachi.
+- 2027-01-02: Short #24 «Bankomat mexanizmi: qo'ygan pulni qaytarib olsa bo'ladimi?» (foydalanuvchi so'rovi; kesma 3D, zoom ilmoq).
